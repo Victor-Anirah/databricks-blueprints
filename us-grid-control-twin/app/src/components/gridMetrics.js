@@ -23,8 +23,19 @@ export const FUEL_META = [
   { key: 'other', label: 'Other', color: '#94A3B8' },
 ];
 
+/**
+ * Glass surface, used by every floating panel.
+ *
+ * Three things make glass read as glass rather than as a translucent rectangle:
+ * saturation (so colour behind it bleeds through warm instead of grey), a bright
+ * inner top edge where light would catch the lip, and a shadow soft enough to
+ * suggest the panel is floating a few millimetres above the scene rather than
+ * stuck to it.
+ */
 export const CARD_CLASS =
-  'rounded-2xl border border-slate-200/90 bg-white/90 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.08)] backdrop-blur-md';
+  'rounded-2xl border border-white/70 bg-white/62 backdrop-blur-2xl backdrop-saturate-150 ' +
+  'shadow-[inset_0_1px_0_rgba(255,255,255,0.85),inset_0_-1px_0_rgba(255,255,255,0.25),' +
+  '0_1px_2px_rgba(28,25,23,0.05),0_16px_40px_-12px_rgba(28,25,23,0.22)]';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 

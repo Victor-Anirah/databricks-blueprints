@@ -65,7 +65,11 @@ page.on('requestfailed', (r) => {
   // the ones that matter. Count them separately rather than hiding them entirely.
   const url = r.url();
   const err = r.failure()?.errorText || '';
-  if (err.includes('ERR_ABORTED') && /\.pbf($|\?)/.test(url)) {
+  const isTile =
+    /\.pbf($|\?)/.test(url) ||
+    /\/tile\/\d+\/\d+\/\d+/.test(url) ||
+    /terrarium\/.*\.png($|\?)/.test(url);
+  if (err.includes('ERR_ABORTED') && isTile) {
     abortedTiles += 1;
     return;
   }
@@ -173,7 +177,47 @@ if ((await mapTab.count()) > 0) {
   if ((await houston.count()) > 0) {
     await houston.click();
     await settle(page, 6000);
-    await shot(page, '07-city-houston', 'after flying to Houston on the city map');
+    await shot(page, '07-city-map', 'Houston on the vector basemap');
+
+    // Satellite and terrain are the whole point of "make it look real": prove they load.
+    for (const mode of ['Satellite', 'Terrain']) {
+      const btn = page.getByRole('button', { name: mode, exact: true }).first();
+      if ((await btn.count()) === 0) {
+        console.log(`  [MISS] no "${mode}" basemap button`);
+        continue;
+      }
+      await btn.click();
+      await settle(page, 7000);
+      await shot(page, `08-city-${mode.toLowerCase()}`, `Houston with the ${mode} basemap`);
+    }
+
+    // Fly somewhere with real relief and click a plant, so the detail card and its
+    // live operator readout are exercised rather than assumed.
+    const denver = page.getByRole('button', { name: 'Denver', exact: true }).first();
+    if ((await denver.count()) > 0) {
+      await denver.click();
+      await settle(page, 7000);
+      await shot(page, '10-denver-terrain', 'Denver on terrain, where relief is visible');
+    }
+    const q = page.getByPlaceholder(/plant, county or state/i).first();
+    if ((await q.count()) > 0) {
+      await q.fill('Comanche');
+      await settle(page, 1200);
+      const firstHit = page.locator('button:has-text("MW")').first();
+      if ((await firstHit.count()) > 0) {
+        await firstHit.click();
+        await settle(page, 5000);
+        await shot(page, '11-plant-card', 'a real plant selected, with its operator state');
+      } else {
+        console.log('  [MISS] plant search returned no results for "Comanche"');
+      }
+    }
+
+    // And a state-level look, which is where terrain relief actually shows.
+    await page.mouse.move(800, 500);
+    await page.mouse.wheel(0, 500);
+    await settle(page, 6000);
+    await shot(page, '09-state-terrain', 'zoomed out to state level on terrain');
   } else {
     console.log('  [MISS] no Houston shortcut on the map');
   }
