@@ -23,7 +23,50 @@ import { Building2, Loader2, MapPin, Search, X } from 'lucide-react';
  *      numbers come from.
  */
 
-const STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
+const VECTOR_STYLE = 'https://tiles.openfreemap.org/styles/positron';
+
+/**
+ * Real imagery, free and unambiguous.
+ *
+ * USGS "The National Map" imagery is a work of the U.S. federal government, so it is
+ * public domain: no key, no quota, no licensing question. Esri's World Imagery renders
+ * similarly but its terms are written around use with Esri products, which is a grey
+ * area for a portfolio piece that may end up hosted commercially. Google's
+ * Photorealistic 3D Tiles look the best of the three and bill per session against a
+ * key that a static site has to ship to the browser.
+ */
+const IMAGERY_TILES =
+  'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}';
+
+/** Terrarium-encoded elevation, free and public, for real relief at state level. */
+const DEM_TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+
+const BASEMAPS = [
+  { id: 'map', label: 'Map' },
+  { id: 'satellite', label: 'Satellite' },
+  { id: 'terrain', label: 'Terrain' }
+];
+
+/**
+ * Glass has to adapt to what is behind it.
+ *
+ * At 62% white over a pale vector basemap it reads beautifully. Over aerial
+ * photography the same material swallowed its own text: the plant count, the legend
+ * labels and the unselected basemap buttons all disappeared against dark green
+ * terrain. Real glass UI does the same thing, thickening the material over busy
+ * content, so the photo variant is heavier and carries a hairline edge.
+ */
+const GLASS_BASE =
+  'rounded-2xl backdrop-blur-2xl backdrop-saturate-150 ' +
+  'shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(28,25,23,0.06),' +
+  '0_18px_44px_-12px_rgba(28,25,23,0.3)]';
+
+const glass = (overPhoto) =>
+  `${GLASS_BASE} ${
+    overPhoto
+      ? 'border border-white/80 bg-white/[0.88] ring-1 ring-stone-900/5'
+      : 'border border-white/70 bg-white/[0.62]'
+  }`;
 
 // Matches the warm palette of the 3D model so the two views read as one product.
 const TECH_COLORS = {
@@ -64,7 +107,10 @@ const PLACES = [
   { name: 'Philadelphia', center: [-75.16, 39.95], zoom: 9.8 },
   { name: 'New York', center: [-74.0, 40.71], zoom: 9.8 },
   { name: 'Los Angeles', center: [-118.24, 34.05], zoom: 9.4 },
-  { name: 'Phoenix', center: [-112.07, 33.45], zoom: 9.4 }
+  { name: 'Phoenix', center: [-112.07, 33.45], zoom: 9.4 },
+  // Relief only reads where there is relief; these two make Terrain mode worth the click.
+  { name: 'Denver', center: [-105.2, 39.72], zoom: 9.2 },
+  { name: 'Palm Springs', center: [-116.5, 33.86], zoom: 9.8 }
 ];
 
 const BA_LABEL = {
@@ -76,7 +122,7 @@ const BA_LABEL = {
   NYIS: 'NYISO'
 };
 
-export default function CityMapView({ active, selectedRegionId }) {
+export default function CityMapView({ active, selectedRegionId, data, hourIndex }) {
   const holder = useRef(null);
   const map = useRef(null);
   const [status, setStatus] = useState('loading');
@@ -84,6 +130,7 @@ export default function CityMapView({ active, selectedRegionId }) {
   const [picked, setPicked] = useState(null);
   const [query, setQuery] = useState('');
   const [plants, setPlants] = useState(null);
+  const [basemap, setBasemap] = useState('map');
 
   // Load the plant file once, and only when this view is first opened: it is 1.3 MB
   // and most visitors never leave the 3D model.
@@ -131,12 +178,13 @@ export default function CityMapView({ active, selectedRegionId }) {
 
     const m = new MapLibreMap({
       container: holder.current,
-      style: STYLE_URL,
+      style: VECTOR_STYLE,
       center: [-94.5, 38.6],
       zoom: 4.1,
       pitch: 0,
       maxZoom: 17,
       maxBounds: [[-132, 20], [-58, 54]],
+      maxPitch: 75,
       attributionControl: { compact: true }
     });
     map.current = m;
@@ -145,8 +193,58 @@ export default function CityMapView({ active, selectedRegionId }) {
     m.on('error', () => setStatus('error'));
 
     m.on('load', () => {
+      const layers = m.getStyle().layers || [];
+      // Insert imagery above the background and land fills but BELOW roads and labels,
+      // so street names and highways still draw on top of the photo. Picking the first
+      // line layer is what gives that ordering.
+      const firstLine = layers.find((l) => l.type === 'line')?.id;
+      const firstSymbol = layers.find((l) => l.type === 'symbol')?.id;
+
+      m.addSource('imagery', {
+        type: 'raster',
+        tiles: [IMAGERY_TILES],
+        tileSize: 256,
+        maxzoom: 16,
+        attribution: 'Imagery: USGS The National Map'
+      });
+      m.addLayer(
+        {
+          id: 'imagery',
+          type: 'raster',
+          source: 'imagery',
+          layout: { visibility: 'none' },
+          paint: { 'raster-opacity': 1, 'raster-fade-duration': 300 }
+        },
+        firstLine || firstSymbol
+      );
+
+      // USGS imagery stops at the coastline and serves grey no-data tiles over open
+      // water, which looked like a broken map. Paint the vector ocean back over it.
+      if (m.getSource('openmaptiles')) {
+        m.addLayer(
+          {
+            id: 'ocean-over-imagery',
+            type: 'fill',
+            source: 'openmaptiles',
+            'source-layer': 'water',
+            filter: ['==', ['get', 'class'], 'ocean'],
+            layout: { visibility: 'none' },
+            paint: { 'fill-color': '#8FB5C9' }
+          },
+          firstLine || firstSymbol
+        );
+      }
+
+      m.addSource('dem', {
+        type: 'raster-dem',
+        tiles: [DEM_TILES],
+        tileSize: 256,
+        maxzoom: 13,
+        encoding: 'terrarium',
+        attribution: 'Elevation: AWS Terrain Tiles'
+      });
+
       // Real building footprints, extruded. This is what makes a city read as a city.
-      const firstSymbol = (m.getStyle().layers || []).find((l) => l.type === 'symbol')?.id;
       if (m.getSource('openmaptiles')) {
         m.addLayer(
           {
@@ -159,7 +257,7 @@ export default function CityMapView({ active, selectedRegionId }) {
               'fill-extrusion-color': '#CFC7B8',
               'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 12],
               'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
-              'fill-extrusion-opacity': 0.75
+              'fill-extrusion-opacity': 0.82
             }
           },
           firstSymbol
@@ -190,8 +288,8 @@ export default function CityMapView({ active, selectedRegionId }) {
             10,
             ['interpolate', ['linear'], ['get', 'mw'], 0, 3.5, 500, 9, 4000, 22]
           ],
-          'circle-opacity': 0.88,
-          'circle-stroke-width': 1,
+          'circle-opacity': 0.9,
+          'circle-stroke-width': 1.2,
           'circle-stroke-color': '#FFFDF8'
         }
       });
@@ -217,6 +315,45 @@ export default function CityMapView({ active, selectedRegionId }) {
     if (active && map.current) setTimeout(() => map.current?.resize(), 60);
   }, [active]);
 
+  // Basemap modes. Terrain is satellite plus real elevation and a tilted camera,
+  // because relief is invisible looking straight down.
+  useEffect(() => {
+    const m = map.current;
+    if (!m || status !== 'ready') return;
+    const photo = basemap !== 'map';
+
+    if (m.getLayer('imagery')) {
+      m.setLayoutProperty('imagery', 'visibility', photo ? 'visible' : 'none');
+    }
+    if (m.getLayer('ocean-over-imagery')) {
+      m.setLayoutProperty('ocean-over-imagery', 'visibility', photo ? 'visible' : 'none');
+    }
+    // Pale building tops disappear against aerial photography; darken them on imagery.
+    if (m.getLayer('buildings-3d')) {
+      m.setPaintProperty('buildings-3d', 'fill-extrusion-color', photo ? '#B9B1A3' : '#CFC7B8');
+      m.setPaintProperty('buildings-3d', 'fill-extrusion-opacity', photo ? 0.92 : 0.82);
+    }
+
+    if (basemap === 'terrain') {
+      m.setTerrain({ source: 'dem', exaggeration: 1.45 });
+      if (typeof m.setSky === 'function') {
+        m.setSky({
+          'sky-color': '#9CC6E8',
+          'horizon-color': '#E8DFD0',
+          'fog-color': '#F0E9DC',
+          'sky-horizon-blend': 0.6,
+          'horizon-fog-blend': 0.6,
+          'fog-ground-blend': 0.2
+        });
+      }
+      if (m.getPitch() < 40) m.easeTo({ pitch: 58, duration: 1400 });
+    } else {
+      m.setTerrain(null);
+      if (typeof m.setSky === 'function') m.setSky(null);
+      if (basemap === 'map' && m.getPitch() > 10) m.easeTo({ pitch: 0, duration: 900 });
+    }
+  }, [basemap, status]);
+
   const flyTo = useCallback((center, zoom, pitch = 45) => {
     map.current?.flyTo({ center, zoom, pitch, duration: 2200, essential: true });
   }, []);
@@ -236,9 +373,29 @@ export default function CityMapView({ active, selectedRegionId }) {
 
   if (!active) return null;
 
+  const overPhoto = basemap !== 'map';
+  const GLASS = glass(overPhoto);
+
   const regionCount = plants
     ? plants.filter((p) => p.ba === selectedRegionId).length
     : 0;
+
+  // Live state of the operator this plant belongs to, straight from the same EIA
+  // series the 3D view runs on. This is the only live number the map shows, and it is
+  // labelled as operator-level precisely because plant-level hourly output is not published.
+  const pickedBaNow = (() => {
+    if (!picked || !Array.isArray(data?.regions)) return null;
+    const r = data.regions.find((x) => x.id === picked.ba);
+    const pt = r?.series?.[hourIndex];
+    if (!r || !pt || !Number.isFinite(Number(pt.demandGw))) return null;
+    const cap = Number(r.capacityGw) || 0;
+    const gw = Number(pt.demandGw);
+    return {
+      gw: gw.toFixed(1),
+      sparePct: cap ? Math.round(((cap - gw) / cap) * 100) : null,
+      period: data.periods?.[hourIndex]
+    };
+  })();
 
   return (
     <div className="absolute inset-0 z-10 bg-[#F6F1E8]">
@@ -246,7 +403,7 @@ export default function CityMapView({ active, selectedRegionId }) {
 
       {status !== 'ready' && (
         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
-          <div className="flex items-center gap-2 rounded-2xl border border-stone-200 bg-white/95 px-5 py-3 text-[12.5px] font-medium text-stone-600 shadow-lg">
+          <div className={`flex items-center gap-2 px-5 py-3 text-[12.5px] font-medium text-stone-700 ${glass(basemap !== 'map')}`}>
             {status === 'error' ? (
               'Map tiles unavailable. The 3D view and the report still work.'
             ) : (
@@ -259,10 +416,32 @@ export default function CityMapView({ active, selectedRegionId }) {
         </div>
       )}
 
+      {/* Basemap switcher. Satellite and terrain are what make it look like a place
+          rather than a diagram. */}
+      <div
+        className={`absolute top-24 z-30 flex gap-1 p-1 ${GLASS}`}
+        style={{ right: picked ? '21.75rem' : '1.5rem' }}
+      >
+        {BASEMAPS.map((b) => (
+          <button
+            key={b.id}
+            type="button"
+            onClick={() => setBasemap(b.id)}
+            className={`rounded-xl px-3 py-1.5 text-[11.5px] font-semibold transition ${
+              basemap === b.id
+                ? 'bg-stone-900 text-white shadow-sm'
+                : 'text-stone-700 hover:bg-white/80'
+            }`}
+          >
+            {b.label}
+          </button>
+        ))}
+      </div>
+
       {/* Find a place. Deliberately plant and county search, not a geocoder, because a
           geocoder is another third-party service with another key and another bill. */}
       <div className="absolute left-5 top-24 z-20 w-[290px]">
-        <div className="rounded-2xl border border-stone-200 bg-[#FFFDF8]/96 p-3 shadow-lg backdrop-blur">
+        <div className={`${GLASS} p-3`}>
           <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-stone-500">
             <MapPin size={12} /> Find the grid near you
           </div>
@@ -334,7 +513,7 @@ export default function CityMapView({ active, selectedRegionId }) {
       </div>
 
       {/* Legend: identity is never colour alone, so every swatch is named. */}
-      <div className="absolute bottom-28 left-5 z-20 rounded-2xl border border-stone-200 bg-[#FFFDF8]/96 px-3 py-2.5 shadow-lg backdrop-blur">
+      <div className={`absolute bottom-28 left-5 z-20 px-3 py-2.5 ${GLASS}`}>
         <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-stone-500">
           Fuel · dot size is capacity
         </div>
@@ -352,7 +531,7 @@ export default function CityMapView({ active, selectedRegionId }) {
       </div>
 
       {picked && (
-        <div className="absolute right-5 top-24 z-20 w-[300px] rounded-2xl border border-stone-200 bg-[#FFFDF8] p-4 shadow-xl">
+        <div className={`absolute right-5 top-24 z-20 w-[300px] p-4 ${GLASS}`}>
           <div className="flex items-start justify-between gap-2">
             <div>
               <div className="text-[10px] font-bold uppercase tracking-wider text-stone-400">
@@ -400,14 +579,37 @@ export default function CityMapView({ active, selectedRegionId }) {
             <Building2 size={13} /> Drop into the street
           </button>
 
-          <p className="mt-2.5 text-[10px] leading-snug text-stone-400">
+          {pickedBaNow && (
+            <div className="mt-3 rounded-xl border border-stone-900/10 bg-stone-900/[0.04] px-2.5 py-2">
+              <div className="text-[9.5px] font-bold uppercase tracking-wider text-stone-500">
+                {BA_LABEL[picked.ba] || picked.ba} right now
+              </div>
+              <div className="mt-1 flex items-baseline gap-1.5">
+                <span className="text-[17px] font-bold tabular-nums text-stone-900">
+                  {pickedBaNow.gw} GW
+                </span>
+                {pickedBaNow.sparePct !== null && (
+                  <span className="text-[11.5px] font-medium text-stone-600">
+                    demand · {pickedBaNow.sparePct}% spare
+                  </span>
+                )}
+              </div>
+              {pickedBaNow.period && (
+                <div className="mt-0.5 text-[10px] text-stone-400">
+                  {pickedBaNow.period.replace('T', ' ')}:00 UTC
+                </div>
+              )}
+            </div>
+          )}
+
+          <p className="mt-2.5 text-[10px] leading-snug text-stone-500">
             Location and capacity as reported to EIA. Hourly output is published per grid
-            operator, not per plant, so no hourly figure is shown here.
+            operator, not per plant, so this plant has no hourly figure of its own.
           </p>
         </div>
       )}
 
-      <div className="pointer-events-none absolute bottom-5 left-1/2 z-20 -translate-x-1/2 rounded-full border border-stone-200 bg-[#FFFDF8]/92 px-4 py-1.5 text-[10.5px] text-stone-500 shadow-sm backdrop-blur">
+      <div className="pointer-events-none absolute bottom-5 left-1/2 z-20 -translate-x-1/2 rounded-full border border-white/70 bg-white/60 px-4 py-1.5 text-[10.5px] text-stone-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_8px_24px_-10px_rgba(28,25,23,0.3)] backdrop-blur-xl backdrop-saturate-150">
         {meta?.source || 'U.S. Energy Information Administration, Form EIA-860M'}
         {meta?.file ? ` · ${meta.file.split('/').pop()}` : ''}
       </div>

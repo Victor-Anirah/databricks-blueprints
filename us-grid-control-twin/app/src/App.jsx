@@ -226,7 +226,12 @@ export default function App() {
         </>
       )}
 
-      <CityMapView active={activeTab === 'map'} selectedRegionId={selectedRegionId} />
+      <CityMapView
+        active={activeTab === 'map'}
+        selectedRegionId={selectedRegionId}
+        data={data}
+        hourIndex={hourIndex}
+      />
 
       {activeTab === 'report' && data && (
         <ExecutiveReportView
