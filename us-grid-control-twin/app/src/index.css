@@ -84,3 +84,21 @@ input[type='range']::-moz-range-thumb {
   border: 2px solid #071220;
   box-shadow: 0 0 10px rgba(245, 185, 66, 0.65);
 }
+
+
+/* Report entrance. Short, eased, and once: motion that repeats becomes noise. */
+@keyframes reportRise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.995); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Live indicator used on the report and the map readout. */
+@keyframes softPulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+.soft-pulse { animation: softPulse 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  [style*="reportRise"], .soft-pulse { animation: none !important; }
+}
