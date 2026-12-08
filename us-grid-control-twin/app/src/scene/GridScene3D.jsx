@@ -323,7 +323,7 @@ function Corridor({ from, to, intensity }) {
 /* Region site                                                         */
 /* ------------------------------------------------------------------ */
 
-function RegionSite({ region, metrics, selected, showCallout, analytics, onSelect }) {
+function RegionSite({ region, metrics, selected, showCallout, analytics, onSelect, onShowOnMap }) {
   const [hovered, setHovered] = useState(false);
   const col = useRef();
   const character = REGION_CHARACTER[region.id] || { label: region.id, sub: '', features: ['gas'] };
@@ -429,12 +429,15 @@ function RegionSite({ region, metrics, selected, showCallout, analytics, onSelec
             opacity={0.5}
           />
           <Html position={[0.34, colTop + 0.7, 0]} distanceFactor={9} zIndexRange={[16, 0]}>
+            <span
+              className={`pointer-events-auto flex -translate-y-1/2 items-center whitespace-nowrap rounded-full border bg-white/96 shadow-md backdrop-blur transition ${
+                selected ? 'border-amber-400' : 'border-stone-200'
+              }`}
+            >
             <button
               type="button"
               onClick={() => onSelect(region.id)}
-              className={`pointer-events-auto -translate-y-1/2 whitespace-nowrap rounded-full border bg-white/96 px-2.5 py-1 text-left shadow-md backdrop-blur transition ${
-                selected ? 'border-amber-400' : 'border-stone-200 hover:border-stone-300'
-              }`}
+              className="rounded-l-full px-2.5 py-1 text-left transition hover:bg-stone-50"
             >
               <span className="flex items-center gap-1.5">
                 <i className="h-2 w-2 rounded-full" style={{ background: stress }} />
@@ -449,6 +452,21 @@ function RegionSite({ region, metrics, selected, showCallout, analytics, onSelec
                 </span>
               </span>
             </button>
+            <button
+              type="button"
+              title={`See ${character.label} on the map`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onShowOnMap?.(region.id);
+              }}
+              className="rounded-r-full border-l border-stone-200 px-2 py-1 text-stone-500 transition hover:bg-amber-50 hover:text-stone-900"
+            >
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </button>
+            </span>
           </Html>
         </>
       )}
@@ -503,7 +521,8 @@ function SceneContents({
   viewMode,
   cameraPreset,
   whatIfAiLoadGw,
-  whatIfRegionId
+  whatIfRegionId,
+  onShowOnMap
 }) {
   const controlsRef = useRef();
   const analytics = viewMode === 'analytics';
@@ -594,6 +613,7 @@ function SceneContents({
           showCallout={calloutIds.has(r.id)}
           analytics={analytics}
           onSelect={onSelectRegion}
+          onShowOnMap={onShowOnMap}
         />
       ))}
 

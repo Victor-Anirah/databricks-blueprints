@@ -113,6 +113,8 @@ const PLACES = [
   { name: 'Palm Springs', center: [-116.5, 33.86], zoom: 9.8 }
 ];
 
+const EMPTY_FC = { type: 'FeatureCollection', features: [] };
+
 const BA_LABEL = {
   ERCO: 'ERCOT',
   PJM: 'PJM',
@@ -294,6 +296,46 @@ export default function CityMapView({ active, selectedRegionId, data, hourIndex 
         }
       });
 
+      // Motion, kept honest and kept cheap.
+      //
+      // A still map of 9,253 dots reads as a printed chart. Two animated layers fix that
+      // without implying data nobody publishes: a slow radar pulse on the largest
+      // stations, which is where the capacity actually is, and a strong ring on whatever
+      // is selected. Only ~70 features animate, so the frame cost stays flat.
+      m.addLayer({
+        id: 'plants-pulse',
+        type: 'circle',
+        source: 'plants',
+        filter: ['>', ['get', 'mw'], 900],
+        paint: {
+          'circle-color': 'rgba(0,0,0,0)',
+          'circle-radius': 10,
+          'circle-stroke-width': 1.6,
+          'circle-stroke-color': [
+            'match',
+            ['get', 'tech'],
+            ...Object.entries(TECH_COLORS).flatMap(([k, v]) => [k, v]),
+            TECH_COLORS.other
+          ],
+          'circle-stroke-opacity': 0.5
+        }
+      });
+      m.moveLayer('plants-pulse', 'plants-dot');
+
+      m.addSource('selected', { type: 'geojson', data: EMPTY_FC });
+      m.addLayer({
+        id: 'selected-pulse',
+        type: 'circle',
+        source: 'selected',
+        paint: {
+          'circle-color': 'rgba(0,0,0,0)',
+          'circle-radius': 14,
+          'circle-stroke-width': 2.4,
+          'circle-stroke-color': '#F2B134',
+          'circle-stroke-opacity': 0.9
+        }
+      });
+
       m.on('click', 'plants-dot', (e) => {
         const f = e.features?.[0];
         if (f) setPicked({ ...f.properties, lngLat: e.lngLat });
@@ -314,6 +356,36 @@ export default function CityMapView({ active, selectedRegionId, data, hourIndex 
   useEffect(() => {
     if (active && map.current) setTimeout(() => map.current?.resize(), 60);
   }, [active]);
+
+  // Close the navigation gap: arriving on the map lands you on the operator you were
+  // just looking at in the 3D model, instead of dropping you on the whole country and
+  // making you find it again.
+  const fitRegion = useCallback(
+    (regionId, opts = {}) => {
+      const m = map.current;
+      if (!m || !plants) return;
+      const pts = plants.filter((p) => p.ba === regionId);
+      if (pts.length < 2) return;
+      const lons = pts.map((p) => p.lon);
+      const lats = pts.map((p) => p.lat);
+      m.fitBounds(
+        [
+          [Math.min(...lons), Math.min(...lats)],
+          [Math.max(...lons), Math.max(...lats)]
+        ],
+        { padding: { top: 120, bottom: 140, left: 340, right: 360 }, duration: opts.duration ?? 2000 }
+      );
+    },
+    [plants]
+  );
+
+  const lastFocus = useRef(null);
+  useEffect(() => {
+    if (!active || status !== 'ready' || !selectedRegionId) return;
+    if (lastFocus.current === selectedRegionId) return;
+    lastFocus.current = selectedRegionId;
+    fitRegion(selectedRegionId);
+  }, [active, status, selectedRegionId, fitRegion]);
 
   // Basemap modes. Terrain is satellite plus real elevation and a tilted camera,
   // because relief is invisible looking straight down.
@@ -353,6 +425,54 @@ export default function CityMapView({ active, selectedRegionId, data, hourIndex 
       if (basemap === 'map' && m.getPitch() > 10) m.easeTo({ pitch: 0, duration: 900 });
     }
   }, [basemap, status]);
+
+  // One rAF loop drives every pulse. Two sine waves out of phase, so the ambient
+  // breathing and the selection ring never beat against each other.
+  useEffect(() => {
+    const m = map.current;
+    if (!m || status !== 'ready') return undefined;
+    let raf;
+    const tick = () => {
+      const t = performance.now() / 1000;
+      const breathe = 0.5 + 0.5 * Math.sin(t * 1.15);
+      if (m.getLayer('plants-pulse')) {
+        m.setPaintProperty('plants-pulse', 'circle-radius', 9 + breathe * 9);
+        m.setPaintProperty('plants-pulse', 'circle-stroke-opacity', 0.42 * (1 - breathe));
+      }
+      if (m.getLayer('selected-pulse')) {
+        const s = (t * 0.85) % 1;
+        m.setPaintProperty('selected-pulse', 'circle-radius', 13 + s * 34);
+        m.setPaintProperty('selected-pulse', 'circle-stroke-opacity', 0.95 * (1 - s));
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [status]);
+
+  // Keep the selection ring on whatever is picked.
+  useEffect(() => {
+    const m = map.current;
+    const src = m?.getSource('selected');
+    if (!src) return;
+    src.setData(
+      picked
+        ? {
+            type: 'FeatureCollection',
+            features: [
+              {
+                type: 'Feature',
+                geometry: {
+                  type: 'Point',
+                  coordinates: [picked.lngLat.lng, picked.lngLat.lat]
+                },
+                properties: {}
+              }
+            ]
+          }
+        : EMPTY_FC
+    );
+  }, [picked, status]);
 
   const flyTo = useCallback((center, zoom, pitch = 45) => {
     map.current?.flyTo({ center, zoom, pitch, duration: 2200, essential: true });

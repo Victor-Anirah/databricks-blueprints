@@ -134,6 +134,13 @@ export default function App() {
     [whatIfRegionId]
   );
 
+  // Jump from a region in the 3D model straight to that operator on the map.
+  const handleShowOnMap = useCallback((id) => {
+    setSelectedRegionId(id);
+    setSemanticOpen(false);
+    setActiveTab('map');
+  }, []);
+
   const handleInspectRegion = useCallback((id) => {
     setSelectedRegionId(id);
     setCameraPreset('overview');
@@ -161,6 +168,7 @@ export default function App() {
           cameraPreset={cameraPreset}
           whatIfAiLoadGw={whatIfAiLoadGw}
           whatIfRegionId={whatIfRegionId}
+          onShowOnMap={handleShowOnMap}
         />
       </div>
 
