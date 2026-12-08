@@ -57,6 +57,12 @@ DEFAULT_LANDING = PROJECT_DIR / "databricks" / "landing"
 RAW_REGION_ROWS: list[dict] = []
 RAW_FUEL_ROWS: list[dict] = []
 
+# The analysis window, decided here and published to the landing zone so the Databricks
+# pipeline filters to exactly the same hours. Re-deriving the rule in the notebook would
+# mean two copies of one decision, which is precisely how the app reported a 106.2 GW PJM
+# peak while the lakehouse reported 111.1 from the same source.
+SELECTED_PERIODS: list[str] = []
+
 
 def load_api_key() -> str:
     """Resolve EIA_API_KEY from environment or ancestor .env files without logging it."""
@@ -235,6 +241,7 @@ def build_dataset(hours: int, fetch_buffer: int) -> dict[str, Any]:
 
     # Keep the latest `hours` aligned periods, plus 1 prior period if available for hour-0 ramp
     selected_periods = sorted_common[-hours:]
+    SELECTED_PERIODS[:] = selected_periods
     prior_period = sorted_common[-hours - 1] if len(sorted_common) > hours else None
 
     regions_out: list[dict[str, Any]] = []
@@ -366,6 +373,27 @@ def main() -> None:
                 for row in rows:
                     fh.write(json.dumps(row, separators=(",", ":")) + chr(10))
             print(f"Landing: {f}  ({len(rows)} raw rows)")
+
+        manifest = landing / "window.json"
+        manifest.write_text(
+            json.dumps(
+                {
+                    "generatedAt": datetime.now(timezone.utc).isoformat(),
+                    "hours": len(SELECTED_PERIODS),
+                    "start": SELECTED_PERIODS[0] if SELECTED_PERIODS else None,
+                    "end": SELECTED_PERIODS[-1] if SELECTED_PERIODS else None,
+                    "periods": SELECTED_PERIODS,
+                    "note": (
+                        "The aligned analysis window: hours where all six balancing "
+                        "authorities reported both demand and fuel mix. Chosen once here "
+                        "and consumed by both the web app and the Databricks pipeline."
+                    ),
+                },
+                separators=(",", ":"),
+            ),
+            encoding="utf-8",
+        )
+        print(f"Landing: {manifest}  ({len(SELECTED_PERIODS)} aligned hours)")
 
     print(f"\nWrote {out_path}")
     print(f"Span: {dataset['span']} ({len(dataset['periods'])} hours)")

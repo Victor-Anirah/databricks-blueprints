@@ -198,6 +198,35 @@ silver_fuel_df = (
 
 # COMMAND ----------
 
+# The analysis window is NOT recomputed here.
+#
+# scripts/fetch_eia_grid.py decides which hours are usable (those where all six
+# balancing authorities reported both demand and fuel mix, latest N) and publishes that
+# decision to the landing zone as window.json. Both the web app and this pipeline read
+# it. Deriving the rule twice is what made the app report a 106.2 GW PJM peak while this
+# table reported 111.1 from the same source: identical metric, different rows.
+#
+# The ramp is computed BEFORE the filter so the first hour in the window still has a
+# real previous hour to difference against, instead of a fabricated zero.
+import json
+
+window_path = f"{VOLUME_BASE}/window.json"
+try:
+    # Volumes are FUSE-mounted, so a plain read is simpler and more reliable than Spark.
+    with open(window_path, "r", encoding="utf-8") as fh:
+        window = json.load(fh)
+    WINDOW_PERIODS = window.get("periods") or []
+    print(
+        f"Analysis window: {len(WINDOW_PERIODS)} aligned hours "
+        f"{window.get('start')} to {window.get('end')}"
+    )
+except Exception as err:  # noqa: BLE001 - surface it loudly, do not silently widen
+    WINDOW_PERIODS = []
+    print(
+        f"[WARN] No window.json at {window_path} ({type(err).__name__}). "
+        "Gold will cover every landed hour, which will NOT match the web app."
+    )
+
 ramp_win = Window.partitionBy("region_id").orderBy("period_ts")
 
 gold_df = (
@@ -261,6 +290,11 @@ gold_df = (
         "reserve_headroom_pct",
     )
 )
+
+if WINDOW_PERIODS:
+    before = gold_df.count()
+    gold_df = gold_df.filter(F.col("period").isin(WINDOW_PERIODS))
+    print(f"Trimmed gold to the published window: {before} -> {gold_df.count()} rows")
 
 (
     gold_df.write.format("delta")
