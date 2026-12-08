@@ -1,32 +1,8 @@
 {
   "source": "U.S. Energy Information Administration (EIA Open Data API v2)",
-  "fetchedAt": "2026-12-08T07:00:43+00:00",
-  "span": "2026-12-03T05 to 2026-12-07T04 UTC",
+  "fetchedAt": "2026-12-08T19:18:34+00:00",
+  "span": "2026-12-04T05 to 2026-12-08T04 UTC",
   "periods": [
-    "2026-12-03T05",
-    "2026-12-03T06",
-    "2026-12-03T07",
-    "2026-12-03T08",
-    "2026-12-03T09",
-    "2026-12-03T10",
-    "2026-12-03T11",
-    "2026-12-03T12",
-    "2026-12-03T13",
-    "2026-12-03T14",
-    "2026-12-03T15",
-    "2026-12-03T16",
-    "2026-12-03T17",
-    "2026-12-03T18",
-    "2026-12-03T19",
-    "2026-12-03T20",
-    "2026-12-03T21",
-    "2026-12-03T22",
-    "2026-12-03T23",
-    "2026-12-04T00",
-    "2026-12-04T01",
-    "2026-12-04T02",
-    "2026-12-04T03",
-    "2026-12-04T04",
     "2026-12-04T05",
     "2026-12-04T06",
     "2026-12-04T07",
@@ -98,7 +74,31 @@
     "2026-12-07T01",
     "2026-12-07T02",
     "2026-12-07T03",
-    "2026-12-07T04"
+    "2026-12-07T04",
+    "2026-12-07T05",
+    "2026-12-07T06",
+    "2026-12-07T07",
+    "2026-12-07T08",
+    "2026-12-07T09",
+    "2026-12-07T10",
+    "2026-12-07T11",
+    "2026-12-07T12",
+    "2026-12-07T13",
+    "2026-12-07T14",
+    "2026-12-07T15",
+    "2026-12-07T16",
+    "2026-12-07T17",
+    "2026-12-07T18",
+    "2026-12-07T19",
+    "2026-12-07T20",
+    "2026-12-07T21",
+    "2026-12-07T22",
+    "2026-12-07T23",
+    "2026-12-08T00",
+    "2026-12-08T01",
+    "2026-12-08T02",
+    "2026-12-08T03",
+    "2026-12-08T04"
   ],
   "regions": [
     {
@@ -108,342 +108,6 @@
       "z": 2.4,
       "capacityGw": 92.0,
       "series": [
-        {
-          "period": "2026-12-03T05",
-          "demandGw": 50.56,
-          "rampGwHr": -2.35,
-          "interchangeGw": -0.14,
-          "fuelsGw": {
-            "gas": 15.12,
-            "wind": 23.38,
-            "solar": 0.0,
-            "nuclear": 5.11,
-            "other": 5.38
-          },
-          "renewablePct": 47.7
-        },
-        {
-          "period": "2026-12-03T06",
-          "demandGw": 48.11,
-          "rampGwHr": -2.45,
-          "interchangeGw": -0.14,
-          "fuelsGw": {
-            "gas": 16.12,
-            "wind": 19.11,
-            "solar": 0.0,
-            "nuclear": 5.1,
-            "other": 6.13
-          },
-          "renewablePct": 41.1
-        },
-        {
-          "period": "2026-12-03T07",
-          "demandGw": 46.47,
-          "rampGwHr": -1.64,
-          "interchangeGw": -0.15,
-          "fuelsGw": {
-            "gas": 17.2,
-            "wind": 18.11,
-            "solar": 0.0,
-            "nuclear": 5.11,
-            "other": 6.11
-          },
-          "renewablePct": 38.9
-        },
-        {
-          "period": "2026-12-03T08",
-          "demandGw": 45.33,
-          "rampGwHr": -1.14,
-          "interchangeGw": -0.18,
-          "fuelsGw": {
-            "gas": 17.61,
-            "wind": 15.62,
-            "solar": 0.0,
-            "nuclear": 5.11,
-            "other": 6.21
-          },
-          "renewablePct": 35.1
-        },
-        {
-          "period": "2026-12-03T09",
-          "demandGw": 44.45,
-          "rampGwHr": -0.88,
-          "interchangeGw": -0.13,
-          "fuelsGw": {
-            "gas": 17.8,
-            "wind": 14.41,
-            "solar": 0.0,
-            "nuclear": 5.11,
-            "other": 6.83
-          },
-          "renewablePct": 32.6
-        },
-        {
-          "period": "2026-12-03T10",
-          "demandGw": 44.42,
-          "rampGwHr": -0.03,
-          "interchangeGw": -0.13,
-          "fuelsGw": {
-            "gas": 17.72,
-            "wind": 15.06,
-            "solar": 0.0,
-            "nuclear": 5.11,
-            "other": 7.15
-          },
-          "renewablePct": 33.4
-        },
-        {
-          "period": "2026-12-03T11",
-          "demandGw": 44.95,
-          "rampGwHr": 0.53,
-          "interchangeGw": -0.12,
-          "fuelsGw": {
-            "gas": 17.54,
-            "wind": 17.03,
-            "solar": 0.0,
-            "nuclear": 5.11,
-            "other": 6.44
-          },
-          "renewablePct": 36.9
-        },
-        {
-          "period": "2026-12-03T12",
-          "demandGw": 46.58,
-          "rampGwHr": 1.63,
-          "interchangeGw": -0.11,
-          "fuelsGw": {
-            "gas": 17.76,
-            "wind": 17.27,
-            "solar": 0.0,
-            "nuclear": 5.11,
-            "other": 6.42
-          },
-          "renewablePct": 37.1
-        },
-        {
-          "period": "2026-12-03T13",
-          "demandGw": 49.38,
-          "rampGwHr": 2.8,
-          "interchangeGw": -0.21,
-          "fuelsGw": {
-            "gas": 18.19,
-            "wind": 16.61,
-            "solar": 0.0,
-            "nuclear": 5.11,
-            "other": 6.91
-          },
-          "renewablePct": 35.5
-        },
-        {
-          "period": "2026-12-03T14",
-          "demandGw": 50.55,
-          "rampGwHr": 1.17,
-          "interchangeGw": -0.22,
-          "fuelsGw": {
-            "gas": 18.23,
-            "wind": 16.46,
-            "solar": 0.33,
-            "nuclear": 5.11,
-            "other": 7.18
-          },
-          "renewablePct": 35.5
-        },
-        {
-          "period": "2026-12-03T15",
-          "demandGw": 51.16,
-          "rampGwHr": 0.61,
-          "interchangeGw": -0.22,
-          "fuelsGw": {
-            "gas": 17.77,
-            "wind": 16.0,
-            "solar": 5.53,
-            "nuclear": 5.11,
-            "other": 6.38
-          },
-          "renewablePct": 42.4
-        },
-        {
-          "period": "2026-12-03T16",
-          "demandGw": 52.34,
-          "rampGwHr": 1.18,
-          "interchangeGw": -0.03,
-          "fuelsGw": {
-            "gas": 16.2,
-            "wind": 14.92,
-            "solar": 11.79,
-            "nuclear": 5.11,
-            "other": 5.34
-          },
-          "renewablePct": 50.1
-        },
-        {
-          "period": "2026-12-03T17",
-          "demandGw": 53.5,
-          "rampGwHr": 1.16,
-          "interchangeGw": -0.07,
-          "fuelsGw": {
-            "gas": 15.62,
-            "wind": 15.58,
-            "solar": 14.11,
-            "nuclear": 5.11,
-            "other": 4.77
-          },
-          "renewablePct": 53.8
-        },
-        {
-          "period": "2026-12-03T18",
-          "demandGw": 53.96,
-          "rampGwHr": 0.46,
-          "interchangeGw": -0.03,
-          "fuelsGw": {
-            "gas": 15.0,
-            "wind": 17.59,
-            "solar": 14.85,
-            "nuclear": 5.11,
-            "other": 4.61
-          },
-          "renewablePct": 56.8
-        },
-        {
-          "period": "2026-12-03T19",
-          "demandGw": 54.5,
-          "rampGwHr": 0.54,
-          "interchangeGw": -0.0,
-          "fuelsGw": {
-            "gas": 14.82,
-            "wind": 18.54,
-            "solar": 15.29,
-            "nuclear": 5.11,
-            "other": 4.56
-          },
-          "renewablePct": 58.0
-        },
-        {
-          "period": "2026-12-03T20",
-          "demandGw": 54.89,
-          "rampGwHr": 0.39,
-          "interchangeGw": 0.05,
-          "fuelsGw": {
-            "gas": 14.78,
-            "wind": 19.08,
-            "solar": 15.53,
-            "nuclear": 5.1,
-            "other": 4.46
-          },
-          "renewablePct": 58.7
-        },
-        {
-          "period": "2026-12-03T21",
-          "demandGw": 55.31,
-          "rampGwHr": 0.42,
-          "interchangeGw": 0.01,
-          "fuelsGw": {
-            "gas": 16.11,
-            "wind": 18.7,
-            "solar": 14.36,
-            "nuclear": 5.1,
-            "other": 4.54
-          },
-          "renewablePct": 56.2
-        },
-        {
-          "period": "2026-12-03T22",
-          "demandGw": 55.68,
-          "rampGwHr": 0.37,
-          "interchangeGw": -0.0,
-          "fuelsGw": {
-            "gas": 16.64,
-            "wind": 17.73,
-            "solar": 13.12,
-            "nuclear": 5.1,
-            "other": 4.51
-          },
-          "renewablePct": 54.0
-        },
-        {
-          "period": "2026-12-03T23",
-          "demandGw": 55.62,
-          "rampGwHr": -0.06,
-          "interchangeGw": -0.0,
-          "fuelsGw": {
-            "gas": 19.08,
-            "wind": 16.95,
-            "solar": 8.94,
-            "nuclear": 5.1,
-            "other": 4.81
-          },
-          "renewablePct": 47.2
-        },
-        {
-          "period": "2026-12-04T00",
-          "demandGw": 56.24,
-          "rampGwHr": 0.62,
-          "interchangeGw": -0.02,
-          "fuelsGw": {
-            "gas": 24.14,
-            "wind": 14.48,
-            "solar": 0.77,
-            "nuclear": 5.1,
-            "other": 6.34
-          },
-          "renewablePct": 30.2
-        },
-        {
-          "period": "2026-12-04T01",
-          "demandGw": 56.8,
-          "rampGwHr": 0.56,
-          "interchangeGw": 0.03,
-          "fuelsGw": {
-            "gas": 25.03,
-            "wind": 14.2,
-            "solar": 0.0,
-            "nuclear": 5.1,
-            "other": 6.89
-          },
-          "renewablePct": 27.9
-        },
-        {
-          "period": "2026-12-04T02",
-          "demandGw": 56.38,
-          "rampGwHr": -0.42,
-          "interchangeGw": 0.09,
-          "fuelsGw": {
-            "gas": 25.03,
-            "wind": 16.25,
-            "solar": 0.0,
-            "nuclear": 5.1,
-            "other": 6.5
-          },
-          "renewablePct": 30.9
-        },
-        {
-          "period": "2026-12-04T03",
-          "demandGw": 55.57,
-          "rampGwHr": -0.81,
-          "interchangeGw": -0.05,
-          "fuelsGw": {
-            "gas": 25.07,
-            "wind": 17.33,
-            "solar": 0.0,
-            "nuclear": 5.1,
-            "other": 6.4
-          },
-          "renewablePct": 32.2
-        },
-        {
-          "period": "2026-12-04T04",
-          "demandGw": 54.49,
-          "rampGwHr": -1.08,
-          "interchangeGw": -0.22,
-          "fuelsGw": {
-            "gas": 25.38,
-            "wind": 17.03,
-            "solar": 0.0,
-            "nuclear": 5.1,
-            "other": 6.34
-          },
-          "renewablePct": 31.7
-        },
         {
           "period": "2026-12-04T05",
           "demandGw": 52.47,
@@ -1451,6 +1115,342 @@
             "other": 5.03
           },
           "renewablePct": 45.6
+        },
+        {
+          "period": "2026-12-07T05",
+          "demandGw": 49.65,
+          "rampGwHr": -2.04,
+          "interchangeGw": -0.18,
+          "fuelsGw": {
+            "gas": 17.39,
+            "wind": 22.19,
+            "solar": 0.0,
+            "nuclear": 5.09,
+            "other": 4.99
+          },
+          "renewablePct": 44.7
+        },
+        {
+          "period": "2026-12-07T06",
+          "demandGw": 47.31,
+          "rampGwHr": -2.34,
+          "interchangeGw": -0.16,
+          "fuelsGw": {
+            "gas": 16.92,
+            "wind": 22.17,
+            "solar": 0.0,
+            "nuclear": 5.09,
+            "other": 4.71
+          },
+          "renewablePct": 45.3
+        },
+        {
+          "period": "2026-12-07T07",
+          "demandGw": 45.64,
+          "rampGwHr": -1.67,
+          "interchangeGw": -0.18,
+          "fuelsGw": {
+            "gas": 15.94,
+            "wind": 22.52,
+            "solar": 0.0,
+            "nuclear": 5.1,
+            "other": 4.34
+          },
+          "renewablePct": 47.0
+        },
+        {
+          "period": "2026-12-07T08",
+          "demandGw": 44.7,
+          "rampGwHr": -0.94,
+          "interchangeGw": -0.18,
+          "fuelsGw": {
+            "gas": 15.95,
+            "wind": 21.87,
+            "solar": 0.0,
+            "nuclear": 5.1,
+            "other": 3.94
+          },
+          "renewablePct": 46.7
+        },
+        {
+          "period": "2026-12-07T09",
+          "demandGw": 44.27,
+          "rampGwHr": -0.43,
+          "interchangeGw": -0.18,
+          "fuelsGw": {
+            "gas": 15.5,
+            "wind": 20.67,
+            "solar": 0.0,
+            "nuclear": 5.1,
+            "other": 3.71
+          },
+          "renewablePct": 46.0
+        },
+        {
+          "period": "2026-12-07T10",
+          "demandGw": 44.24,
+          "rampGwHr": -0.03,
+          "interchangeGw": -0.18,
+          "fuelsGw": {
+            "gas": 17.18,
+            "wind": 18.08,
+            "solar": 0.0,
+            "nuclear": 5.1,
+            "other": 3.91
+          },
+          "renewablePct": 40.8
+        },
+        {
+          "period": "2026-12-07T11",
+          "demandGw": 45.28,
+          "rampGwHr": 1.04,
+          "interchangeGw": -0.08,
+          "fuelsGw": {
+            "gas": 19.45,
+            "wind": 15.61,
+            "solar": 0.0,
+            "nuclear": 5.1,
+            "other": 4.69
+          },
+          "renewablePct": 34.8
+        },
+        {
+          "period": "2026-12-07T12",
+          "demandGw": 47.65,
+          "rampGwHr": 2.37,
+          "interchangeGw": -0.04,
+          "fuelsGw": {
+            "gas": 21.54,
+            "wind": 12.76,
+            "solar": 0.0,
+            "nuclear": 5.1,
+            "other": 6.51
+          },
+          "renewablePct": 27.8
+        },
+        {
+          "period": "2026-12-07T13",
+          "demandGw": 51.17,
+          "rampGwHr": 3.52,
+          "interchangeGw": 0.11,
+          "fuelsGw": {
+            "gas": 22.56,
+            "wind": 10.38,
+            "solar": 0.0,
+            "nuclear": 5.1,
+            "other": 7.73
+          },
+          "renewablePct": 22.7
+        },
+        {
+          "period": "2026-12-07T14",
+          "demandGw": 53.06,
+          "rampGwHr": 1.89,
+          "interchangeGw": 0.48,
+          "fuelsGw": {
+            "gas": 22.66,
+            "wind": 9.44,
+            "solar": 0.84,
+            "nuclear": 5.1,
+            "other": 8.1
+          },
+          "renewablePct": 22.3
+        },
+        {
+          "period": "2026-12-07T15",
+          "demandGw": 53.22,
+          "rampGwHr": 0.16,
+          "interchangeGw": 0.71,
+          "fuelsGw": {
+            "gas": 21.98,
+            "wind": 8.17,
+            "solar": 9.27,
+            "nuclear": 5.1,
+            "other": 7.75
+          },
+          "renewablePct": 33.4
+        },
+        {
+          "period": "2026-12-07T16",
+          "demandGw": 53.26,
+          "rampGwHr": 0.04,
+          "interchangeGw": 0.3,
+          "fuelsGw": {
+            "gas": 19.05,
+            "wind": 7.38,
+            "solar": 17.37,
+            "nuclear": 5.1,
+            "other": 5.93
+          },
+          "renewablePct": 45.1
+        },
+        {
+          "period": "2026-12-07T17",
+          "demandGw": 51.88,
+          "rampGwHr": -1.38,
+          "interchangeGw": 0.26,
+          "fuelsGw": {
+            "gas": 18.92,
+            "wind": 5.25,
+            "solar": 18.98,
+            "nuclear": 5.1,
+            "other": 5.64
+          },
+          "renewablePct": 45.0
+        },
+        {
+          "period": "2026-12-07T18",
+          "demandGw": 51.13,
+          "rampGwHr": -0.75,
+          "interchangeGw": 0.06,
+          "fuelsGw": {
+            "gas": 18.57,
+            "wind": 3.76,
+            "solar": 20.73,
+            "nuclear": 5.09,
+            "other": 5.47
+          },
+          "renewablePct": 45.7
+        },
+        {
+          "period": "2026-12-07T19",
+          "demandGw": 50.95,
+          "rampGwHr": -0.18,
+          "interchangeGw": -0.0,
+          "fuelsGw": {
+            "gas": 18.41,
+            "wind": 3.03,
+            "solar": 21.88,
+            "nuclear": 5.1,
+            "other": 5.17
+          },
+          "renewablePct": 46.5
+        },
+        {
+          "period": "2026-12-07T20",
+          "demandGw": 51.45,
+          "rampGwHr": 0.5,
+          "interchangeGw": -0.0,
+          "fuelsGw": {
+            "gas": 19.26,
+            "wind": 2.48,
+            "solar": 23.53,
+            "nuclear": 5.1,
+            "other": 5.1
+          },
+          "renewablePct": 46.9
+        },
+        {
+          "period": "2026-12-07T21",
+          "demandGw": 51.24,
+          "rampGwHr": -0.21,
+          "interchangeGw": -0.0,
+          "fuelsGw": {
+            "gas": 19.41,
+            "wind": 1.95,
+            "solar": 25.0,
+            "nuclear": 5.1,
+            "other": 5.16
+          },
+          "renewablePct": 47.6
+        },
+        {
+          "period": "2026-12-07T22",
+          "demandGw": 50.28,
+          "rampGwHr": -0.96,
+          "interchangeGw": -0.0,
+          "fuelsGw": {
+            "gas": 19.32,
+            "wind": 1.43,
+            "solar": 23.43,
+            "nuclear": 5.1,
+            "other": 4.81
+          },
+          "renewablePct": 46.0
+        },
+        {
+          "period": "2026-12-07T23",
+          "demandGw": 51.1,
+          "rampGwHr": 0.82,
+          "interchangeGw": -0.01,
+          "fuelsGw": {
+            "gas": 27.1,
+            "wind": 1.28,
+            "solar": 11.6,
+            "nuclear": 5.1,
+            "other": 5.58
+          },
+          "renewablePct": 25.5
+        },
+        {
+          "period": "2026-12-08T00",
+          "demandGw": 53.08,
+          "rampGwHr": 1.98,
+          "interchangeGw": -0.09,
+          "fuelsGw": {
+            "gas": 32.87,
+            "wind": 1.31,
+            "solar": 0.72,
+            "nuclear": 5.09,
+            "other": 7.63
+          },
+          "renewablePct": 4.6
+        },
+        {
+          "period": "2026-12-08T01",
+          "demandGw": 54.74,
+          "rampGwHr": 1.66,
+          "interchangeGw": -0.09,
+          "fuelsGw": {
+            "gas": 33.67,
+            "wind": 1.9,
+            "solar": 0.0,
+            "nuclear": 5.04,
+            "other": 8.35
+          },
+          "renewablePct": 4.3
+        },
+        {
+          "period": "2026-12-08T02",
+          "demandGw": 55.11,
+          "rampGwHr": 0.37,
+          "interchangeGw": -0.15,
+          "fuelsGw": {
+            "gas": 34.23,
+            "wind": 2.62,
+            "solar": 0.0,
+            "nuclear": 5.04,
+            "other": 8.43
+          },
+          "renewablePct": 5.6
+        },
+        {
+          "period": "2026-12-08T03",
+          "demandGw": 55.12,
+          "rampGwHr": 0.01,
+          "interchangeGw": -0.08,
+          "fuelsGw": {
+            "gas": 34.44,
+            "wind": 2.93,
+            "solar": 0.0,
+            "nuclear": 5.04,
+            "other": 8.44
+          },
+          "renewablePct": 6.1
+        },
+        {
+          "period": "2026-12-08T04",
+          "demandGw": 54.24,
+          "rampGwHr": -0.88,
+          "interchangeGw": -0.17,
+          "fuelsGw": {
+            "gas": 34.66,
+            "wind": 3.02,
+            "solar": 0.0,
+            "nuclear": 5.05,
+            "other": 8.39
+          },
+          "renewablePct": 6.1
         }
       ]
     },
@@ -1461,342 +1461,6 @@
       "z": -0.4,
       "capacityGw": 165.0,
       "series": [
-        {
-          "period": "2026-12-03T05",
-          "demandGw": 94.48,
-          "rampGwHr": -3.11,
-          "interchangeGw": 0.55,
-          "fuelsGw": {
-            "gas": 40.44,
-            "wind": 8.05,
-            "solar": 0.0,
-            "nuclear": 29.53,
-            "other": 13.18
-          },
-          "renewablePct": 10.1
-        },
-        {
-          "period": "2026-12-03T06",
-          "demandGw": 92.62,
-          "rampGwHr": -1.86,
-          "interchangeGw": -2.68,
-          "fuelsGw": {
-            "gas": 39.45,
-            "wind": 7.93,
-            "solar": 0.0,
-            "nuclear": 29.52,
-            "other": 12.86
-          },
-          "renewablePct": 10.1
-        },
-        {
-          "period": "2026-12-03T07",
-          "demandGw": 91.35,
-          "rampGwHr": -1.27,
-          "interchangeGw": -2.66,
-          "fuelsGw": {
-            "gas": 39.26,
-            "wind": 7.75,
-            "solar": 0.0,
-            "nuclear": 29.52,
-            "other": 12.15
-          },
-          "renewablePct": 9.7
-        },
-        {
-          "period": "2026-12-03T08",
-          "demandGw": 90.61,
-          "rampGwHr": -0.74,
-          "interchangeGw": -1.83,
-          "fuelsGw": {
-            "gas": 38.67,
-            "wind": 7.77,
-            "solar": 0.0,
-            "nuclear": 29.52,
-            "other": 12.0
-          },
-          "renewablePct": 9.8
-        },
-        {
-          "period": "2026-12-03T09",
-          "demandGw": 90.69,
-          "rampGwHr": 0.08,
-          "interchangeGw": -0.39,
-          "fuelsGw": {
-            "gas": 38.69,
-            "wind": 7.65,
-            "solar": 0.0,
-            "nuclear": 29.53,
-            "other": 12.25
-          },
-          "renewablePct": 9.7
-        },
-        {
-          "period": "2026-12-03T10",
-          "demandGw": 91.56,
-          "rampGwHr": 0.87,
-          "interchangeGw": 1.24,
-          "fuelsGw": {
-            "gas": 38.42,
-            "wind": 7.58,
-            "solar": 0.0,
-            "nuclear": 29.53,
-            "other": 12.59
-          },
-          "renewablePct": 9.6
-        },
-        {
-          "period": "2026-12-03T11",
-          "demandGw": 95.47,
-          "rampGwHr": 3.91,
-          "interchangeGw": 1.49,
-          "fuelsGw": {
-            "gas": 39.67,
-            "wind": 7.72,
-            "solar": 0.0,
-            "nuclear": 29.53,
-            "other": 14.48
-          },
-          "renewablePct": 10.8
-        },
-        {
-          "period": "2026-12-03T12",
-          "demandGw": 102.19,
-          "rampGwHr": 6.72,
-          "interchangeGw": 1.38,
-          "fuelsGw": {
-            "gas": 42.52,
-            "wind": 7.56,
-            "solar": 0.0,
-            "nuclear": 29.52,
-            "other": 16.47
-          },
-          "renewablePct": 11.5
-        },
-        {
-          "period": "2026-12-03T13",
-          "demandGw": 106.22,
-          "rampGwHr": 4.03,
-          "interchangeGw": 1.4,
-          "fuelsGw": {
-            "gas": 44.22,
-            "wind": 7.24,
-            "solar": 0.16,
-            "nuclear": 29.52,
-            "other": 18.43
-          },
-          "renewablePct": 11.2
-        },
-        {
-          "period": "2026-12-03T14",
-          "demandGw": 104.17,
-          "rampGwHr": -2.05,
-          "interchangeGw": 1.42,
-          "fuelsGw": {
-            "gas": 42.15,
-            "wind": 7.31,
-            "solar": 2.94,
-            "nuclear": 29.52,
-            "other": 17.9
-          },
-          "renewablePct": 13.6
-        },
-        {
-          "period": "2026-12-03T15",
-          "demandGw": 100.08,
-          "rampGwHr": -4.09,
-          "interchangeGw": 1.23,
-          "fuelsGw": {
-            "gas": 40.02,
-            "wind": 6.32,
-            "solar": 7.03,
-            "nuclear": 29.53,
-            "other": 14.91
-          },
-          "renewablePct": 15.5
-        },
-        {
-          "period": "2026-12-03T16",
-          "demandGw": 98.1,
-          "rampGwHr": -1.98,
-          "interchangeGw": 0.77,
-          "fuelsGw": {
-            "gas": 40.2,
-            "wind": 4.68,
-            "solar": 8.34,
-            "nuclear": 29.52,
-            "other": 13.27
-          },
-          "renewablePct": 14.5
-        },
-        {
-          "period": "2026-12-03T17",
-          "demandGw": 96.69,
-          "rampGwHr": -1.41,
-          "interchangeGw": 0.51,
-          "fuelsGw": {
-            "gas": 40.52,
-            "wind": 3.22,
-            "solar": 8.62,
-            "nuclear": 29.49,
-            "other": 12.99
-          },
-          "renewablePct": 13.4
-        },
-        {
-          "period": "2026-12-03T18",
-          "demandGw": 95.19,
-          "rampGwHr": -1.5,
-          "interchangeGw": 0.85,
-          "fuelsGw": {
-            "gas": 39.8,
-            "wind": 2.43,
-            "solar": 8.61,
-            "nuclear": 29.48,
-            "other": 12.97
-          },
-          "renewablePct": 12.8
-        },
-        {
-          "period": "2026-12-03T19",
-          "demandGw": 94.97,
-          "rampGwHr": -0.22,
-          "interchangeGw": 1.49,
-          "fuelsGw": {
-            "gas": 40.3,
-            "wind": 2.09,
-            "solar": 8.37,
-            "nuclear": 29.46,
-            "other": 12.9
-          },
-          "renewablePct": 12.2
-        },
-        {
-          "period": "2026-12-03T20",
-          "demandGw": 94.85,
-          "rampGwHr": -0.12,
-          "interchangeGw": 1.66,
-          "fuelsGw": {
-            "gas": 40.42,
-            "wind": 1.81,
-            "solar": 8.23,
-            "nuclear": 29.45,
-            "other": 12.92
-          },
-          "renewablePct": 11.8
-        },
-        {
-          "period": "2026-12-03T21",
-          "demandGw": 93.92,
-          "rampGwHr": -0.93,
-          "interchangeGw": 1.76,
-          "fuelsGw": {
-            "gas": 40.36,
-            "wind": 1.5,
-            "solar": 5.88,
-            "nuclear": 29.43,
-            "other": 13.29
-          },
-          "renewablePct": 9.7
-        },
-        {
-          "period": "2026-12-03T22",
-          "demandGw": 96.11,
-          "rampGwHr": 2.19,
-          "interchangeGw": 1.79,
-          "fuelsGw": {
-            "gas": 42.9,
-            "wind": 1.79,
-            "solar": 1.32,
-            "nuclear": 29.43,
-            "other": 16.0
-          },
-          "renewablePct": 7.2
-        },
-        {
-          "period": "2026-12-03T23",
-          "demandGw": 100.78,
-          "rampGwHr": 4.67,
-          "interchangeGw": 1.72,
-          "fuelsGw": {
-            "gas": 45.27,
-            "wind": 2.75,
-            "solar": 0.07,
-            "nuclear": 29.44,
-            "other": 18.58
-          },
-          "renewablePct": 7.6
-        },
-        {
-          "period": "2026-12-04T00",
-          "demandGw": 101.51,
-          "rampGwHr": 0.73,
-          "interchangeGw": 1.57,
-          "fuelsGw": {
-            "gas": 45.02,
-            "wind": 4.1,
-            "solar": 0.06,
-            "nuclear": 29.44,
-            "other": 18.65
-          },
-          "renewablePct": 8.8
-        },
-        {
-          "period": "2026-12-04T01",
-          "demandGw": 101.01,
-          "rampGwHr": -0.5,
-          "interchangeGw": 1.29,
-          "fuelsGw": {
-            "gas": 43.6,
-            "wind": 5.67,
-            "solar": 0.06,
-            "nuclear": 29.45,
-            "other": 18.18
-          },
-          "renewablePct": 10.2
-        },
-        {
-          "period": "2026-12-04T02",
-          "demandGw": 99.83,
-          "rampGwHr": -1.18,
-          "interchangeGw": 1.18,
-          "fuelsGw": {
-            "gas": 43.34,
-            "wind": 6.33,
-            "solar": 0.06,
-            "nuclear": 29.45,
-            "other": 17.49
-          },
-          "renewablePct": 9.9
-        },
-        {
-          "period": "2026-12-04T03",
-          "demandGw": 97.53,
-          "rampGwHr": -2.3,
-          "interchangeGw": 1.08,
-          "fuelsGw": {
-            "gas": 42.16,
-            "wind": 6.38,
-            "solar": 0.06,
-            "nuclear": 29.47,
-            "other": 16.57
-          },
-          "renewablePct": 9.0
-        },
-        {
-          "period": "2026-12-04T04",
-          "demandGw": 95.13,
-          "rampGwHr": -2.4,
-          "interchangeGw": 1.33,
-          "fuelsGw": {
-            "gas": 41.97,
-            "wind": 5.66,
-            "solar": 0.06,
-            "nuclear": 29.47,
-            "other": 15.88
-          },
-          "renewablePct": 8.0
-        },
         {
           "period": "2026-12-04T05",
           "demandGw": 91.7,
@@ -2804,6 +2468,342 @@
             "other": 12.38
           },
           "renewablePct": 13.7
+        },
+        {
+          "period": "2026-12-07T05",
+          "demandGw": 86.62,
+          "rampGwHr": -3.15,
+          "interchangeGw": 1.19,
+          "fuelsGw": {
+            "gas": 34.11,
+            "wind": 10.81,
+            "solar": 0.0,
+            "nuclear": 30.32,
+            "other": 11.6
+          },
+          "renewablePct": 13.4
+        },
+        {
+          "period": "2026-12-07T06",
+          "demandGw": 86.47,
+          "rampGwHr": -0.15,
+          "interchangeGw": 1.25,
+          "fuelsGw": {
+            "gas": 32.1,
+            "wind": 10.61,
+            "solar": 0.0,
+            "nuclear": 30.31,
+            "other": 11.38
+          },
+          "renewablePct": 13.5
+        },
+        {
+          "period": "2026-12-07T07",
+          "demandGw": 82.38,
+          "rampGwHr": -4.09,
+          "interchangeGw": 1.3,
+          "fuelsGw": {
+            "gas": 30.89,
+            "wind": 10.6,
+            "solar": 0.0,
+            "nuclear": 30.31,
+            "other": 11.31
+          },
+          "renewablePct": 13.6
+        },
+        {
+          "period": "2026-12-07T08",
+          "demandGw": 81.2,
+          "rampGwHr": -1.18,
+          "interchangeGw": 1.37,
+          "fuelsGw": {
+            "gas": 30.3,
+            "wind": 10.68,
+            "solar": 0.0,
+            "nuclear": 30.3,
+            "other": 11.31
+          },
+          "renewablePct": 13.8
+        },
+        {
+          "period": "2026-12-07T09",
+          "demandGw": 80.89,
+          "rampGwHr": -0.31,
+          "interchangeGw": 1.72,
+          "fuelsGw": {
+            "gas": 30.06,
+            "wind": 10.19,
+            "solar": 0.0,
+            "nuclear": 30.3,
+            "other": 11.46
+          },
+          "renewablePct": 13.3
+        },
+        {
+          "period": "2026-12-07T10",
+          "demandGw": 80.71,
+          "rampGwHr": -0.18,
+          "interchangeGw": 1.36,
+          "fuelsGw": {
+            "gas": 29.91,
+            "wind": 9.91,
+            "solar": 0.0,
+            "nuclear": 30.31,
+            "other": 11.51
+          },
+          "renewablePct": 13.2
+        },
+        {
+          "period": "2026-12-07T11",
+          "demandGw": 83.47,
+          "rampGwHr": 2.76,
+          "interchangeGw": 1.54,
+          "fuelsGw": {
+            "gas": 31.32,
+            "wind": 9.55,
+            "solar": 0.0,
+            "nuclear": 30.3,
+            "other": 11.95
+          },
+          "renewablePct": 13.0
+        },
+        {
+          "period": "2026-12-07T12",
+          "demandGw": 90.07,
+          "rampGwHr": 6.6,
+          "interchangeGw": 1.57,
+          "fuelsGw": {
+            "gas": 35.83,
+            "wind": 9.39,
+            "solar": 0.0,
+            "nuclear": 30.29,
+            "other": 12.99
+          },
+          "renewablePct": 13.0
+        },
+        {
+          "period": "2026-12-07T13",
+          "demandGw": 94.84,
+          "rampGwHr": 4.77,
+          "interchangeGw": 1.6,
+          "fuelsGw": {
+            "gas": 39.21,
+            "wind": 8.35,
+            "solar": 0.03,
+            "nuclear": 30.29,
+            "other": 14.77
+          },
+          "renewablePct": 12.9
+        },
+        {
+          "period": "2026-12-07T14",
+          "demandGw": 95.64,
+          "rampGwHr": 0.8,
+          "interchangeGw": 1.49,
+          "fuelsGw": {
+            "gas": 40.7,
+            "wind": 6.96,
+            "solar": 1.25,
+            "nuclear": 30.31,
+            "other": 15.52
+          },
+          "renewablePct": 11.9
+        },
+        {
+          "period": "2026-12-07T15",
+          "demandGw": 94.77,
+          "rampGwHr": -0.87,
+          "interchangeGw": 1.52,
+          "fuelsGw": {
+            "gas": 39.89,
+            "wind": 6.08,
+            "solar": 4.05,
+            "nuclear": 30.33,
+            "other": 13.69
+          },
+          "renewablePct": 12.2
+        },
+        {
+          "period": "2026-12-07T16",
+          "demandGw": 94.42,
+          "rampGwHr": -0.35,
+          "interchangeGw": 1.37,
+          "fuelsGw": {
+            "gas": 38.57,
+            "wind": 6.07,
+            "solar": 6.17,
+            "nuclear": 30.34,
+            "other": 12.48
+          },
+          "renewablePct": 14.3
+        },
+        {
+          "period": "2026-12-07T17",
+          "demandGw": 93.57,
+          "rampGwHr": -0.85,
+          "interchangeGw": 1.12,
+          "fuelsGw": {
+            "gas": 38.26,
+            "wind": 5.28,
+            "solar": 6.86,
+            "nuclear": 30.35,
+            "other": 12.17
+          },
+          "renewablePct": 14.2
+        },
+        {
+          "period": "2026-12-07T18",
+          "demandGw": 93.08,
+          "rampGwHr": -0.49,
+          "interchangeGw": 0.93,
+          "fuelsGw": {
+            "gas": 36.52,
+            "wind": 4.74,
+            "solar": 7.32,
+            "nuclear": 30.37,
+            "other": 12.66
+          },
+          "renewablePct": 14.7
+        },
+        {
+          "period": "2026-12-07T19",
+          "demandGw": 93.2,
+          "rampGwHr": 0.12,
+          "interchangeGw": 1.35,
+          "fuelsGw": {
+            "gas": 36.42,
+            "wind": 4.53,
+            "solar": 7.66,
+            "nuclear": 30.37,
+            "other": 12.96
+          },
+          "renewablePct": 14.8
+        },
+        {
+          "period": "2026-12-07T20",
+          "demandGw": 93.53,
+          "rampGwHr": 0.33,
+          "interchangeGw": 1.22,
+          "fuelsGw": {
+            "gas": 36.14,
+            "wind": 4.22,
+            "solar": 7.75,
+            "nuclear": 30.38,
+            "other": 13.1
+          },
+          "renewablePct": 14.6
+        },
+        {
+          "period": "2026-12-07T21",
+          "demandGw": 94.66,
+          "rampGwHr": 1.13,
+          "interchangeGw": 1.22,
+          "fuelsGw": {
+            "gas": 38.15,
+            "wind": 4.11,
+            "solar": 5.95,
+            "nuclear": 30.38,
+            "other": 13.63
+          },
+          "renewablePct": 12.6
+        },
+        {
+          "period": "2026-12-07T22",
+          "demandGw": 98.24,
+          "rampGwHr": 3.58,
+          "interchangeGw": 1.18,
+          "fuelsGw": {
+            "gas": 41.6,
+            "wind": 4.14,
+            "solar": 1.8,
+            "nuclear": 30.39,
+            "other": 15.96
+          },
+          "renewablePct": 9.8
+        },
+        {
+          "period": "2026-12-07T23",
+          "demandGw": 103.56,
+          "rampGwHr": 5.32,
+          "interchangeGw": 1.04,
+          "fuelsGw": {
+            "gas": 45.02,
+            "wind": 4.14,
+            "solar": 0.04,
+            "nuclear": 30.39,
+            "other": 18.46
+          },
+          "renewablePct": 8.8
+        },
+        {
+          "period": "2026-12-08T00",
+          "demandGw": 104.67,
+          "rampGwHr": 1.11,
+          "interchangeGw": 1.06,
+          "fuelsGw": {
+            "gas": 45.93,
+            "wind": 4.48,
+            "solar": 0.01,
+            "nuclear": 30.4,
+            "other": 19.22
+          },
+          "renewablePct": 8.8
+        },
+        {
+          "period": "2026-12-08T01",
+          "demandGw": 104.34,
+          "rampGwHr": -0.33,
+          "interchangeGw": 1.1,
+          "fuelsGw": {
+            "gas": 45.27,
+            "wind": 5.42,
+            "solar": 0.01,
+            "nuclear": 30.41,
+            "other": 19.28
+          },
+          "renewablePct": 9.8
+        },
+        {
+          "period": "2026-12-08T02",
+          "demandGw": 103.5,
+          "rampGwHr": -0.84,
+          "interchangeGw": 0.79,
+          "fuelsGw": {
+            "gas": 44.98,
+            "wind": 6.29,
+            "solar": 0.01,
+            "nuclear": 30.41,
+            "other": 18.82
+          },
+          "renewablePct": 10.2
+        },
+        {
+          "period": "2026-12-08T03",
+          "demandGw": 101.33,
+          "rampGwHr": -2.17,
+          "interchangeGw": 1.19,
+          "fuelsGw": {
+            "gas": 44.7,
+            "wind": 6.78,
+            "solar": 0.01,
+            "nuclear": 30.31,
+            "other": 17.66
+          },
+          "renewablePct": 9.6
+        },
+        {
+          "period": "2026-12-08T04",
+          "demandGw": 98.44,
+          "rampGwHr": -2.89,
+          "interchangeGw": 1.23,
+          "fuelsGw": {
+            "gas": 43.54,
+            "wind": 6.84,
+            "solar": 0.01,
+            "nuclear": 30.18,
+            "other": 15.97
+          },
+          "renewablePct": 8.6
         }
       ]
     },
@@ -2814,342 +2814,6 @@
       "z": 0.5,
       "capacityGw": 56.0,
       "series": [
-        {
-          "period": "2026-12-03T05",
-          "demandGw": 26.5,
-          "rampGwHr": -0.46,
-          "interchangeGw": -4.76,
-          "fuelsGw": {
-            "gas": 10.09,
-            "wind": 3.4,
-            "solar": 0.0,
-            "nuclear": 2.21,
-            "other": 1.92
-          },
-          "renewablePct": 30.2
-        },
-        {
-          "period": "2026-12-03T06",
-          "demandGw": 26.11,
-          "rampGwHr": -0.39,
-          "interchangeGw": -5.42,
-          "fuelsGw": {
-            "gas": 9.92,
-            "wind": 3.16,
-            "solar": 0.0,
-            "nuclear": 2.22,
-            "other": 1.73
-          },
-          "renewablePct": 28.7
-        },
-        {
-          "period": "2026-12-03T07",
-          "demandGw": 24.88,
-          "rampGwHr": -1.23,
-          "interchangeGw": -5.74,
-          "fuelsGw": {
-            "gas": 10.17,
-            "wind": 3.34,
-            "solar": 0.0,
-            "nuclear": 2.22,
-            "other": 1.65
-          },
-          "renewablePct": 28.7
-        },
-        {
-          "period": "2026-12-03T08",
-          "demandGw": 23.56,
-          "rampGwHr": -1.32,
-          "interchangeGw": -5.78,
-          "fuelsGw": {
-            "gas": 10.04,
-            "wind": 3.23,
-            "solar": 0.0,
-            "nuclear": 2.22,
-            "other": 1.5
-          },
-          "renewablePct": 27.8
-        },
-        {
-          "period": "2026-12-03T09",
-          "demandGw": 22.98,
-          "rampGwHr": -0.58,
-          "interchangeGw": -6.19,
-          "fuelsGw": {
-            "gas": 10.09,
-            "wind": 3.39,
-            "solar": 0.0,
-            "nuclear": 2.22,
-            "other": 1.31
-          },
-          "renewablePct": 27.6
-        },
-        {
-          "period": "2026-12-03T10",
-          "demandGw": 22.51,
-          "rampGwHr": -0.47,
-          "interchangeGw": -6.42,
-          "fuelsGw": {
-            "gas": 10.12,
-            "wind": 3.53,
-            "solar": 0.0,
-            "nuclear": 2.22,
-            "other": 1.28
-          },
-          "renewablePct": 28.0
-        },
-        {
-          "period": "2026-12-03T11",
-          "demandGw": 22.09,
-          "rampGwHr": -0.42,
-          "interchangeGw": -6.58,
-          "fuelsGw": {
-            "gas": 10.03,
-            "wind": 3.54,
-            "solar": 0.0,
-            "nuclear": 2.22,
-            "other": 1.2
-          },
-          "renewablePct": 27.9
-        },
-        {
-          "period": "2026-12-03T12",
-          "demandGw": 22.05,
-          "rampGwHr": -0.04,
-          "interchangeGw": -6.42,
-          "fuelsGw": {
-            "gas": 10.22,
-            "wind": 3.56,
-            "solar": 0.0,
-            "nuclear": 2.22,
-            "other": 1.16
-          },
-          "renewablePct": 27.4
-        },
-        {
-          "period": "2026-12-03T13",
-          "demandGw": 21.97,
-          "rampGwHr": -0.08,
-          "interchangeGw": -5.9,
-          "fuelsGw": {
-            "gas": 10.06,
-            "wind": 3.66,
-            "solar": 0.0,
-            "nuclear": 2.22,
-            "other": 1.26
-          },
-          "renewablePct": 28.6
-        },
-        {
-          "period": "2026-12-03T14",
-          "demandGw": 22.82,
-          "rampGwHr": 0.85,
-          "interchangeGw": -4.99,
-          "fuelsGw": {
-            "gas": 10.05,
-            "wind": 3.47,
-            "solar": 0.0,
-            "nuclear": 2.22,
-            "other": 1.66
-          },
-          "renewablePct": 29.5
-        },
-        {
-          "period": "2026-12-03T15",
-          "demandGw": 24.56,
-          "rampGwHr": 1.74,
-          "interchangeGw": -5.0,
-          "fuelsGw": {
-            "gas": 10.09,
-            "wind": 3.43,
-            "solar": 0.1,
-            "nuclear": 2.22,
-            "other": 1.75
-          },
-          "renewablePct": 30.0
-        },
-        {
-          "period": "2026-12-03T16",
-          "demandGw": 26.65,
-          "rampGwHr": 2.09,
-          "interchangeGw": -4.81,
-          "fuelsGw": {
-            "gas": 10.11,
-            "wind": 2.98,
-            "solar": 3.87,
-            "nuclear": 2.22,
-            "other": 1.54
-          },
-          "renewablePct": 40.5
-        },
-        {
-          "period": "2026-12-03T17",
-          "demandGw": 28.86,
-          "rampGwHr": 2.21,
-          "interchangeGw": -4.04,
-          "fuelsGw": {
-            "gas": 10.43,
-            "wind": 2.82,
-            "solar": 7.96,
-            "nuclear": 2.22,
-            "other": 1.32
-          },
-          "renewablePct": 48.9
-        },
-        {
-          "period": "2026-12-03T18",
-          "demandGw": 30.56,
-          "rampGwHr": 1.7,
-          "interchangeGw": -3.78,
-          "fuelsGw": {
-            "gas": 10.51,
-            "wind": 2.84,
-            "solar": 9.75,
-            "nuclear": 2.22,
-            "other": 1.43
-          },
-          "renewablePct": 52.4
-        },
-        {
-          "period": "2026-12-03T19",
-          "demandGw": 31.75,
-          "rampGwHr": 1.19,
-          "interchangeGw": -4.14,
-          "fuelsGw": {
-            "gas": 10.28,
-            "wind": 3.25,
-            "solar": 10.58,
-            "nuclear": 2.22,
-            "other": 1.36
-          },
-          "renewablePct": 54.9
-        },
-        {
-          "period": "2026-12-03T20",
-          "demandGw": 31.38,
-          "rampGwHr": -0.37,
-          "interchangeGw": -4.45,
-          "fuelsGw": {
-            "gas": 10.06,
-            "wind": 3.4,
-            "solar": 10.16,
-            "nuclear": 2.22,
-            "other": 1.27
-          },
-          "renewablePct": 54.7
-        },
-        {
-          "period": "2026-12-03T21",
-          "demandGw": 29.87,
-          "rampGwHr": -1.51,
-          "interchangeGw": -3.84,
-          "fuelsGw": {
-            "gas": 9.71,
-            "wind": 3.69,
-            "solar": 8.75,
-            "nuclear": 2.22,
-            "other": 1.32
-          },
-          "renewablePct": 53.6
-        },
-        {
-          "period": "2026-12-03T22",
-          "demandGw": 27.77,
-          "rampGwHr": -2.1,
-          "interchangeGw": -3.53,
-          "fuelsGw": {
-            "gas": 10.63,
-            "wind": 3.94,
-            "solar": 5.99,
-            "nuclear": 2.22,
-            "other": 1.35
-          },
-          "renewablePct": 46.7
-        },
-        {
-          "period": "2026-12-03T23",
-          "demandGw": 26.98,
-          "rampGwHr": -0.79,
-          "interchangeGw": -3.67,
-          "fuelsGw": {
-            "gas": 10.64,
-            "wind": 3.78,
-            "solar": 4.55,
-            "nuclear": 2.22,
-            "other": 1.45
-          },
-          "renewablePct": 43.2
-        },
-        {
-          "period": "2026-12-04T00",
-          "demandGw": 26.4,
-          "rampGwHr": -0.58,
-          "interchangeGw": -4.3,
-          "fuelsGw": {
-            "gas": 10.72,
-            "wind": 4.02,
-            "solar": 1.82,
-            "nuclear": 2.22,
-            "other": 1.75
-          },
-          "renewablePct": 37.0
-        },
-        {
-          "period": "2026-12-04T01",
-          "demandGw": 27.51,
-          "rampGwHr": 1.11,
-          "interchangeGw": -5.26,
-          "fuelsGw": {
-            "gas": 10.44,
-            "wind": 4.1,
-            "solar": 0.07,
-            "nuclear": 2.22,
-            "other": 1.97
-          },
-          "renewablePct": 32.7
-        },
-        {
-          "period": "2026-12-04T02",
-          "demandGw": 28.44,
-          "rampGwHr": 0.93,
-          "interchangeGw": -4.92,
-          "fuelsGw": {
-            "gas": 10.81,
-            "wind": 4.61,
-            "solar": 0.0,
-            "nuclear": 2.22,
-            "other": 2.2
-          },
-          "renewablePct": 34.3
-        },
-        {
-          "period": "2026-12-04T03",
-          "demandGw": 28.24,
-          "rampGwHr": -0.2,
-          "interchangeGw": -5.2,
-          "fuelsGw": {
-            "gas": 10.17,
-            "wind": 4.86,
-            "solar": 0.0,
-            "nuclear": 2.22,
-            "other": 2.19
-          },
-          "renewablePct": 36.3
-        },
-        {
-          "period": "2026-12-04T04",
-          "demandGw": 27.92,
-          "rampGwHr": -0.32,
-          "interchangeGw": -5.86,
-          "fuelsGw": {
-            "gas": 10.07,
-            "wind": 5.18,
-            "solar": 0.0,
-            "nuclear": 2.22,
-            "other": 2.03
-          },
-          "renewablePct": 36.9
-        },
         {
           "period": "2026-12-04T05",
           "demandGw": 27.47,
@@ -4157,6 +3821,342 @@
             "other": 1.91
           },
           "renewablePct": 28.1
+        },
+        {
+          "period": "2026-12-07T05",
+          "demandGw": 26.36,
+          "rampGwHr": -0.33,
+          "interchangeGw": -6.18,
+          "fuelsGw": {
+            "gas": 8.97,
+            "wind": 1.85,
+            "solar": 0.0,
+            "nuclear": 2.22,
+            "other": 1.9
+          },
+          "renewablePct": 25.1
+        },
+        {
+          "period": "2026-12-07T06",
+          "demandGw": 26.04,
+          "rampGwHr": -0.32,
+          "interchangeGw": -6.04,
+          "fuelsGw": {
+            "gas": 9.09,
+            "wind": 1.59,
+            "solar": 0.0,
+            "nuclear": 2.22,
+            "other": 1.89
+          },
+          "renewablePct": 23.5
+        },
+        {
+          "period": "2026-12-07T07",
+          "demandGw": 24.79,
+          "rampGwHr": -1.25,
+          "interchangeGw": -6.1,
+          "fuelsGw": {
+            "gas": 9.27,
+            "wind": 1.47,
+            "solar": 0.0,
+            "nuclear": 2.22,
+            "other": 1.84
+          },
+          "renewablePct": 22.3
+        },
+        {
+          "period": "2026-12-07T08",
+          "demandGw": 23.82,
+          "rampGwHr": -0.97,
+          "interchangeGw": -6.04,
+          "fuelsGw": {
+            "gas": 9.42,
+            "wind": 1.5,
+            "solar": 0.0,
+            "nuclear": 2.22,
+            "other": 1.7
+          },
+          "renewablePct": 21.6
+        },
+        {
+          "period": "2026-12-07T09",
+          "demandGw": 23.04,
+          "rampGwHr": -0.78,
+          "interchangeGw": -6.52,
+          "fuelsGw": {
+            "gas": 9.26,
+            "wind": 1.45,
+            "solar": 0.0,
+            "nuclear": 2.22,
+            "other": 1.55
+          },
+          "renewablePct": 20.7
+        },
+        {
+          "period": "2026-12-07T10",
+          "demandGw": 22.05,
+          "rampGwHr": -0.99,
+          "interchangeGw": -6.0,
+          "fuelsGw": {
+            "gas": 9.33,
+            "wind": 1.32,
+            "solar": 0.0,
+            "nuclear": 2.22,
+            "other": 1.47
+          },
+          "renewablePct": 19.5
+        },
+        {
+          "period": "2026-12-07T11",
+          "demandGw": 21.57,
+          "rampGwHr": -0.48,
+          "interchangeGw": -5.96,
+          "fuelsGw": {
+            "gas": 9.36,
+            "wind": 1.23,
+            "solar": 0.0,
+            "nuclear": 2.22,
+            "other": 1.45
+          },
+          "renewablePct": 18.8
+        },
+        {
+          "period": "2026-12-07T12",
+          "demandGw": 21.29,
+          "rampGwHr": -0.28,
+          "interchangeGw": -5.67,
+          "fuelsGw": {
+            "gas": 9.36,
+            "wind": 1.16,
+            "solar": 0.0,
+            "nuclear": 2.23,
+            "other": 1.45
+          },
+          "renewablePct": 18.4
+        },
+        {
+          "period": "2026-12-07T13",
+          "demandGw": 21.9,
+          "rampGwHr": 0.61,
+          "interchangeGw": -5.58,
+          "fuelsGw": {
+            "gas": 9.28,
+            "wind": 1.06,
+            "solar": 0.0,
+            "nuclear": 2.22,
+            "other": 1.47
+          },
+          "renewablePct": 18.0
+        },
+        {
+          "period": "2026-12-07T14",
+          "demandGw": 23.48,
+          "rampGwHr": 1.58,
+          "interchangeGw": -5.48,
+          "fuelsGw": {
+            "gas": 9.36,
+            "wind": 0.98,
+            "solar": 0.0,
+            "nuclear": 2.23,
+            "other": 1.74
+          },
+          "renewablePct": 19.0
+        },
+        {
+          "period": "2026-12-07T15",
+          "demandGw": 25.69,
+          "rampGwHr": 2.21,
+          "interchangeGw": -5.53,
+          "fuelsGw": {
+            "gas": 9.52,
+            "wind": 0.94,
+            "solar": 0.08,
+            "nuclear": 2.23,
+            "other": 1.92
+          },
+          "renewablePct": 20.0
+        },
+        {
+          "period": "2026-12-07T16",
+          "demandGw": 27.47,
+          "rampGwHr": 1.78,
+          "interchangeGw": -6.41,
+          "fuelsGw": {
+            "gas": 9.38,
+            "wind": 0.8,
+            "solar": 3.78,
+            "nuclear": 2.23,
+            "other": 1.65
+          },
+          "renewablePct": 34.9
+        },
+        {
+          "period": "2026-12-07T17",
+          "demandGw": 27.49,
+          "rampGwHr": 0.02,
+          "interchangeGw": -3.98,
+          "fuelsGw": {
+            "gas": 7.19,
+            "wind": 0.98,
+            "solar": 9.94,
+            "nuclear": 2.23,
+            "other": 1.14
+          },
+          "renewablePct": 56.1
+        },
+        {
+          "period": "2026-12-07T18",
+          "demandGw": 29.12,
+          "rampGwHr": 1.63,
+          "interchangeGw": -2.54,
+          "fuelsGw": {
+            "gas": 6.16,
+            "wind": 1.39,
+            "solar": 13.75,
+            "nuclear": 2.23,
+            "other": 1.02
+          },
+          "renewablePct": 65.8
+        },
+        {
+          "period": "2026-12-07T19",
+          "demandGw": 29.41,
+          "rampGwHr": 0.29,
+          "interchangeGw": -2.33,
+          "fuelsGw": {
+            "gas": 5.79,
+            "wind": 1.73,
+            "solar": 14.44,
+            "nuclear": 2.23,
+            "other": 0.99
+          },
+          "renewablePct": 68.1
+        },
+        {
+          "period": "2026-12-07T20",
+          "demandGw": 30.04,
+          "rampGwHr": 0.63,
+          "interchangeGw": -3.08,
+          "fuelsGw": {
+            "gas": 5.6,
+            "wind": 1.72,
+            "solar": 14.52,
+            "nuclear": 2.22,
+            "other": 1.04
+          },
+          "renewablePct": 68.8
+        },
+        {
+          "period": "2026-12-07T21",
+          "demandGw": 29.99,
+          "rampGwHr": -0.05,
+          "interchangeGw": -3.06,
+          "fuelsGw": {
+            "gas": 5.51,
+            "wind": 1.75,
+            "solar": 14.54,
+            "nuclear": 2.22,
+            "other": 1.01
+          },
+          "renewablePct": 69.1
+        },
+        {
+          "period": "2026-12-07T22",
+          "demandGw": 30.06,
+          "rampGwHr": 0.07,
+          "interchangeGw": -2.88,
+          "fuelsGw": {
+            "gas": 5.58,
+            "wind": 1.64,
+            "solar": 14.97,
+            "nuclear": 2.22,
+            "other": 0.95
+          },
+          "renewablePct": 69.2
+        },
+        {
+          "period": "2026-12-07T23",
+          "demandGw": 29.74,
+          "rampGwHr": -0.32,
+          "interchangeGw": -3.17,
+          "fuelsGw": {
+            "gas": 6.16,
+            "wind": 1.3,
+            "solar": 14.05,
+            "nuclear": 2.22,
+            "other": 1.06
+          },
+          "renewablePct": 66.2
+        },
+        {
+          "period": "2026-12-08T00",
+          "demandGw": 25.81,
+          "rampGwHr": -3.93,
+          "interchangeGw": -3.14,
+          "fuelsGw": {
+            "gas": 7.57,
+            "wind": 1.06,
+            "solar": 7.63,
+            "nuclear": 2.22,
+            "other": 1.42
+          },
+          "renewablePct": 50.8
+        },
+        {
+          "period": "2026-12-08T01",
+          "demandGw": 25.51,
+          "rampGwHr": -0.3,
+          "interchangeGw": -3.98,
+          "fuelsGw": {
+            "gas": 8.43,
+            "wind": 0.92,
+            "solar": 2.38,
+            "nuclear": 2.22,
+            "other": 1.64
+          },
+          "renewablePct": 31.7
+        },
+        {
+          "period": "2026-12-08T02",
+          "demandGw": 28.45,
+          "rampGwHr": 2.94,
+          "interchangeGw": -4.91,
+          "fuelsGw": {
+            "gas": 9.37,
+            "wind": 1.11,
+            "solar": 0.0,
+            "nuclear": 2.22,
+            "other": 2.04
+          },
+          "renewablePct": 21.4
+        },
+        {
+          "period": "2026-12-08T03",
+          "demandGw": 28.46,
+          "rampGwHr": 0.01,
+          "interchangeGw": -5.37,
+          "fuelsGw": {
+            "gas": 9.5,
+            "wind": 1.06,
+            "solar": 0.0,
+            "nuclear": 2.22,
+            "other": 2.1
+          },
+          "renewablePct": 21.2
+        },
+        {
+          "period": "2026-12-08T04",
+          "demandGw": 28.27,
+          "rampGwHr": -0.19,
+          "interchangeGw": -5.25,
+          "fuelsGw": {
+            "gas": 9.5,
+            "wind": 0.91,
+            "solar": 0.0,
+            "nuclear": 2.22,
+            "other": 1.86
+          },
+          "renewablePct": 19.1
         }
       ]
     },
@@ -4167,342 +4167,6 @@
       "z": -0.8,
       "capacityGw": 132.0,
       "series": [
-        {
-          "period": "2026-12-03T05",
-          "demandGw": 71.85,
-          "rampGwHr": -1.99,
-          "interchangeGw": -0.7,
-          "fuelsGw": {
-            "gas": 31.96,
-            "wind": 13.52,
-            "solar": 0.01,
-            "nuclear": 10.1,
-            "other": 16.67
-          },
-          "renewablePct": 19.5
-        },
-        {
-          "period": "2026-12-03T06",
-          "demandGw": 69.37,
-          "rampGwHr": -2.48,
-          "interchangeGw": -0.92,
-          "fuelsGw": {
-            "gas": 30.89,
-            "wind": 12.49,
-            "solar": 0.01,
-            "nuclear": 10.1,
-            "other": 16.01
-          },
-          "renewablePct": 18.8
-        },
-        {
-          "period": "2026-12-03T07",
-          "demandGw": 67.41,
-          "rampGwHr": -1.96,
-          "interchangeGw": -0.94,
-          "fuelsGw": {
-            "gas": 29.79,
-            "wind": 12.45,
-            "solar": 0.01,
-            "nuclear": 10.09,
-            "other": 15.29
-          },
-          "renewablePct": 19.2
-        },
-        {
-          "period": "2026-12-03T08",
-          "demandGw": 66.48,
-          "rampGwHr": -0.93,
-          "interchangeGw": -0.88,
-          "fuelsGw": {
-            "gas": 29.44,
-            "wind": 12.08,
-            "solar": 0.01,
-            "nuclear": 10.1,
-            "other": 15.07
-          },
-          "renewablePct": 19.0
-        },
-        {
-          "period": "2026-12-03T09",
-          "demandGw": 65.46,
-          "rampGwHr": -1.02,
-          "interchangeGw": -0.91,
-          "fuelsGw": {
-            "gas": 29.12,
-            "wind": 11.68,
-            "solar": 0.01,
-            "nuclear": 10.1,
-            "other": 14.67
-          },
-          "renewablePct": 18.7
-        },
-        {
-          "period": "2026-12-03T10",
-          "demandGw": 64.86,
-          "rampGwHr": -0.6,
-          "interchangeGw": -0.79,
-          "fuelsGw": {
-            "gas": 28.57,
-            "wind": 12.33,
-            "solar": 0.01,
-            "nuclear": 10.08,
-            "other": 14.19
-          },
-          "renewablePct": 19.8
-        },
-        {
-          "period": "2026-12-03T11",
-          "demandGw": 66.19,
-          "rampGwHr": 1.33,
-          "interchangeGw": -1.13,
-          "fuelsGw": {
-            "gas": 29.41,
-            "wind": 12.18,
-            "solar": 0.01,
-            "nuclear": 10.09,
-            "other": 14.35
-          },
-          "renewablePct": 19.3
-        },
-        {
-          "period": "2026-12-03T12",
-          "demandGw": 70.04,
-          "rampGwHr": 3.85,
-          "interchangeGw": -1.41,
-          "fuelsGw": {
-            "gas": 31.43,
-            "wind": 11.62,
-            "solar": 0.01,
-            "nuclear": 10.09,
-            "other": 16.44
-          },
-          "renewablePct": 18.2
-        },
-        {
-          "period": "2026-12-03T13",
-          "demandGw": 74.47,
-          "rampGwHr": 4.43,
-          "interchangeGw": -1.05,
-          "fuelsGw": {
-            "gas": 33.68,
-            "wind": 12.29,
-            "solar": 0.01,
-            "nuclear": 10.1,
-            "other": 18.43
-          },
-          "renewablePct": 18.7
-        },
-        {
-          "period": "2026-12-03T14",
-          "demandGw": 76.31,
-          "rampGwHr": 1.84,
-          "interchangeGw": -1.24,
-          "fuelsGw": {
-            "gas": 33.66,
-            "wind": 13.07,
-            "solar": 0.85,
-            "nuclear": 10.1,
-            "other": 18.66
-          },
-          "renewablePct": 19.9
-        },
-        {
-          "period": "2026-12-03T15",
-          "demandGw": 76.21,
-          "rampGwHr": -0.1,
-          "interchangeGw": -2.07,
-          "fuelsGw": {
-            "gas": 32.31,
-            "wind": 11.69,
-            "solar": 4.55,
-            "nuclear": 10.1,
-            "other": 16.84
-          },
-          "renewablePct": 22.5
-        },
-        {
-          "period": "2026-12-03T16",
-          "demandGw": 75.62,
-          "rampGwHr": -0.59,
-          "interchangeGw": -2.37,
-          "fuelsGw": {
-            "gas": 30.57,
-            "wind": 10.05,
-            "solar": 7.71,
-            "nuclear": 10.08,
-            "other": 16.12
-          },
-          "renewablePct": 24.7
-        },
-        {
-          "period": "2026-12-03T17",
-          "demandGw": 74.94,
-          "rampGwHr": -0.68,
-          "interchangeGw": -2.32,
-          "fuelsGw": {
-            "gas": 30.59,
-            "wind": 8.69,
-            "solar": 8.65,
-            "nuclear": 10.07,
-            "other": 15.86
-          },
-          "renewablePct": 24.3
-        },
-        {
-          "period": "2026-12-03T18",
-          "demandGw": 74.61,
-          "rampGwHr": -0.33,
-          "interchangeGw": -1.8,
-          "fuelsGw": {
-            "gas": 31.45,
-            "wind": 7.41,
-            "solar": 8.58,
-            "nuclear": 10.05,
-            "other": 16.22
-          },
-          "renewablePct": 22.5
-        },
-        {
-          "period": "2026-12-03T19",
-          "demandGw": 74.66,
-          "rampGwHr": 0.05,
-          "interchangeGw": -1.45,
-          "fuelsGw": {
-            "gas": 32.12,
-            "wind": 6.12,
-            "solar": 8.09,
-            "nuclear": 10.05,
-            "other": 17.44
-          },
-          "renewablePct": 20.0
-        },
-        {
-          "period": "2026-12-03T20",
-          "demandGw": 74.79,
-          "rampGwHr": 0.13,
-          "interchangeGw": -1.47,
-          "fuelsGw": {
-            "gas": 32.36,
-            "wind": 6.93,
-            "solar": 7.13,
-            "nuclear": 10.04,
-            "other": 17.85
-          },
-          "renewablePct": 19.7
-        },
-        {
-          "period": "2026-12-03T21",
-          "demandGw": 74.59,
-          "rampGwHr": -0.2,
-          "interchangeGw": -0.9,
-          "fuelsGw": {
-            "gas": 32.18,
-            "wind": 8.65,
-            "solar": 5.04,
-            "nuclear": 10.04,
-            "other": 18.44
-          },
-          "renewablePct": 19.2
-        },
-        {
-          "period": "2026-12-03T22",
-          "demandGw": 74.71,
-          "rampGwHr": 0.12,
-          "interchangeGw": -0.93,
-          "fuelsGw": {
-            "gas": 32.76,
-            "wind": 10.49,
-            "solar": 1.84,
-            "nuclear": 10.04,
-            "other": 19.47
-          },
-          "renewablePct": 17.8
-        },
-        {
-          "period": "2026-12-03T23",
-          "demandGw": 76.83,
-          "rampGwHr": 2.12,
-          "interchangeGw": -1.44,
-          "fuelsGw": {
-            "gas": 32.89,
-            "wind": 13.3,
-            "solar": 0.16,
-            "nuclear": 10.04,
-            "other": 19.93
-          },
-          "renewablePct": 20.1
-        },
-        {
-          "period": "2026-12-04T00",
-          "demandGw": 78.58,
-          "rampGwHr": 1.75,
-          "interchangeGw": -0.57,
-          "fuelsGw": {
-            "gas": 32.95,
-            "wind": 15.53,
-            "solar": 0.01,
-            "nuclear": 10.13,
-            "other": 20.32
-          },
-          "renewablePct": 22.1
-        },
-        {
-          "period": "2026-12-04T01",
-          "demandGw": 78.11,
-          "rampGwHr": -0.47,
-          "interchangeGw": -0.72,
-          "fuelsGw": {
-            "gas": 32.58,
-            "wind": 17.27,
-            "solar": 0.01,
-            "nuclear": 10.14,
-            "other": 18.89
-          },
-          "renewablePct": 23.8
-        },
-        {
-          "period": "2026-12-04T02",
-          "demandGw": 77.43,
-          "rampGwHr": -0.68,
-          "interchangeGw": -0.94,
-          "fuelsGw": {
-            "gas": 32.07,
-            "wind": 18.12,
-            "solar": 0.01,
-            "nuclear": 10.15,
-            "other": 17.6
-          },
-          "renewablePct": 24.8
-        },
-        {
-          "period": "2026-12-04T03",
-          "demandGw": 75.88,
-          "rampGwHr": -1.55,
-          "interchangeGw": -0.62,
-          "fuelsGw": {
-            "gas": 31.39,
-            "wind": 18.32,
-            "solar": 0.01,
-            "nuclear": 10.18,
-            "other": 16.86
-          },
-          "renewablePct": 25.4
-        },
-        {
-          "period": "2026-12-04T04",
-          "demandGw": 74.21,
-          "rampGwHr": -1.67,
-          "interchangeGw": -0.83,
-          "fuelsGw": {
-            "gas": 30.98,
-            "wind": 17.49,
-            "solar": 0.01,
-            "nuclear": 10.28,
-            "other": 16.06
-          },
-          "renewablePct": 24.2
-        },
         {
           "period": "2026-12-04T05",
           "demandGw": 72.26,
@@ -5510,6 +5174,342 @@
             "other": 12.18
           },
           "renewablePct": 36.7
+        },
+        {
+          "period": "2026-12-07T05",
+          "demandGw": 68.87,
+          "rampGwHr": -2.25,
+          "interchangeGw": -0.97,
+          "fuelsGw": {
+            "gas": 21.93,
+            "wind": 25.52,
+            "solar": 0.01,
+            "nuclear": 10.79,
+            "other": 11.32
+          },
+          "renewablePct": 37.7
+        },
+        {
+          "period": "2026-12-07T06",
+          "demandGw": 66.58,
+          "rampGwHr": -2.29,
+          "interchangeGw": -1.57,
+          "fuelsGw": {
+            "gas": 19.67,
+            "wind": 25.26,
+            "solar": 0.01,
+            "nuclear": 10.8,
+            "other": 11.03
+          },
+          "renewablePct": 38.8
+        },
+        {
+          "period": "2026-12-07T07",
+          "demandGw": 64.94,
+          "rampGwHr": -1.64,
+          "interchangeGw": -1.87,
+          "fuelsGw": {
+            "gas": 18.13,
+            "wind": 24.78,
+            "solar": 0.01,
+            "nuclear": 10.8,
+            "other": 11.06
+          },
+          "renewablePct": 39.3
+        },
+        {
+          "period": "2026-12-07T08",
+          "demandGw": 64.23,
+          "rampGwHr": -0.71,
+          "interchangeGw": -2.21,
+          "fuelsGw": {
+            "gas": 17.23,
+            "wind": 24.11,
+            "solar": 0.01,
+            "nuclear": 10.81,
+            "other": 11.18
+          },
+          "renewablePct": 39.1
+        },
+        {
+          "period": "2026-12-07T09",
+          "demandGw": 63.91,
+          "rampGwHr": -0.32,
+          "interchangeGw": -2.12,
+          "fuelsGw": {
+            "gas": 17.49,
+            "wind": 23.41,
+            "solar": 0.01,
+            "nuclear": 10.82,
+            "other": 11.31
+          },
+          "renewablePct": 38.2
+        },
+        {
+          "period": "2026-12-07T10",
+          "demandGw": 64.43,
+          "rampGwHr": 0.52,
+          "interchangeGw": -2.05,
+          "fuelsGw": {
+            "gas": 19.4,
+            "wind": 21.8,
+            "solar": 0.01,
+            "nuclear": 10.83,
+            "other": 11.36
+          },
+          "renewablePct": 35.5
+        },
+        {
+          "period": "2026-12-07T11",
+          "demandGw": 66.44,
+          "rampGwHr": 2.01,
+          "interchangeGw": -1.67,
+          "fuelsGw": {
+            "gas": 23.62,
+            "wind": 19.33,
+            "solar": 0.01,
+            "nuclear": 10.83,
+            "other": 11.97
+          },
+          "renewablePct": 30.4
+        },
+        {
+          "period": "2026-12-07T12",
+          "demandGw": 70.26,
+          "rampGwHr": 3.82,
+          "interchangeGw": -2.48,
+          "fuelsGw": {
+            "gas": 27.4,
+            "wind": 16.61,
+            "solar": 0.01,
+            "nuclear": 10.83,
+            "other": 14.13
+          },
+          "renewablePct": 25.1
+        },
+        {
+          "period": "2026-12-07T13",
+          "demandGw": 75.97,
+          "rampGwHr": 5.71,
+          "interchangeGw": -3.14,
+          "fuelsGw": {
+            "gas": 30.9,
+            "wind": 14.45,
+            "solar": 0.0,
+            "nuclear": 10.83,
+            "other": 17.59
+          },
+          "renewablePct": 21.3
+        },
+        {
+          "period": "2026-12-07T14",
+          "demandGw": 78.72,
+          "rampGwHr": 2.75,
+          "interchangeGw": -3.27,
+          "fuelsGw": {
+            "gas": 31.54,
+            "wind": 14.09,
+            "solar": 0.93,
+            "nuclear": 10.83,
+            "other": 19.07
+          },
+          "renewablePct": 20.8
+        },
+        {
+          "period": "2026-12-07T15",
+          "demandGw": 78.67,
+          "rampGwHr": -0.05,
+          "interchangeGw": -1.32,
+          "fuelsGw": {
+            "gas": 29.19,
+            "wind": 13.61,
+            "solar": 7.13,
+            "nuclear": 10.83,
+            "other": 17.56
+          },
+          "renewablePct": 27.5
+        },
+        {
+          "period": "2026-12-07T16",
+          "demandGw": 77.44,
+          "rampGwHr": -1.23,
+          "interchangeGw": -0.61,
+          "fuelsGw": {
+            "gas": 27.3,
+            "wind": 12.86,
+            "solar": 11.54,
+            "nuclear": 10.83,
+            "other": 15.41
+          },
+          "renewablePct": 32.3
+        },
+        {
+          "period": "2026-12-07T17",
+          "demandGw": 76.48,
+          "rampGwHr": -0.96,
+          "interchangeGw": -1.06,
+          "fuelsGw": {
+            "gas": 27.03,
+            "wind": 13.0,
+            "solar": 11.68,
+            "nuclear": 10.83,
+            "other": 13.99
+          },
+          "renewablePct": 33.2
+        },
+        {
+          "period": "2026-12-07T18",
+          "demandGw": 75.59,
+          "rampGwHr": -0.89,
+          "interchangeGw": -0.77,
+          "fuelsGw": {
+            "gas": 26.04,
+            "wind": 14.15,
+            "solar": 11.62,
+            "nuclear": 10.83,
+            "other": 13.62
+          },
+          "renewablePct": 34.8
+        },
+        {
+          "period": "2026-12-07T19",
+          "demandGw": 74.85,
+          "rampGwHr": -0.74,
+          "interchangeGw": -1.23,
+          "fuelsGw": {
+            "gas": 23.58,
+            "wind": 16.08,
+            "solar": 11.97,
+            "nuclear": 10.83,
+            "other": 12.79
+          },
+          "renewablePct": 38.3
+        },
+        {
+          "period": "2026-12-07T20",
+          "demandGw": 74.38,
+          "rampGwHr": -0.47,
+          "interchangeGw": -0.44,
+          "fuelsGw": {
+            "gas": 22.05,
+            "wind": 17.11,
+            "solar": 13.2,
+            "nuclear": 10.83,
+            "other": 12.37
+          },
+          "renewablePct": 41.1
+        },
+        {
+          "period": "2026-12-07T21",
+          "demandGw": 74.04,
+          "rampGwHr": -0.34,
+          "interchangeGw": -0.28,
+          "fuelsGw": {
+            "gas": 21.56,
+            "wind": 17.42,
+            "solar": 13.48,
+            "nuclear": 10.83,
+            "other": 12.11
+          },
+          "renewablePct": 42.0
+        },
+        {
+          "period": "2026-12-07T22",
+          "demandGw": 75.08,
+          "rampGwHr": 1.04,
+          "interchangeGw": -0.39,
+          "fuelsGw": {
+            "gas": 26.61,
+            "wind": 17.82,
+            "solar": 7.75,
+            "nuclear": 10.83,
+            "other": 13.04
+          },
+          "renewablePct": 35.1
+        },
+        {
+          "period": "2026-12-07T23",
+          "demandGw": 78.3,
+          "rampGwHr": 3.22,
+          "interchangeGw": -0.77,
+          "fuelsGw": {
+            "gas": 31.42,
+            "wind": 18.35,
+            "solar": 0.99,
+            "nuclear": 10.84,
+            "other": 17.08
+          },
+          "renewablePct": 27.2
+        },
+        {
+          "period": "2026-12-08T00",
+          "demandGw": 81.26,
+          "rampGwHr": 2.96,
+          "interchangeGw": -0.91,
+          "fuelsGw": {
+            "gas": 32.79,
+            "wind": 19.29,
+            "solar": 0.02,
+            "nuclear": 10.84,
+            "other": 18.72
+          },
+          "renewablePct": 26.3
+        },
+        {
+          "period": "2026-12-08T01",
+          "demandGw": 81.88,
+          "rampGwHr": 0.62,
+          "interchangeGw": -1.11,
+          "fuelsGw": {
+            "gas": 33.14,
+            "wind": 20.17,
+            "solar": 0.02,
+            "nuclear": 10.84,
+            "other": 17.84
+          },
+          "renewablePct": 26.5
+        },
+        {
+          "period": "2026-12-08T02",
+          "demandGw": 81.43,
+          "rampGwHr": -0.45,
+          "interchangeGw": -0.97,
+          "fuelsGw": {
+            "gas": 33.35,
+            "wind": 20.72,
+            "solar": 0.02,
+            "nuclear": 10.83,
+            "other": 17.01
+          },
+          "renewablePct": 26.9
+        },
+        {
+          "period": "2026-12-08T03",
+          "demandGw": 80.03,
+          "rampGwHr": -1.4,
+          "interchangeGw": -1.26,
+          "fuelsGw": {
+            "gas": 32.84,
+            "wind": 20.08,
+            "solar": 0.02,
+            "nuclear": 10.84,
+            "other": 16.74
+          },
+          "renewablePct": 26.5
+        },
+        {
+          "period": "2026-12-08T04",
+          "demandGw": 78.13,
+          "rampGwHr": -1.9,
+          "interchangeGw": -0.91,
+          "fuelsGw": {
+            "gas": 31.62,
+            "wind": 19.52,
+            "solar": 0.02,
+            "nuclear": 10.84,
+            "other": 16.75
+          },
+          "renewablePct": 25.8
         }
       ]
     },
@@ -5520,342 +5520,6 @@
       "z": -0.2,
       "capacityGw": 62.0,
       "series": [
-        {
-          "period": "2026-12-03T05",
-          "demandGw": 31.52,
-          "rampGwHr": -1.16,
-          "interchangeGw": 0.0,
-          "fuelsGw": {
-            "gas": 5.53,
-            "wind": 18.0,
-            "solar": 0.08,
-            "nuclear": 1.22,
-            "other": 6.71
-          },
-          "renewablePct": 58.1
-        },
-        {
-          "period": "2026-12-03T06",
-          "demandGw": 30.42,
-          "rampGwHr": -1.1,
-          "interchangeGw": 0.18,
-          "fuelsGw": {
-            "gas": 5.25,
-            "wind": 17.98,
-            "solar": 0.08,
-            "nuclear": 1.22,
-            "other": 6.35
-          },
-          "renewablePct": 59.3
-        },
-        {
-          "period": "2026-12-03T07",
-          "demandGw": 29.68,
-          "rampGwHr": -0.74,
-          "interchangeGw": 0.48,
-          "fuelsGw": {
-            "gas": 4.72,
-            "wind": 17.84,
-            "solar": 0.08,
-            "nuclear": 1.22,
-            "other": 6.29
-          },
-          "renewablePct": 60.3
-        },
-        {
-          "period": "2026-12-03T08",
-          "demandGw": 29.11,
-          "rampGwHr": -0.57,
-          "interchangeGw": 0.48,
-          "fuelsGw": {
-            "gas": 4.7,
-            "wind": 17.27,
-            "solar": 0.08,
-            "nuclear": 1.22,
-            "other": 6.28
-          },
-          "renewablePct": 59.5
-        },
-        {
-          "period": "2026-12-03T09",
-          "demandGw": 28.84,
-          "rampGwHr": -0.27,
-          "interchangeGw": 0.56,
-          "fuelsGw": {
-            "gas": 4.35,
-            "wind": 17.47,
-            "solar": 0.08,
-            "nuclear": 1.22,
-            "other": 6.22
-          },
-          "renewablePct": 60.6
-        },
-        {
-          "period": "2026-12-03T10",
-          "demandGw": 28.78,
-          "rampGwHr": -0.06,
-          "interchangeGw": 0.71,
-          "fuelsGw": {
-            "gas": 4.58,
-            "wind": 17.79,
-            "solar": 0.08,
-            "nuclear": 1.22,
-            "other": 5.77
-          },
-          "renewablePct": 61.5
-        },
-        {
-          "period": "2026-12-03T11",
-          "demandGw": 29.16,
-          "rampGwHr": 0.38,
-          "interchangeGw": 0.92,
-          "fuelsGw": {
-            "gas": 4.81,
-            "wind": 18.05,
-            "solar": 0.08,
-            "nuclear": 1.22,
-            "other": 5.92
-          },
-          "renewablePct": 61.1
-        },
-        {
-          "period": "2026-12-03T12",
-          "demandGw": 30.25,
-          "rampGwHr": 1.09,
-          "interchangeGw": 0.68,
-          "fuelsGw": {
-            "gas": 4.85,
-            "wind": 18.98,
-            "solar": 0.08,
-            "nuclear": 1.22,
-            "other": 5.82
-          },
-          "renewablePct": 62.5
-        },
-        {
-          "period": "2026-12-03T13",
-          "demandGw": 32.16,
-          "rampGwHr": 1.91,
-          "interchangeGw": 0.2,
-          "fuelsGw": {
-            "gas": 5.16,
-            "wind": 19.81,
-            "solar": 0.08,
-            "nuclear": 1.22,
-            "other": 6.06
-          },
-          "renewablePct": 63.4
-        },
-        {
-          "period": "2026-12-03T14",
-          "demandGw": 33.34,
-          "rampGwHr": 1.18,
-          "interchangeGw": 0.02,
-          "fuelsGw": {
-            "gas": 5.27,
-            "wind": 20.69,
-            "solar": 0.09,
-            "nuclear": 1.22,
-            "other": 6.25
-          },
-          "renewablePct": 63.9
-        },
-        {
-          "period": "2026-12-03T15",
-          "demandGw": 33.54,
-          "rampGwHr": 0.2,
-          "interchangeGw": 0.57,
-          "fuelsGw": {
-            "gas": 5.18,
-            "wind": 20.75,
-            "solar": 0.44,
-            "nuclear": 1.22,
-            "other": 6.68
-          },
-          "renewablePct": 63.7
-        },
-        {
-          "period": "2026-12-03T16",
-          "demandGw": 33.55,
-          "rampGwHr": 0.01,
-          "interchangeGw": 0.37,
-          "fuelsGw": {
-            "gas": 5.16,
-            "wind": 19.71,
-            "solar": 1.09,
-            "nuclear": 1.22,
-            "other": 6.92
-          },
-          "renewablePct": 62.9
-        },
-        {
-          "period": "2026-12-03T17",
-          "demandGw": 33.47,
-          "rampGwHr": -0.08,
-          "interchangeGw": 0.51,
-          "fuelsGw": {
-            "gas": 5.83,
-            "wind": 19.38,
-            "solar": 1.02,
-            "nuclear": 1.22,
-            "other": 6.67
-          },
-          "renewablePct": 61.8
-        },
-        {
-          "period": "2026-12-03T18",
-          "demandGw": 33.4,
-          "rampGwHr": -0.07,
-          "interchangeGw": 0.49,
-          "fuelsGw": {
-            "gas": 6.07,
-            "wind": 18.79,
-            "solar": 1.15,
-            "nuclear": 1.22,
-            "other": 6.71
-          },
-          "renewablePct": 61.0
-        },
-        {
-          "period": "2026-12-03T19",
-          "demandGw": 33.19,
-          "rampGwHr": -0.21,
-          "interchangeGw": 0.59,
-          "fuelsGw": {
-            "gas": 6.42,
-            "wind": 17.91,
-            "solar": 1.3,
-            "nuclear": 1.22,
-            "other": 6.9
-          },
-          "renewablePct": 59.3
-        },
-        {
-          "period": "2026-12-03T20",
-          "demandGw": 33.04,
-          "rampGwHr": -0.15,
-          "interchangeGw": 0.7,
-          "fuelsGw": {
-            "gas": 6.5,
-            "wind": 17.25,
-            "solar": 1.53,
-            "nuclear": 1.22,
-            "other": 7.19
-          },
-          "renewablePct": 58.1
-        },
-        {
-          "period": "2026-12-03T21",
-          "demandGw": 32.91,
-          "rampGwHr": -0.13,
-          "interchangeGw": 0.83,
-          "fuelsGw": {
-            "gas": 6.59,
-            "wind": 17.07,
-            "solar": 1.65,
-            "nuclear": 1.22,
-            "other": 7.17
-          },
-          "renewablePct": 58.2
-        },
-        {
-          "period": "2026-12-03T22",
-          "demandGw": 32.82,
-          "rampGwHr": -0.09,
-          "interchangeGw": 0.65,
-          "fuelsGw": {
-            "gas": 6.49,
-            "wind": 17.37,
-            "solar": 1.39,
-            "nuclear": 1.22,
-            "other": 6.96
-          },
-          "renewablePct": 58.8
-        },
-        {
-          "period": "2026-12-03T23",
-          "demandGw": 33.09,
-          "rampGwHr": 0.27,
-          "interchangeGw": -0.1,
-          "fuelsGw": {
-            "gas": 6.48,
-            "wind": 17.94,
-            "solar": 0.77,
-            "nuclear": 1.22,
-            "other": 6.52
-          },
-          "renewablePct": 59.6
-        },
-        {
-          "period": "2026-12-04T00",
-          "demandGw": 33.8,
-          "rampGwHr": 0.71,
-          "interchangeGw": -0.09,
-          "fuelsGw": {
-            "gas": 6.8,
-            "wind": 19.05,
-            "solar": 0.05,
-            "nuclear": 1.22,
-            "other": 6.51
-          },
-          "renewablePct": 59.6
-        },
-        {
-          "period": "2026-12-04T01",
-          "demandGw": 33.94,
-          "rampGwHr": 0.14,
-          "interchangeGw": 0.1,
-          "fuelsGw": {
-            "gas": 6.91,
-            "wind": 19.2,
-            "solar": 0.0,
-            "nuclear": 1.22,
-            "other": 6.64
-          },
-          "renewablePct": 59.0
-        },
-        {
-          "period": "2026-12-04T02",
-          "demandGw": 33.55,
-          "rampGwHr": -0.39,
-          "interchangeGw": 0.46,
-          "fuelsGw": {
-            "gas": 6.86,
-            "wind": 18.93,
-            "solar": 0.0,
-            "nuclear": 1.22,
-            "other": 7.0
-          },
-          "renewablePct": 57.2
-        },
-        {
-          "period": "2026-12-04T03",
-          "demandGw": 33.11,
-          "rampGwHr": -0.44,
-          "interchangeGw": 0.51,
-          "fuelsGw": {
-            "gas": 6.57,
-            "wind": 18.76,
-            "solar": 0.0,
-            "nuclear": 1.22,
-            "other": 7.04
-          },
-          "renewablePct": 56.8
-        },
-        {
-          "period": "2026-12-04T04",
-          "demandGw": 32.35,
-          "rampGwHr": -0.76,
-          "interchangeGw": 0.48,
-          "fuelsGw": {
-            "gas": 6.63,
-            "wind": 17.92,
-            "solar": 0.0,
-            "nuclear": 1.22,
-            "other": 7.05
-          },
-          "renewablePct": 55.5
-        },
         {
           "period": "2026-12-04T05",
           "demandGw": 31.25,
@@ -6863,6 +6527,342 @@
             "other": 6.15
           },
           "renewablePct": 63.5
+        },
+        {
+          "period": "2026-12-07T05",
+          "demandGw": 32.8,
+          "rampGwHr": -1.09,
+          "interchangeGw": 0.05,
+          "fuelsGw": {
+            "gas": 5.12,
+            "wind": 20.79,
+            "solar": 0.0,
+            "nuclear": 1.22,
+            "other": 5.69
+          },
+          "renewablePct": 64.5
+        },
+        {
+          "period": "2026-12-07T06",
+          "demandGw": 31.82,
+          "rampGwHr": -0.98,
+          "interchangeGw": 0.21,
+          "fuelsGw": {
+            "gas": 4.99,
+            "wind": 20.2,
+            "solar": 0.0,
+            "nuclear": 1.22,
+            "other": 5.59
+          },
+          "renewablePct": 64.2
+        },
+        {
+          "period": "2026-12-07T07",
+          "demandGw": 31.25,
+          "rampGwHr": -0.57,
+          "interchangeGw": 0.44,
+          "fuelsGw": {
+            "gas": 5.34,
+            "wind": 19.38,
+            "solar": 0.0,
+            "nuclear": 1.22,
+            "other": 5.7
+          },
+          "renewablePct": 62.4
+        },
+        {
+          "period": "2026-12-07T08",
+          "demandGw": 31.04,
+          "rampGwHr": -0.21,
+          "interchangeGw": 0.6,
+          "fuelsGw": {
+            "gas": 5.56,
+            "wind": 18.75,
+            "solar": 0.0,
+            "nuclear": 1.23,
+            "other": 6.08
+          },
+          "renewablePct": 60.3
+        },
+        {
+          "period": "2026-12-07T09",
+          "demandGw": 31.09,
+          "rampGwHr": 0.05,
+          "interchangeGw": 0.64,
+          "fuelsGw": {
+            "gas": 6.37,
+            "wind": 17.28,
+            "solar": 0.0,
+            "nuclear": 1.23,
+            "other": 6.81
+          },
+          "renewablePct": 55.8
+        },
+        {
+          "period": "2026-12-07T10",
+          "demandGw": 31.3,
+          "rampGwHr": 0.21,
+          "interchangeGw": 0.58,
+          "fuelsGw": {
+            "gas": 7.26,
+            "wind": 15.85,
+            "solar": 0.0,
+            "nuclear": 1.23,
+            "other": 7.51
+          },
+          "renewablePct": 51.0
+        },
+        {
+          "period": "2026-12-07T11",
+          "demandGw": 31.99,
+          "rampGwHr": 0.69,
+          "interchangeGw": 0.42,
+          "fuelsGw": {
+            "gas": 8.27,
+            "wind": 14.29,
+            "solar": 0.0,
+            "nuclear": 1.23,
+            "other": 8.58
+          },
+          "renewablePct": 45.4
+        },
+        {
+          "period": "2026-12-07T12",
+          "demandGw": 33.45,
+          "rampGwHr": 1.46,
+          "interchangeGw": 0.28,
+          "fuelsGw": {
+            "gas": 10.26,
+            "wind": 12.91,
+            "solar": 0.0,
+            "nuclear": 1.23,
+            "other": 9.27
+          },
+          "renewablePct": 39.5
+        },
+        {
+          "period": "2026-12-07T13",
+          "demandGw": 35.79,
+          "rampGwHr": 2.34,
+          "interchangeGw": -0.31,
+          "fuelsGw": {
+            "gas": 12.58,
+            "wind": 11.5,
+            "solar": 0.0,
+            "nuclear": 1.23,
+            "other": 9.78
+          },
+          "renewablePct": 34.3
+        },
+        {
+          "period": "2026-12-07T14",
+          "demandGw": 37.18,
+          "rampGwHr": 1.39,
+          "interchangeGw": -0.8,
+          "fuelsGw": {
+            "gas": 13.88,
+            "wind": 9.78,
+            "solar": 0.07,
+            "nuclear": 1.23,
+            "other": 11.16
+          },
+          "renewablePct": 29.1
+        },
+        {
+          "period": "2026-12-07T15",
+          "demandGw": 36.78,
+          "rampGwHr": -0.4,
+          "interchangeGw": -1.67,
+          "fuelsGw": {
+            "gas": 13.64,
+            "wind": 8.0,
+            "solar": 1.12,
+            "nuclear": 1.23,
+            "other": 11.31
+          },
+          "renewablePct": 28.2
+        },
+        {
+          "period": "2026-12-07T16",
+          "demandGw": 35.91,
+          "rampGwHr": -0.87,
+          "interchangeGw": -1.73,
+          "fuelsGw": {
+            "gas": 13.3,
+            "wind": 5.78,
+            "solar": 2.33,
+            "nuclear": 1.23,
+            "other": 11.49
+          },
+          "renewablePct": 26.7
+        },
+        {
+          "period": "2026-12-07T17",
+          "demandGw": 35.33,
+          "rampGwHr": -0.58,
+          "interchangeGw": -1.54,
+          "fuelsGw": {
+            "gas": 13.3,
+            "wind": 4.63,
+            "solar": 2.43,
+            "nuclear": 1.23,
+            "other": 12.22
+          },
+          "renewablePct": 24.2
+        },
+        {
+          "period": "2026-12-07T18",
+          "demandGw": 34.53,
+          "rampGwHr": -0.8,
+          "interchangeGw": -1.08,
+          "fuelsGw": {
+            "gas": 12.96,
+            "wind": 4.86,
+            "solar": 2.39,
+            "nuclear": 1.23,
+            "other": 12.2
+          },
+          "renewablePct": 24.5
+        },
+        {
+          "period": "2026-12-07T19",
+          "demandGw": 33.65,
+          "rampGwHr": -0.88,
+          "interchangeGw": -0.6,
+          "fuelsGw": {
+            "gas": 12.08,
+            "wind": 5.84,
+            "solar": 2.33,
+            "nuclear": 1.23,
+            "other": 11.55
+          },
+          "renewablePct": 27.6
+        },
+        {
+          "period": "2026-12-07T20",
+          "demandGw": 33.15,
+          "rampGwHr": -0.5,
+          "interchangeGw": -0.41,
+          "fuelsGw": {
+            "gas": 11.86,
+            "wind": 6.03,
+            "solar": 2.52,
+            "nuclear": 1.23,
+            "other": 10.85
+          },
+          "renewablePct": 29.0
+        },
+        {
+          "period": "2026-12-07T21",
+          "demandGw": 32.75,
+          "rampGwHr": -0.4,
+          "interchangeGw": -0.07,
+          "fuelsGw": {
+            "gas": 12.41,
+            "wind": 5.85,
+            "solar": 2.67,
+            "nuclear": 1.23,
+            "other": 10.64
+          },
+          "renewablePct": 28.7
+        },
+        {
+          "period": "2026-12-07T22",
+          "demandGw": 32.63,
+          "rampGwHr": -0.12,
+          "interchangeGw": -0.49,
+          "fuelsGw": {
+            "gas": 12.38,
+            "wind": 5.7,
+            "solar": 2.62,
+            "nuclear": 1.22,
+            "other": 9.98
+          },
+          "renewablePct": 28.6
+        },
+        {
+          "period": "2026-12-07T23",
+          "demandGw": 33.46,
+          "rampGwHr": 0.83,
+          "interchangeGw": -0.99,
+          "fuelsGw": {
+            "gas": 13.09,
+            "wind": 5.82,
+            "solar": 1.15,
+            "nuclear": 1.23,
+            "other": 10.52
+          },
+          "renewablePct": 25.1
+        },
+        {
+          "period": "2026-12-08T00",
+          "demandGw": 34.99,
+          "rampGwHr": 1.53,
+          "interchangeGw": -0.94,
+          "fuelsGw": {
+            "gas": 13.8,
+            "wind": 7.0,
+            "solar": 0.05,
+            "nuclear": 1.22,
+            "other": 11.32
+          },
+          "renewablePct": 24.0
+        },
+        {
+          "period": "2026-12-08T01",
+          "demandGw": 35.71,
+          "rampGwHr": 0.72,
+          "interchangeGw": -0.2,
+          "fuelsGw": {
+            "gas": 14.09,
+            "wind": 8.77,
+            "solar": 0.0,
+            "nuclear": 1.22,
+            "other": 11.17
+          },
+          "renewablePct": 27.1
+        },
+        {
+          "period": "2026-12-08T02",
+          "demandGw": 35.65,
+          "rampGwHr": -0.06,
+          "interchangeGw": 0.21,
+          "fuelsGw": {
+            "gas": 13.62,
+            "wind": 10.86,
+            "solar": 0.0,
+            "nuclear": 1.22,
+            "other": 10.14
+          },
+          "renewablePct": 32.3
+        },
+        {
+          "period": "2026-12-08T03",
+          "demandGw": 35.57,
+          "rampGwHr": -0.08,
+          "interchangeGw": 0.09,
+          "fuelsGw": {
+            "gas": 12.69,
+            "wind": 12.14,
+            "solar": 0.0,
+            "nuclear": 1.22,
+            "other": 9.58
+          },
+          "renewablePct": 35.6
+        },
+        {
+          "period": "2026-12-08T04",
+          "demandGw": 35.02,
+          "rampGwHr": -0.55,
+          "interchangeGw": 0.11,
+          "fuelsGw": {
+            "gas": 11.95,
+            "wind": 12.54,
+            "solar": 0.0,
+            "nuclear": 1.22,
+            "other": 9.42
+          },
+          "renewablePct": 37.2
         }
       ]
     },
@@ -6873,342 +6873,6 @@
       "z": -1.6,
       "capacityGw": 38.0,
       "series": [
-        {
-          "period": "2026-12-03T05",
-          "demandGw": 15.88,
-          "rampGwHr": -0.96,
-          "interchangeGw": -0.85,
-          "fuelsGw": {
-            "gas": 7.85,
-            "wind": 1.21,
-            "solar": 0.0,
-            "nuclear": 3.34,
-            "other": 2.44
-          },
-          "renewablePct": 24.6
-        },
-        {
-          "period": "2026-12-03T06",
-          "demandGw": 15.19,
-          "rampGwHr": -0.69,
-          "interchangeGw": -1.19,
-          "fuelsGw": {
-            "gas": 7.06,
-            "wind": 1.18,
-            "solar": 0.0,
-            "nuclear": 3.34,
-            "other": 2.25
-          },
-          "renewablePct": 24.8
-        },
-        {
-          "period": "2026-12-03T07",
-          "demandGw": 14.71,
-          "rampGwHr": -0.48,
-          "interchangeGw": -1.51,
-          "fuelsGw": {
-            "gas": 6.42,
-            "wind": 1.15,
-            "solar": 0.0,
-            "nuclear": 3.26,
-            "other": 2.21
-          },
-          "renewablePct": 25.8
-        },
-        {
-          "period": "2026-12-03T08",
-          "demandGw": 14.41,
-          "rampGwHr": -0.3,
-          "interchangeGw": -1.54,
-          "fuelsGw": {
-            "gas": 6.09,
-            "wind": 1.16,
-            "solar": 0.0,
-            "nuclear": 3.25,
-            "other": 2.2
-          },
-          "renewablePct": 26.5
-        },
-        {
-          "period": "2026-12-03T09",
-          "demandGw": 14.31,
-          "rampGwHr": -0.1,
-          "interchangeGw": -1.4,
-          "fuelsGw": {
-            "gas": 5.98,
-            "wind": 1.31,
-            "solar": 0.0,
-            "nuclear": 3.25,
-            "other": 2.2
-          },
-          "renewablePct": 27.6
-        },
-        {
-          "period": "2026-12-03T10",
-          "demandGw": 14.54,
-          "rampGwHr": 0.23,
-          "interchangeGw": -1.38,
-          "fuelsGw": {
-            "gas": 6.15,
-            "wind": 1.38,
-            "solar": 0.0,
-            "nuclear": 3.26,
-            "other": 2.2
-          },
-          "renewablePct": 27.6
-        },
-        {
-          "period": "2026-12-03T11",
-          "demandGw": 15.36,
-          "rampGwHr": 0.82,
-          "interchangeGw": -1.27,
-          "fuelsGw": {
-            "gas": 6.65,
-            "wind": 1.44,
-            "solar": 0.0,
-            "nuclear": 3.34,
-            "other": 2.47
-          },
-          "renewablePct": 28.1
-        },
-        {
-          "period": "2026-12-03T12",
-          "demandGw": 16.83,
-          "rampGwHr": 1.47,
-          "interchangeGw": -0.92,
-          "fuelsGw": {
-            "gas": 8.0,
-            "wind": 1.42,
-            "solar": 0.0,
-            "nuclear": 3.34,
-            "other": 2.96
-          },
-          "renewablePct": 27.9
-        },
-        {
-          "period": "2026-12-03T13",
-          "demandGw": 17.7,
-          "rampGwHr": 0.87,
-          "interchangeGw": -0.99,
-          "fuelsGw": {
-            "gas": 8.55,
-            "wind": 1.35,
-            "solar": 0.02,
-            "nuclear": 3.34,
-            "other": 3.27
-          },
-          "renewablePct": 28.1
-        },
-        {
-          "period": "2026-12-03T14",
-          "demandGw": 17.14,
-          "rampGwHr": -0.56,
-          "interchangeGw": -1.3,
-          "fuelsGw": {
-            "gas": 7.77,
-            "wind": 1.33,
-            "solar": 0.19,
-            "nuclear": 3.35,
-            "other": 3.02
-          },
-          "renewablePct": 29.0
-        },
-        {
-          "period": "2026-12-03T15",
-          "demandGw": 15.98,
-          "rampGwHr": -1.16,
-          "interchangeGw": -1.53,
-          "fuelsGw": {
-            "gas": 6.43,
-            "wind": 1.17,
-            "solar": 0.44,
-            "nuclear": 3.34,
-            "other": 2.89
-          },
-          "renewablePct": 31.5
-        },
-        {
-          "period": "2026-12-03T16",
-          "demandGw": 15.26,
-          "rampGwHr": -0.72,
-          "interchangeGw": -1.4,
-          "fuelsGw": {
-            "gas": 5.9,
-            "wind": 1.1,
-            "solar": 0.52,
-            "nuclear": 3.26,
-            "other": 2.88
-          },
-          "renewablePct": 32.9
-        },
-        {
-          "period": "2026-12-03T17",
-          "demandGw": 15.0,
-          "rampGwHr": -0.26,
-          "interchangeGw": -1.42,
-          "fuelsGw": {
-            "gas": 5.58,
-            "wind": 1.25,
-            "solar": 0.44,
-            "nuclear": 3.26,
-            "other": 2.87
-          },
-          "renewablePct": 34.0
-        },
-        {
-          "period": "2026-12-03T18",
-          "demandGw": 15.05,
-          "rampGwHr": 0.05,
-          "interchangeGw": -1.26,
-          "fuelsGw": {
-            "gas": 5.72,
-            "wind": 1.26,
-            "solar": 0.45,
-            "nuclear": 3.27,
-            "other": 2.9
-          },
-          "renewablePct": 33.9
-        },
-        {
-          "period": "2026-12-03T19",
-          "demandGw": 15.38,
-          "rampGwHr": 0.33,
-          "interchangeGw": -1.64,
-          "fuelsGw": {
-            "gas": 5.57,
-            "wind": 1.48,
-            "solar": 0.41,
-            "nuclear": 3.27,
-            "other": 2.83
-          },
-          "renewablePct": 34.8
-        },
-        {
-          "period": "2026-12-03T20",
-          "demandGw": 16.04,
-          "rampGwHr": 0.66,
-          "interchangeGw": -1.47,
-          "fuelsGw": {
-            "gas": 6.42,
-            "wind": 1.48,
-            "solar": 0.27,
-            "nuclear": 3.31,
-            "other": 2.9
-          },
-          "renewablePct": 32.3
-        },
-        {
-          "period": "2026-12-03T21",
-          "demandGw": 17.06,
-          "rampGwHr": 1.02,
-          "interchangeGw": -1.44,
-          "fuelsGw": {
-            "gas": 7.35,
-            "wind": 1.58,
-            "solar": 0.09,
-            "nuclear": 3.33,
-            "other": 3.08
-          },
-          "renewablePct": 30.8
-        },
-        {
-          "period": "2026-12-03T22",
-          "demandGw": 18.19,
-          "rampGwHr": 1.13,
-          "interchangeGw": -1.5,
-          "fuelsGw": {
-            "gas": 8.13,
-            "wind": 1.63,
-            "solar": 0.01,
-            "nuclear": 3.34,
-            "other": 3.39
-          },
-          "renewablePct": 30.5
-        },
-        {
-          "period": "2026-12-03T23",
-          "demandGw": 18.86,
-          "rampGwHr": 0.67,
-          "interchangeGw": -1.34,
-          "fuelsGw": {
-            "gas": 8.65,
-            "wind": 1.71,
-            "solar": 0.0,
-            "nuclear": 3.35,
-            "other": 3.62
-          },
-          "renewablePct": 30.8
-        },
-        {
-          "period": "2026-12-04T00",
-          "demandGw": 18.68,
-          "rampGwHr": -0.18,
-          "interchangeGw": -1.71,
-          "fuelsGw": {
-            "gas": 8.32,
-            "wind": 1.65,
-            "solar": 0.0,
-            "nuclear": 3.36,
-            "other": 3.45
-          },
-          "renewablePct": 30.4
-        },
-        {
-          "period": "2026-12-04T01",
-          "demandGw": 18.34,
-          "rampGwHr": -0.34,
-          "interchangeGw": -1.64,
-          "fuelsGw": {
-            "gas": 7.93,
-            "wind": 1.84,
-            "solar": 0.0,
-            "nuclear": 3.36,
-            "other": 3.39
-          },
-          "renewablePct": 31.7
-        },
-        {
-          "period": "2026-12-04T02",
-          "demandGw": 17.84,
-          "rampGwHr": -0.5,
-          "interchangeGw": -1.73,
-          "fuelsGw": {
-            "gas": 7.5,
-            "wind": 1.83,
-            "solar": 0.0,
-            "nuclear": 3.37,
-            "other": 3.23
-          },
-          "renewablePct": 31.8
-        },
-        {
-          "period": "2026-12-04T03",
-          "demandGw": 17.11,
-          "rampGwHr": -0.73,
-          "interchangeGw": -1.67,
-          "fuelsGw": {
-            "gas": 7.14,
-            "wind": 1.69,
-            "solar": 0.0,
-            "nuclear": 3.36,
-            "other": 3.07
-          },
-          "renewablePct": 31.2
-        },
-        {
-          "period": "2026-12-04T04",
-          "demandGw": 16.11,
-          "rampGwHr": -1.0,
-          "interchangeGw": -1.69,
-          "fuelsGw": {
-            "gas": 6.87,
-            "wind": 1.42,
-            "solar": 0.0,
-            "nuclear": 3.36,
-            "other": 2.58
-          },
-          "renewablePct": 28.1
-        },
         {
           "period": "2026-12-04T05",
           "demandGw": 15.13,
@@ -8216,6 +7880,342 @@
             "other": 2.82
           },
           "renewablePct": 36.6
+        },
+        {
+          "period": "2026-12-07T05",
+          "demandGw": 15.01,
+          "rampGwHr": -0.87,
+          "interchangeGw": -2.17,
+          "fuelsGw": {
+            "gas": 4.41,
+            "wind": 2.15,
+            "solar": 0.0,
+            "nuclear": 3.34,
+            "other": 2.78
+          },
+          "renewablePct": 38.9
+        },
+        {
+          "period": "2026-12-07T06",
+          "demandGw": 14.37,
+          "rampGwHr": -0.64,
+          "interchangeGw": -2.07,
+          "fuelsGw": {
+            "gas": 4.42,
+            "wind": 2.14,
+            "solar": 0.0,
+            "nuclear": 3.35,
+            "other": 2.26
+          },
+          "renewablePct": 36.2
+        },
+        {
+          "period": "2026-12-07T07",
+          "demandGw": 13.82,
+          "rampGwHr": -0.55,
+          "interchangeGw": -2.65,
+          "fuelsGw": {
+            "gas": 3.68,
+            "wind": 2.03,
+            "solar": 0.0,
+            "nuclear": 3.34,
+            "other": 1.97
+          },
+          "renewablePct": 36.3
+        },
+        {
+          "period": "2026-12-07T08",
+          "demandGw": 13.47,
+          "rampGwHr": -0.35,
+          "interchangeGw": -2.6,
+          "fuelsGw": {
+            "gas": 3.54,
+            "wind": 1.96,
+            "solar": 0.0,
+            "nuclear": 3.25,
+            "other": 1.99
+          },
+          "renewablePct": 36.8
+        },
+        {
+          "period": "2026-12-07T09",
+          "demandGw": 13.31,
+          "rampGwHr": -0.16,
+          "interchangeGw": -2.49,
+          "fuelsGw": {
+            "gas": 3.45,
+            "wind": 2.03,
+            "solar": 0.0,
+            "nuclear": 3.25,
+            "other": 1.97
+          },
+          "renewablePct": 37.4
+        },
+        {
+          "period": "2026-12-07T10",
+          "demandGw": 13.51,
+          "rampGwHr": 0.2,
+          "interchangeGw": -2.21,
+          "fuelsGw": {
+            "gas": 3.54,
+            "wind": 2.13,
+            "solar": 0.0,
+            "nuclear": 3.35,
+            "other": 2.15
+          },
+          "renewablePct": 38.3
+        },
+        {
+          "period": "2026-12-07T11",
+          "demandGw": 14.23,
+          "rampGwHr": 0.72,
+          "interchangeGw": -2.44,
+          "fuelsGw": {
+            "gas": 3.82,
+            "wind": 2.2,
+            "solar": 0.0,
+            "nuclear": 3.35,
+            "other": 2.28
+          },
+          "renewablePct": 38.5
+        },
+        {
+          "period": "2026-12-07T12",
+          "demandGw": 15.58,
+          "rampGwHr": 1.35,
+          "interchangeGw": -1.76,
+          "fuelsGw": {
+            "gas": 5.4,
+            "wind": 2.05,
+            "solar": 0.0,
+            "nuclear": 3.34,
+            "other": 2.88
+          },
+          "renewablePct": 36.1
+        },
+        {
+          "period": "2026-12-07T13",
+          "demandGw": 16.7,
+          "rampGwHr": 1.12,
+          "interchangeGw": -1.03,
+          "fuelsGw": {
+            "gas": 6.9,
+            "wind": 1.95,
+            "solar": 0.0,
+            "nuclear": 3.35,
+            "other": 3.32
+          },
+          "renewablePct": 34.0
+        },
+        {
+          "period": "2026-12-07T14",
+          "demandGw": 16.9,
+          "rampGwHr": 0.2,
+          "interchangeGw": -1.08,
+          "fuelsGw": {
+            "gas": 7.08,
+            "wind": 1.92,
+            "solar": 0.06,
+            "nuclear": 3.36,
+            "other": 3.26
+          },
+          "renewablePct": 33.4
+        },
+        {
+          "period": "2026-12-07T15",
+          "demandGw": 16.82,
+          "rampGwHr": -0.08,
+          "interchangeGw": -1.26,
+          "fuelsGw": {
+            "gas": 6.56,
+            "wind": 2.02,
+            "solar": 0.07,
+            "nuclear": 3.37,
+            "other": 3.4
+          },
+          "renewablePct": 35.6
+        },
+        {
+          "period": "2026-12-07T16",
+          "demandGw": 16.49,
+          "rampGwHr": -0.33,
+          "interchangeGw": -1.26,
+          "fuelsGw": {
+            "gas": 6.2,
+            "wind": 2.11,
+            "solar": 0.11,
+            "nuclear": 3.37,
+            "other": 3.31
+          },
+          "renewablePct": 36.6
+        },
+        {
+          "period": "2026-12-07T17",
+          "demandGw": 16.21,
+          "rampGwHr": -0.28,
+          "interchangeGw": -0.89,
+          "fuelsGw": {
+            "gas": 6.06,
+            "wind": 2.17,
+            "solar": 0.22,
+            "nuclear": 3.36,
+            "other": 3.38
+          },
+          "renewablePct": 38.0
+        },
+        {
+          "period": "2026-12-07T18",
+          "demandGw": 15.78,
+          "rampGwHr": -0.43,
+          "interchangeGw": -0.86,
+          "fuelsGw": {
+            "gas": 5.56,
+            "wind": 2.25,
+            "solar": 0.26,
+            "nuclear": 3.37,
+            "other": 3.33
+          },
+          "renewablePct": 39.5
+        },
+        {
+          "period": "2026-12-07T19",
+          "demandGw": 15.76,
+          "rampGwHr": -0.02,
+          "interchangeGw": -0.85,
+          "fuelsGw": {
+            "gas": 5.79,
+            "wind": 2.14,
+            "solar": 0.18,
+            "nuclear": 3.37,
+            "other": 3.3
+          },
+          "renewablePct": 38.0
+        },
+        {
+          "period": "2026-12-07T20",
+          "demandGw": 16.24,
+          "rampGwHr": 0.48,
+          "interchangeGw": -0.98,
+          "fuelsGw": {
+            "gas": 6.14,
+            "wind": 2.12,
+            "solar": 0.17,
+            "nuclear": 3.37,
+            "other": 3.33
+          },
+          "renewablePct": 37.1
+        },
+        {
+          "period": "2026-12-07T21",
+          "demandGw": 17.18,
+          "rampGwHr": 0.94,
+          "interchangeGw": -1.09,
+          "fuelsGw": {
+            "gas": 6.75,
+            "wind": 2.21,
+            "solar": 0.09,
+            "nuclear": 3.37,
+            "other": 3.52
+          },
+          "renewablePct": 36.5
+        },
+        {
+          "period": "2026-12-07T22",
+          "demandGw": 18.31,
+          "rampGwHr": 1.13,
+          "interchangeGw": -1.21,
+          "fuelsGw": {
+            "gas": 7.76,
+            "wind": 2.22,
+            "solar": 0.01,
+            "nuclear": 3.37,
+            "other": 3.6
+          },
+          "renewablePct": 34.4
+        },
+        {
+          "period": "2026-12-07T23",
+          "demandGw": 19.15,
+          "rampGwHr": 0.84,
+          "interchangeGw": -1.56,
+          "fuelsGw": {
+            "gas": 8.07,
+            "wind": 2.2,
+            "solar": 0.0,
+            "nuclear": 3.37,
+            "other": 3.79
+          },
+          "renewablePct": 34.4
+        },
+        {
+          "period": "2026-12-08T00",
+          "demandGw": 19.08,
+          "rampGwHr": -0.07,
+          "interchangeGw": -1.47,
+          "fuelsGw": {
+            "gas": 8.11,
+            "wind": 2.17,
+            "solar": 0.0,
+            "nuclear": 3.37,
+            "other": 3.8
+          },
+          "renewablePct": 34.2
+        },
+        {
+          "period": "2026-12-08T01",
+          "demandGw": 18.77,
+          "rampGwHr": -0.31,
+          "interchangeGw": -1.44,
+          "fuelsGw": {
+            "gas": 7.95,
+            "wind": 2.09,
+            "solar": 0.0,
+            "nuclear": 3.37,
+            "other": 3.76
+          },
+          "renewablePct": 34.1
+        },
+        {
+          "period": "2026-12-08T02",
+          "demandGw": 18.32,
+          "rampGwHr": -0.45,
+          "interchangeGw": -1.43,
+          "fuelsGw": {
+            "gas": 7.56,
+            "wind": 2.04,
+            "solar": 0.0,
+            "nuclear": 3.36,
+            "other": 3.77
+          },
+          "renewablePct": 34.7
+        },
+        {
+          "period": "2026-12-08T03",
+          "demandGw": 17.59,
+          "rampGwHr": -0.73,
+          "interchangeGw": -1.67,
+          "fuelsGw": {
+            "gas": 6.72,
+            "wind": 2.05,
+            "solar": 0.0,
+            "nuclear": 3.36,
+            "other": 3.63
+          },
+          "renewablePct": 36.0
+        },
+        {
+          "period": "2026-12-08T04",
+          "demandGw": 16.58,
+          "rampGwHr": -1.01,
+          "interchangeGw": -1.59,
+          "fuelsGw": {
+            "gas": 6.2,
+            "wind": 1.98,
+            "solar": 0.0,
+            "nuclear": 3.36,
+            "other": 3.29
+          },
+          "renewablePct": 35.5
         }
       ]
     }
