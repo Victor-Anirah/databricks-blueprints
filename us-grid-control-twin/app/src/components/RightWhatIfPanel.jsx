@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { FlaskConical, RotateCcw, Cpu, ArrowRight, Gauge, Activity } from 'lucide-react';
 import { CARD_CLASS, clampIndex, getReserveStatus } from './gridMetrics';
+import { REGION_CHARACTER } from '../scene/GridDataSchema';
 
 export default function RightWhatIfPanel({
   data,
@@ -181,7 +182,8 @@ export default function RightWhatIfPanel({
         {modified ? (
           <>
             Adding <span className="font-semibold text-[#F5B942]">{sim.deltaGw.toFixed(1)} GW</span> lifts{' '}
-            {sim.region.id} to {sim.utilizationPct.toFixed(0)}% of capacity, cuts reserve by{' '}
+            {REGION_CHARACTER[sim.region.id]?.label || sim.region.id} to{' '}
+            {sim.utilizationPct.toFixed(0)}% of capacity, cuts reserve by{' '}
             <span className="font-semibold text-white">{Math.abs(sim.reserveDropPts).toFixed(1)} pts</span>
             {statusChanged ? `, moving status to ${status.label}` : ''}, and adds about{' '}
             <span className="font-semibold text-white">{sim.annualTwh.toFixed(1)} TWh/yr</span>.

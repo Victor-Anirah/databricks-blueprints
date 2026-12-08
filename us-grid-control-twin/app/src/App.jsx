@@ -6,6 +6,7 @@ import RightWhatIfPanel from './components/RightWhatIfPanel';
 import BottomTimeline from './components/BottomTimeline';
 import SemanticLayerModal from './components/SemanticLayerModal';
 import ExecutiveReportView from './components/ExecutiveReportView';
+import StoryIntro from './components/StoryIntro';
 
 export default function App() {
   const [data, setData] = useState(null);
@@ -19,6 +20,8 @@ export default function App() {
   // 'live' | 'report' | 'analytics'. Semantic SQL is a slide-over on top.
   const [activeTab, setActiveTab] = useState('live');
   const [semanticOpen, setSemanticOpen] = useState(false);
+  const [introOpen, setIntroOpen] = useState(true);
+  const [headline, setHeadline] = useState(null);
 
   const [selectedRegionId, setSelectedRegionId] = useState('ERCO');
   const [cameraPreset, setCameraPreset] = useState('overview');
@@ -38,7 +41,44 @@ export default function App() {
         if (!active) return;
         setData(json);
         const total = Array.isArray(json?.periods) ? json.periods.length : 0;
-        setHourIndex(total > 0 ? total - 1 : 0);
+
+        // Open on the hour the grid worked hardest. Landing on the last hour meant
+        // landing at 04:00 UTC, an overnight trough: every region slack, nothing to see.
+        let bestHour = total > 0 ? total - 1 : 0;
+        let bestLoad = -Infinity;
+        let peak = null;
+        const regions = Array.isArray(json?.regions) ? json.regions : [];
+        for (let h = 0; h < total; h += 1) {
+          let sum = 0;
+          regions.forEach((r) => {
+            const v = Number(r?.series?.[h]?.demandGw);
+            if (Number.isFinite(v)) sum += v;
+          });
+          if (sum > bestLoad) {
+            bestLoad = sum;
+            bestHour = h;
+          }
+        }
+        // Name the single most loaded region at that hour, for the intro copy.
+        let tightest = Infinity;
+        regions.forEach((r) => {
+          const v = Number(r?.series?.[bestHour]?.demandGw);
+          const cap = Number(r?.capacityGw) || 0;
+          if (!Number.isFinite(v) || !cap) return;
+          if (!peak || v > peak.gw) peak = { name: r.name || r.id, gw: v, cap };
+          const spare = ((cap - v) / cap) * 100;
+          if (spare < tightest) tightest = spare;
+        });
+        setHourIndex(bestHour);
+        setHeadline(
+          peak
+            ? {
+                region: peak.name,
+                gw: peak.gw.toFixed(1),
+                tightestPct: Number.isFinite(tightest) ? Math.round(tightest) : null
+              }
+            : null
+        );
         setLoading(false);
       })
       .catch((err) => {
@@ -108,7 +148,7 @@ export default function App() {
   const showHud = activeTab !== 'report';
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#EEF2F6] text-slate-800 antialiased">
+    <div className="relative h-screen w-screen overflow-hidden bg-[#F6F1E8] text-slate-800 antialiased">
       {/* Full-bleed 3D campus canvas (kept mounted so camera state survives tab switches). */}
       <div className="absolute inset-0 z-0" aria-hidden={!showHud}>
         <GridScene3D
@@ -199,6 +239,15 @@ export default function App() {
       )}
 
       <SemanticLayerModal isOpen={semanticOpen} onClose={handleCloseSemantic} />
+
+      <StoryIntro
+        open={introOpen && !loading && !error}
+        onDismiss={() => setIntroOpen(false)}
+        span={data?.span}
+        peakRegion={headline?.region}
+        peakGw={headline?.gw}
+        tightestPct={headline?.tightestPct}
+      />
     </div>
   );
 }
