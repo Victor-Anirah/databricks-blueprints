@@ -9,42 +9,41 @@
  */
 
 export const PALETTE = {
-  navy: '#0C1D33',
-  navyDeep: '#071220',
-  navySoft: '#112A46',
-  gold: '#F5B942',
-  goldDeep: '#D97706',
-  blue: '#60A5FA',
-  emerald: '#10B981',
-  coral: '#EF4444',
-  amber: '#F59E0B',
-  white: '#F8FAFC',
-  muted: '#64748B',
-  // Light architectural diorama tones
-  sky: '#EEF2F6',
-  skyAlt: '#E2E8F0',
-  slab: '#E8EDF2',
-  slabSide: '#CBD5E1',
-  concrete: '#D9DEE5',
-  concreteDark: '#BFC7D1',
-  gravel: '#CDD3DA',
-  asphalt: '#5E6875',
-  marking: '#F1F5F9',
-  steel: '#7B8794',
-  steelDark: '#4B5563',
-  cable: '#334155',
-  sage: '#CBD8C4',
-  leaf: '#8DB597',
-  leafDeep: '#6E9E7B',
-  trunk: '#8B6B4A'
+  // Warm architectural model. Cream ground, brown structures, gold and amber
+  // accents, navy reserved for UI chrome so the page still reads as Victor's brand.
+  sky: '#F6F1E8',
+  skyAlt: '#EFE7DB',
+  slab: '#EDE6DA',
+  slabSide: '#DCD1C0',
+  concrete: '#E3DACB',
+  concreteDark: '#C9BCA6',
+  ground: '#E8E0D2',
+  navy: '#1F2A37',
+  navyDeep: '#141C26',
+  navySoft: '#33404F',
+  gold: '#F2B134',
+  goldDeep: '#D98C1F',
+  amber: '#E8822E',
+  coral: '#D9503F',
+  blue: '#5B8DB8',
+  emerald: '#5F9E6E',
+  brown: '#6B4F3A',
+  brownDeep: '#4A3527',
+  brownSoft: '#8A6A4F',
+  steel: '#9B8E7C',
+  steelDark: '#6E6358',
+  cable: '#7A6B59',
+  white: '#FFFDF8',
+  muted: '#8A8276',
+  ink: '#33302B'
 };
 
 export const FUEL_COLORS = {
-  gas: '#E08A1E',
-  wind: '#10B981',
-  solar: '#F5B942',
-  nuclear: '#3B82F6',
-  ai: '#0C1D33'
+  gas: '#E8822E',
+  wind: '#5F9E6E',
+  solar: '#F2B134',
+  nuclear: '#5B8DB8',
+  other: '#9B8E7C'
 };
 
 export const FUEL_LABELS = {
@@ -56,12 +55,12 @@ export const FUEL_LABELS = {
 };
 
 export const DEFAULT_REGIONS = [
-  { id: 'ERCO', name: 'ERCOT Texas', x: -1.4, z: 2.4, capacityGw: 92.0 },
-  { id: 'PJM', name: 'PJM East', x: 3.2, z: -0.4, capacityGw: 165.0 },
-  { id: 'CISO', name: 'CAISO California', x: -4.4, z: 0.5, capacityGw: 56.0 },
-  { id: 'MISO', name: 'MISO Midcontinent', x: 1.0, z: -0.8, capacityGw: 132.0 },
-  { id: 'SWPP', name: 'SPP Plains', x: -1.2, z: -0.2, capacityGw: 62.0 },
-  { id: 'NYIS', name: 'NYISO New York', x: 4.4, z: -1.6, capacityGw: 38.0 }
+  { id: 'ERCO', name: 'ERCOT Texas', x: -0.682, z: 1.785, capacityGw: 92.0 },
+  { id: 'PJM', name: 'PJM Mid-Atlantic', x: 3.736, z: -0.938, capacityGw: 165.0 },
+  { id: 'CISO', name: 'CAISO California', x: -5.188, z: 0.091, capacityGw: 56.0 },
+  { id: 'MISO', name: 'MISO Midcontinent', x: 0.942, z: -1.543, capacityGw: 132.0 },
+  { id: 'SWPP', name: 'SPP Plains', x: -0.726, z: -0.635, capacityGw: 62.0 },
+  { id: 'NYIS', name: 'NYISO New York', x: 4.386, z: -1.785, capacityGw: 38.0 }
 ];
 
 export const DEFAULT_CORRIDORS = [
@@ -75,26 +74,52 @@ export const DEFAULT_CORRIDORS = [
 
 
 
+
+/**
+ * What physically sits in each region, so the model shows recognisable plant
+ * instead of six identical blocks. Chosen from each BA's actual fuel mix in the
+ * current EIA window, not for looks: SPP and CAISO really are wind and solar heavy,
+ * PJM really is gas and nuclear dominated.
+ */
+export const REGION_CHARACTER = {
+  ERCO: { label: 'ERCOT', sub: 'Texas', features: ['wind', 'gas'] },
+  PJM: { label: 'PJM', sub: 'Mid-Atlantic', features: ['nuclear', 'gas', 'datacenter'] },
+  CISO: { label: 'CAISO', sub: 'California', features: ['solar', 'gas'] },
+  MISO: { label: 'MISO', sub: 'Midcontinent', features: ['gas', 'wind'] },
+  SWPP: { label: 'SPP', sub: 'Plains', features: ['wind'] },
+  NYIS: { label: 'NYISO', sub: 'New York', features: ['nuclear', 'gas'] }
+};
+
 /* ------------------------------------------------------------------ */
 /* Map geometry                                                        */
 /* ------------------------------------------------------------------ */
 
 /**
- * Simplified Lower 48 coastline and border, as [x, z] floor coordinates.
+ * Simplified Lower 48 coastline and border, projected from real lon/lat.
+ * Generated, not sketched: an earlier hand-drawn outline had a spiked Florida and a
+ * wrong Gulf, which is exactly the kind of thing a US viewer spots instantly and then
+ * stops trusting the data. Balancing authorities below use the SAME projection, so the
+ * map and the sites cannot drift apart.
  * Decorative only: no number on screen is derived from it. It exists so the six
  * balancing authorities sit somewhere recognisable. x is east-west (negative is
  * west), z is north-south (negative is north), matching DEFAULT_REGIONS.
  */
 export const US_OUTLINE_XZ = [
-  [-6.20, -3.00], [-6.05, -2.20], [-6.30, -1.40], [-6.00, -0.60], [-5.60, 0.20],
-  [-5.00, 0.90], [-4.60, 1.50], [-3.80, 1.62], [-3.00, 1.72], [-2.40, 1.90],
-  [-2.00, 2.40], [-1.60, 2.90], [-1.10, 3.20], [-0.60, 3.00], [0.00, 2.62],
-  [0.70, 2.60], [1.40, 2.52], [2.00, 2.60], [2.50, 2.70], [2.82, 3.20],
-  [3.00, 3.58], [3.20, 3.00], [3.10, 2.40], [3.60, 1.90], [4.00, 1.30],
-  [4.40, 0.70], [4.80, 0.10], [5.20, -0.50], [5.42, -1.10], [5.58, -1.80],
-  [4.80, -2.00], [4.20, -1.90], [3.60, -2.20], [3.00, -2.40], [2.40, -2.10],
-  [1.80, -2.40], [1.20, -2.60], [0.40, -2.80], [-0.60, -2.90], [-1.60, -2.92],
-  [-2.80, -3.00], [-4.00, -3.00], [-5.20, -3.00]
+  [-6.249, -3.418], [-6.141, -2.692], [-6.097, -1.936], [-6.184, -1.482],
+  [-6.054, -0.998], [-5.751, -0.212], [-5.447, 0.333], [-5.361, 0.787],
+  [-4.906, 0.938], [-4.603, 1.392], [-4.083, 1.331], [-3.281, 1.755],
+  [-2.675, 1.755], [-2.307, 1.603], [-1.96, 1.966], [-1.549, 2.45],
+  [-1.202, 2.208], [-0.704, 3.237], [-0.336, 3.388], [-0.292, 2.813],
+  [0.184, 2.45], [0.444, 2.239], [1.051, 2.39], [1.397, 2.36],
+  [1.7, 2.027], [2.35, 2.239], [2.567, 2.117], [2.827, 2.45],
+  [3.0, 3.086], [3.195, 3.6], [3.411, 3.418], [3.346, 2.783],
+  [3.13, 1.936], [3.238, 1.543], [3.671, 0.998], [4.3, 0.575],
+  [4.408, 0.03], [4.516, -0.514], [4.733, -1.028], [5.188, -1.27],
+  [5.599, -1.422], [5.426, -1.785], [6.249, -2.329], [5.772, -3.116],
+  [5.274, -2.39], [4.581, -2.39], [4.126, -1.966], [3.606, -1.875],
+  [2.913, -1.392], [2.762, -1.573], [2.892, -2.48], [2.48, -2.843],
+  [1.614, -3.388], [0.769, -2.904], [0.141, -3.6], [-1.765, -3.6],
+  [-4.581, -3.6], [-5.881, -3.6]
 ];
 
 /* ------------------------------------------------------------------ */
@@ -102,10 +127,10 @@ export const US_OUTLINE_XZ = [
 /* ------------------------------------------------------------------ */
 
 export const CAMERA_PRESETS = {
-  campus: { position: [0.0, 11.5, 12.8], target: [-0.2, 0.0, 0.2] },
-  substations: { position: [-3.6, 6.2, 7.4], target: [-1.4, 0.0, 2.0] },
-  aicampus: { position: [6.2, 6.0, 5.6], target: [3.4, 0.0, -0.6] },
-  top: { position: [0.0, 16.5, 0.35], target: [0.0, 0.0, 0.0] }
+  campus: { position: [5.4, 10.2, 14.6], target: [0.0, 0.0, 0.1] },
+  substations: { position: [-1.8, 4.6, 7.2], target: [-1.4, 0.3, 2.2] },
+  aicampus: { position: [8.2, 4.4, 4.8], target: [3.4, 0.3, -0.4] },
+  top: { position: [0.0, 14.0, 0.4], target: [0.0, 0.0, 0.0] }
 };
 
 /** Backwards compatible aliases: overview and campus share the hero shot, ERCO maps to substations, PJM maps to aicampus. */
@@ -193,7 +218,9 @@ export function computeRegionMetrics(region, hourIndex, whatIfAiLoadGw = 0, what
 }
 
 export function getStressColor(reserveHeadroomPct, aiDeltaGw = 0) {
+  // Warm ramp. The old default was a cold blue that fought the cream model and made
+  // a healthy grid look like a different product from a stressed one.
   if (reserveHeadroomPct < 25 || aiDeltaGw >= 5.5) return PALETTE.coral;
   if (reserveHeadroomPct < 36 || aiDeltaGw >= 2.0) return PALETTE.amber;
-  return PALETTE.blue;
+  return PALETTE.goldDeep;
 }
