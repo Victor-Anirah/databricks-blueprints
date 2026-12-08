@@ -1,8 +1,10 @@
 # Secrets. This repo is meant to be PUBLIC.
 .env
 
-# Raw landed data: large, and re-fetchable from the source any time.
-data/
+# Raw landed data at the repo root: large, and re-fetchable from the source any time.
+# Anchored with a leading slash. Unanchored, it also swallowed
+# us-grid-control-twin/app/public/data/, which is the dataset the deployed app fetches.
+/data/
 
 # Private build notes. They feed the content engine; publish a cleaned write-up instead.
 NOTES.md
@@ -13,3 +15,10 @@ __pycache__/
 
 # Personal run sheets: demo script and build notes stay local.
 DEMO.md
+
+# Node. The 3D app is a Vite project; its dependencies and build output are
+# reproducible from package-lock.json and must never land in a portfolio repo.
+node_modules/
+dist/
+.vite/
+*.local
