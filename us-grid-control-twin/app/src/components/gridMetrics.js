@@ -15,12 +15,14 @@ export const BRAND = {
   surface: '#F8FAFC',
 };
 
+// One fuel palette for every view: the 3D columns, the map dots and this report.
+// They were three different sets, so the same fuel changed colour between tabs.
 export const FUEL_META = [
-  { key: 'gas', label: 'Gas', color: '#E07B39' },
-  { key: 'wind', label: 'Wind', color: '#10B981' },
-  { key: 'solar', label: 'Solar', color: '#F5B942' },
-  { key: 'nuclear', label: 'Nuclear', color: '#3B82F6' },
-  { key: 'other', label: 'Other', color: '#94A3B8' },
+  { key: 'gas', label: 'Gas', color: '#E8822E' },
+  { key: 'wind', label: 'Wind', color: '#5F9E6E' },
+  { key: 'solar', label: 'Solar', color: '#F2B134' },
+  { key: 'nuclear', label: 'Nuclear', color: '#5B8DB8' },
+  { key: 'other', label: 'Other', color: '#9B8E7C' },
 ];
 
 /**

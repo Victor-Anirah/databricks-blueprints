@@ -32,7 +32,17 @@ import {
   parsePeriod,
 } from './gridMetrics';
 
-const CARD = 'rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.05)]';
+// Same glass as the map and the 3D HUD, so the report stops looking like a different
+// product bolted onto the side of this one.
+const CARD =
+  'rounded-2xl border border-white/70 bg-white/62 backdrop-blur-2xl backdrop-saturate-150 ' +
+  'shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(28,25,23,0.05),' +
+  '0_16px_40px_-12px_rgba(28,25,23,0.2)]';
+
+/** Staggered entrance. Numbers that arrive feel live; numbers already there feel printed. */
+const RISE = (i) => ({
+  animation: `reportRise 620ms cubic-bezier(0.22,1,0.36,1) ${i * 70}ms both`
+});
 const LOG_STORAGE_KEY = 'usGridTwin.dispatchLog.v1';
 const LOG_TABLE = 'workspace.grid_twin.dispatch_decisions';
 
@@ -49,31 +59,31 @@ const ACTION_TYPES = [
 /* KPI stat card                                                              */
 /* -------------------------------------------------------------------------- */
 
-function StatCard({ icon, label, value, unit, sub, trend, accent }) {
+function StatCard({ icon, label, value, unit, sub, trend, accent, rise}) {
   return (
-    <div className={`${CARD} flex flex-col gap-2 p-4`}>
+    <div className={`${CARD} flex flex-col gap-2 p-4`} style={RISE(rise ?? 0)}>
       <div className="flex items-center justify-between">
-        <span className="text-[12px] font-medium text-slate-500">{label}</span>
+        <span className="text-[12px] font-medium text-stone-500">{label}</span>
         <span
           className={`flex h-7 w-7 items-center justify-center rounded-lg ${
             accent === 'gold'
-              ? 'bg-amber-50 text-[#B45309] ring-1 ring-inset ring-amber-200'
+              ? 'bg-amber-50 text-[#D98C1F] ring-1 ring-inset ring-amber-200'
               : accent === 'green'
               ? 'bg-emerald-50 text-emerald-600 ring-1 ring-inset ring-emerald-200'
-              : 'bg-slate-100 text-[#0C1D33]'
+              : 'bg-slate-100 text-[#1F2A37]'
           }`}
         >
           {icon}
         </span>
       </div>
       <div className="flex items-baseline gap-1.5">
-        <span className="font-mono text-[26px] font-semibold leading-none tabular-nums tracking-tight text-[#0C1D33]">
+        <span className="font-mono text-[26px] font-semibold leading-none tabular-nums tracking-tight text-[#1F2A37]">
           {value}
         </span>
-        {unit && <span className="text-[13px] font-semibold text-slate-400">{unit}</span>}
+        {unit && <span className="text-[13px] font-semibold text-stone-400">{unit}</span>}
         {trend}
       </div>
-      <div className="text-[11.5px] leading-snug text-slate-500">{sub}</div>
+      <div className="text-[11.5px] leading-snug text-stone-500">{sub}</div>
     </div>
   );
 }
@@ -257,7 +267,7 @@ function GenerationChart({ series, hourIndex, onSelectHour, aiDeltaGw }) {
         ))}
 
         {/* Demand overlays */}
-        <path d={geo.demandPath} fill="none" stroke="#0C1D33" strokeWidth="1.8" strokeDasharray="5 3" />
+        <path d={geo.demandPath} fill="none" stroke="#1F2A37" strokeWidth="1.8" strokeDasharray="5 3" />
         {geo.simPath && <path d={geo.simPath} fill="none" stroke="#DC2626" strokeWidth="1.6" />}
 
         {/* Snapshot marker */}
@@ -266,10 +276,10 @@ function GenerationChart({ series, hourIndex, onSelectHour, aiDeltaGw }) {
           x2={geo.xFor(activeIdx)}
           y1={pad.top}
           y2={height - pad.bottom}
-          stroke="#F5B942"
+          stroke="#F2B134"
           strokeWidth="2"
         />
-        <circle cx={geo.xFor(activeIdx)} cy={pad.top} r="3.5" fill="#F5B942" />
+        <circle cx={geo.xFor(activeIdx)} cy={pad.top} r="3.5" fill="#F2B134" />
 
         {/* Hover crosshair */}
         {hoverIdx !== null && (
@@ -279,7 +289,7 @@ function GenerationChart({ series, hourIndex, onSelectHour, aiDeltaGw }) {
               x2={geo.xFor(hoverIdx)}
               y1={pad.top}
               y2={height - pad.bottom}
-              stroke="#0C1D33"
+              stroke="#1F2A37"
               strokeOpacity="0.55"
               strokeDasharray="2 3"
             />
@@ -288,7 +298,7 @@ function GenerationChart({ series, hourIndex, onSelectHour, aiDeltaGw }) {
               cy={geo.yFor(series[hoverIdx].demandGw)}
               r="3.5"
               fill="#FFFFFF"
-              stroke="#0C1D33"
+              stroke="#1F2A37"
               strokeWidth="1.6"
             />
           </g>
@@ -298,10 +308,10 @@ function GenerationChart({ series, hourIndex, onSelectHour, aiDeltaGw }) {
       {/* Tooltip */}
       {hoverIdx !== null && shown && (
         <div
-          className="pointer-events-none absolute top-2 z-10 w-[212px] rounded-xl border border-slate-200 bg-white/95 p-3 text-[11.5px] shadow-[0_10px_30px_rgba(15,23,42,0.14)] backdrop-blur"
+          className="pointer-events-none absolute top-2 z-10 w-[212px] rounded-xl border border-stone-200/80 bg-white/95 p-3 text-[11.5px] shadow-[0_10px_30px_rgba(15,23,42,0.14)] backdrop-blur"
           style={tipOnLeft ? { left: tipLeft - 224 } : { left: tipLeft + 12 }}
         >
-          <div className="mb-1.5 font-mono text-[11px] font-semibold text-[#0C1D33]">
+          <div className="mb-1.5 font-mono text-[11px] font-semibold text-[#1F2A37]">
             {formatPeriodUtc(shown.period)}
           </div>
           <div className="space-y-0.5">
@@ -310,12 +320,12 @@ function GenerationChart({ series, hourIndex, onSelectHour, aiDeltaGw }) {
               const pct = shown.totalGenGw > 0 ? (v / shown.totalGenGw) * 100 : 0;
               return (
                 <div key={f.key} className="flex items-center justify-between">
-                  <span className="flex items-center gap-1.5 text-slate-600">
+                  <span className="flex items-center gap-1.5 text-stone-600">
                     <span className="h-2 w-2 rounded-sm" style={{ backgroundColor: f.color }} />
                     {f.label}
                   </span>
-                  <span className="font-mono tabular-nums text-slate-800">
-                    {v.toFixed(2)} GW <span className="text-slate-400">{pct.toFixed(0)}%</span>
+                  <span className="font-mono tabular-nums text-stone-800">
+                    {v.toFixed(2)} GW <span className="text-stone-400">{pct.toFixed(0)}%</span>
                   </span>
                 </div>
               );
@@ -323,12 +333,12 @@ function GenerationChart({ series, hourIndex, onSelectHour, aiDeltaGw }) {
           </div>
           <div className="mt-1.5 space-y-0.5 border-t border-slate-100 pt-1.5">
             <div className="flex justify-between">
-              <span className="text-slate-500">Generation</span>
-              <span className="font-mono tabular-nums font-semibold text-slate-800">{shown.totalGenGw.toFixed(2)} GW</span>
+              <span className="text-stone-500">Generation</span>
+              <span className="font-mono tabular-nums font-semibold text-stone-800">{shown.totalGenGw.toFixed(2)} GW</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500">Demand</span>
-              <span className="font-mono tabular-nums font-semibold text-[#0C1D33]">{shown.demandGw.toFixed(2)} GW</span>
+              <span className="text-stone-500">Demand</span>
+              <span className="font-mono tabular-nums font-semibold text-[#1F2A37]">{shown.demandGw.toFixed(2)} GW</span>
             </div>
             {aiDeltaGw > 0 && (
               <div className="flex justify-between">
@@ -339,11 +349,11 @@ function GenerationChart({ series, hourIndex, onSelectHour, aiDeltaGw }) {
               </div>
             )}
             <div className="flex justify-between">
-              <span className="text-slate-500">Renewable</span>
+              <span className="text-stone-500">Renewable</span>
               <span className="font-mono tabular-nums text-emerald-600">{shown.renewablePct.toFixed(1)}%</span>
             </div>
           </div>
-          <div className="mt-1.5 text-[10px] text-slate-400">Click to set snapshot hour</div>
+          <div className="mt-1.5 text-[10px] text-stone-400">Click to set snapshot hour</div>
         </div>
       )}
     </div>
@@ -400,14 +410,14 @@ function RegionTable({ rows, selectedRegionId, onInspect }) {
                 <th
                   key={c.key}
                   scope="col"
-                  className={`border-b border-slate-200 bg-slate-50/80 px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500 first:rounded-tl-lg ${
+                  className={`border-b border-stone-200/80 bg-stone-100/50 px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-stone-500 first:rounded-tl-lg ${
                     c.align === 'right' ? 'text-right' : 'text-left'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => toggle(c.key)}
-                    className={`inline-flex items-center gap-1 hover:text-[#0C1D33] ${active ? 'text-[#0C1D33]' : ''}`}
+                    className={`inline-flex items-center gap-1 hover:text-[#1F2A37] ${active ? 'text-[#1F2A37]' : ''}`}
                   >
                     {c.label}
                     {active ? (
@@ -419,7 +429,7 @@ function RegionTable({ rows, selectedRegionId, onInspect }) {
                 </th>
               );
             })}
-            <th className="border-b border-slate-200 bg-slate-50/80 px-3 py-2 last:rounded-tr-lg" />
+            <th className="border-b border-stone-200/80 bg-stone-100/50 px-3 py-2 last:rounded-tr-lg" />
           </tr>
         </thead>
         <tbody>
@@ -430,27 +440,27 @@ function RegionTable({ rows, selectedRegionId, onInspect }) {
               <tr
                 key={r.id}
                 onClick={() => onInspect(r.id)}
-                className={`group cursor-pointer transition-colors ${selected ? 'bg-amber-50/50' : 'hover:bg-slate-50'}`}
+                className={`group cursor-pointer transition-colors ${selected ? 'bg-amber-50/50' : 'hover:bg-stone-100/50'}`}
               >
                 <td className="border-b border-slate-100 px-3 py-2.5">
                   <div className="flex items-center gap-2">
                     <span
                       className={`flex h-7 w-11 items-center justify-center rounded-md text-[11px] font-bold ${
-                        selected ? 'bg-[#0C1D33] text-[#F5B942]' : 'bg-slate-100 text-[#0C1D33]'
+                        selected ? 'bg-[#1F2A37] text-[#F2B134]' : 'bg-slate-100 text-[#1F2A37]'
                       }`}
                     >
                       {r.id}
                     </span>
                     <div className="leading-tight">
-                      <div className="font-medium text-slate-800">{r.name}</div>
-                      <div className="font-mono text-[10.5px] text-slate-400">cap {r.capacity.toFixed(0)} GW</div>
+                      <div className="font-medium text-stone-800">{r.name}</div>
+                      <div className="font-mono text-[10.5px] text-stone-400">cap {r.capacity.toFixed(0)} GW</div>
                     </div>
                   </div>
                 </td>
-                <td className="border-b border-slate-100 px-3 py-2.5 text-right font-mono tabular-nums font-semibold text-[#0C1D33]">
+                <td className="border-b border-slate-100 px-3 py-2.5 text-right font-mono tabular-nums font-semibold text-[#1F2A37]">
                   {r.demand.toFixed(1)}
                   {r.aiDelta > 0 && (
-                    <div className="text-[10px] font-medium text-[#B45309]">incl +{r.aiDelta.toFixed(1)} AI</div>
+                    <div className="text-[10px] font-medium text-[#D98C1F]">incl +{r.aiDelta.toFixed(1)} AI</div>
                   )}
                 </td>
                 <td className="border-b border-slate-100 px-3 py-2.5">
@@ -461,7 +471,7 @@ function RegionTable({ rows, selectedRegionId, onInspect }) {
                         style={{ width: `${Math.min(100, r.utilization)}%`, backgroundColor: r.status.barColor }}
                       />
                     </div>
-                    <span className="font-mono text-[11.5px] tabular-nums text-slate-600">{r.utilization.toFixed(0)}%</span>
+                    <span className="font-mono text-[11.5px] tabular-nums text-stone-600">{r.utilization.toFixed(0)}%</span>
                   </div>
                 </td>
                 <td className={`border-b border-slate-100 px-3 py-2.5 text-right font-mono tabular-nums font-semibold ${r.status.textClass}`}>
@@ -469,7 +479,7 @@ function RegionTable({ rows, selectedRegionId, onInspect }) {
                 </td>
                 <td
                   className={`border-b border-slate-100 px-3 py-2.5 text-right font-mono tabular-nums ${
-                    r.ramp >= 0 ? 'text-[#B45309]' : 'text-blue-600'
+                    r.ramp >= 0 ? 'text-[#D98C1F]' : 'text-blue-600'
                   }`}
                 >
                   {r.ramp >= 0 ? '+' : ''}
@@ -490,7 +500,7 @@ function RegionTable({ rows, selectedRegionId, onInspect }) {
                   </span>
                 </td>
                 <td className="border-b border-slate-100 px-3 py-2.5 text-right">
-                  <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-600 opacity-70 shadow-sm transition-opacity group-hover:opacity-100">
+                  <span className="inline-flex items-center gap-1 rounded-lg border border-stone-200/80 bg-white px-2 py-1 text-[11px] font-semibold text-stone-600 opacity-70 shadow-sm transition-opacity group-hover:opacity-100">
                     <Box className="h-3 w-3" />
                     Inspect 3D
                   </span>
@@ -586,29 +596,29 @@ function DispatchWriteBack({ regions, defaultRegionId, currentPeriod, whatIfAiLo
   const latest = log[0];
 
   return (
-    <div className={`${CARD} flex h-full flex-col`}>
+    <div className={`${CARD} flex h-full flex-col`} style={RISE(6)}>
       <div className="flex items-start justify-between gap-2 border-b border-slate-100 px-4 py-3">
         <div>
-          <h3 className="flex items-center gap-1.5 text-[14px] font-semibold text-[#0C1D33]">
+          <h3 className="flex items-center gap-1.5 text-[14px] font-semibold text-[#1F2A37]">
             <ClipboardList className="h-4 w-4 text-[#D97706]" />
             Dispatch Decision Log
           </h3>
-          <p className="text-[11.5px] text-slate-500">Write-back to Lakebase / Unity Catalog audit log</p>
+          <p className="text-[11.5px] text-stone-500">Write-back to Lakebase / Unity Catalog audit log</p>
         </div>
         <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10.5px] font-semibold text-emerald-700">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          <span className="soft-pulse h-1.5 w-1.5 rounded-full bg-emerald-500" />
           Live
         </span>
       </div>
 
       <form onSubmit={submit} className="space-y-2.5 border-b border-slate-100 px-4 py-3">
         <div className="grid grid-cols-2 gap-2">
-          <label className="text-[11px] font-medium text-slate-500">
+          <label className="text-[11px] font-medium text-stone-500">
             Region
             <select
               value={regionId}
               onChange={(e) => setRegionId(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[12.5px] font-medium text-slate-800 outline-none focus:border-[#F5B942] focus:ring-2 focus:ring-amber-100"
+              className="mt-1 w-full rounded-lg border border-stone-200/80 bg-white px-2 py-1.5 text-[12.5px] font-medium text-stone-800 outline-none focus:border-[#F2B134] focus:ring-2 focus:ring-amber-100"
             >
               {regions.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -617,7 +627,7 @@ function DispatchWriteBack({ regions, defaultRegionId, currentPeriod, whatIfAiLo
               ))}
             </select>
           </label>
-          <label className="text-[11px] font-medium text-slate-500">
+          <label className="text-[11px] font-medium text-stone-500">
             MW adjustment
             <input
               type="number"
@@ -626,16 +636,16 @@ function DispatchWriteBack({ regions, defaultRegionId, currentPeriod, whatIfAiLo
               max="8000"
               value={mw}
               onChange={(e) => setMw(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 font-mono text-[12.5px] text-slate-800 outline-none focus:border-[#F5B942] focus:ring-2 focus:ring-amber-100"
+              className="mt-1 w-full rounded-lg border border-stone-200/80 bg-white px-2 py-1.5 font-mono text-[12.5px] text-stone-800 outline-none focus:border-[#F2B134] focus:ring-2 focus:ring-amber-100"
             />
           </label>
         </div>
-        <label className="block text-[11px] font-medium text-slate-500">
+        <label className="block text-[11px] font-medium text-stone-500">
           Action type
           <select
             value={action}
             onChange={(e) => setAction(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[12.5px] font-medium text-slate-800 outline-none focus:border-[#F5B942] focus:ring-2 focus:ring-amber-100"
+            className="mt-1 w-full rounded-lg border border-stone-200/80 bg-white px-2 py-1.5 text-[12.5px] font-medium text-stone-800 outline-none focus:border-[#F2B134] focus:ring-2 focus:ring-amber-100"
           >
             {ACTION_TYPES.map((a) => (
               <option key={a} value={a}>
@@ -644,7 +654,7 @@ function DispatchWriteBack({ regions, defaultRegionId, currentPeriod, whatIfAiLo
             ))}
           </select>
         </label>
-        <label className="block text-[11px] font-medium text-slate-500">
+        <label className="block text-[11px] font-medium text-stone-500">
           Rationale
           <textarea
             value={rationale}
@@ -652,17 +662,17 @@ function DispatchWriteBack({ regions, defaultRegionId, currentPeriod, whatIfAiLo
             rows={2}
             maxLength={280}
             placeholder={suggestion || 'Why is this action needed at this hour?'}
-            className="mt-1 w-full resize-none rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[12.5px] text-slate-800 outline-none placeholder:text-slate-400 focus:border-[#F5B942] focus:ring-2 focus:ring-amber-100"
+            className="mt-1 w-full resize-none rounded-lg border border-stone-200/80 bg-white px-2 py-1.5 text-[12.5px] text-stone-800 outline-none placeholder:text-stone-400 focus:border-[#F2B134] focus:ring-2 focus:ring-amber-100"
           />
         </label>
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[10.5px] text-slate-400">EIA hour {formatPeriodShort(currentPeriod)}</span>
+          <span className="font-mono text-[10.5px] text-stone-400">EIA hour {formatPeriodShort(currentPeriod)}</span>
           <button
             type="submit"
             disabled={writing}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0C1D33] px-3 py-1.5 text-[12px] font-semibold text-white shadow-sm transition-colors hover:bg-[#112A46] disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1F2A37] px-3 py-1.5 text-[12px] font-semibold text-white shadow-sm transition-colors hover:bg-[#112A46] disabled:opacity-60"
           >
-            {writing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5 text-[#F5B942]" />}
+            {writing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5 text-[#F2B134]" />}
             Log decision
           </button>
         </div>
@@ -670,14 +680,14 @@ function DispatchWriteBack({ regions, defaultRegionId, currentPeriod, whatIfAiLo
 
       <div className="flex min-h-0 flex-1 flex-col px-4 py-3">
         <div className="mb-2 flex items-center justify-between">
-          <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+          <span className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">
             Activity ({log.length})
           </span>
           {log.length > 0 && (
             <button
               type="button"
               onClick={() => setLog([])}
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-red-600"
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-stone-400 hover:text-red-600"
             >
               <Trash2 className="h-3 w-3" />
               Clear
@@ -686,33 +696,33 @@ function DispatchWriteBack({ regions, defaultRegionId, currentPeriod, whatIfAiLo
         </div>
 
         {log.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-6 text-center">
+          <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-stone-200/80 bg-stone-100/40 px-4 py-6 text-center">
             <Database className="mb-1.5 h-5 w-5 text-slate-300" />
-            <p className="text-[12px] font-medium text-slate-600">No dispatch decisions logged yet</p>
-            <p className="text-[11px] text-slate-400">Entries are written back with the EIA hour and operator identity.</p>
+            <p className="text-[12px] font-medium text-stone-600">No dispatch decisions logged yet</p>
+            <p className="text-[11px] text-stone-400">Entries are written back with the EIA hour and operator identity.</p>
           </div>
         ) : (
           <ul className="max-h-[260px] space-y-1.5 overflow-y-auto pr-1">
             {log.map((entry) => (
-              <li key={entry.id} className="rounded-xl border border-slate-200 bg-white px-3 py-2">
+              <li key={entry.id} className="rounded-xl border border-stone-200/80 bg-white px-3 py-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
-                    <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10.5px] font-bold text-[#0C1D33]">
+                    <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10.5px] font-bold text-[#1F2A37]">
                       {entry.regionId}
                     </span>
-                    <span className="text-[12px] font-semibold text-slate-800">{entry.action}</span>
+                    <span className="text-[12px] font-semibold text-stone-800">{entry.action}</span>
                   </div>
                   <span
                     className={`font-mono text-[11.5px] font-semibold tabular-nums ${
-                      entry.mw >= 0 ? 'text-[#B45309]' : 'text-blue-600'
+                      entry.mw >= 0 ? 'text-[#D98C1F]' : 'text-blue-600'
                     }`}
                   >
                     {entry.mw >= 0 ? '+' : ''}
                     {entry.mw} MW
                   </span>
                 </div>
-                <p className="mt-0.5 line-clamp-2 text-[11.5px] text-slate-600">{entry.rationale}</p>
-                <div className="mt-1 flex items-center justify-between font-mono text-[10px] text-slate-400">
+                <p className="mt-0.5 line-clamp-2 text-[11.5px] text-stone-600">{entry.rationale}</p>
+                <div className="mt-1 flex items-center justify-between font-mono text-[10px] text-stone-400">
                   <span>
                     {entry.loggedAt.replace('T', ' ').replace('Z', ' UTC')} · EIA {formatPeriodShort(entry.period)}
                   </span>
@@ -722,7 +732,7 @@ function DispatchWriteBack({ regions, defaultRegionId, currentPeriod, whatIfAiLo
                       Committed
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-0.5 text-[#B45309]">
+                    <span className="inline-flex items-center gap-0.5 text-[#D98C1F]">
                       <Loader2 className="h-3 w-3 animate-spin" />
                       Writing
                     </span>
@@ -734,11 +744,11 @@ function DispatchWriteBack({ regions, defaultRegionId, currentPeriod, whatIfAiLo
         )}
 
         {latest && (
-          <div className="mt-2.5 overflow-hidden rounded-xl border border-slate-200">
-            <div className="border-b border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[10px] text-slate-500">
+          <div className="mt-2.5 overflow-hidden rounded-xl border border-stone-200/80">
+            <div className="border-b border-stone-200/80 bg-slate-50 px-2.5 py-1 font-mono text-[10px] text-stone-500">
               Last write-back statement
             </div>
-            <pre className="max-h-[120px] overflow-auto bg-[#0C1D33] p-2.5 font-mono text-[10px] leading-relaxed text-slate-200">
+            <pre className="max-h-[120px] overflow-auto bg-[#1F2A37] p-2.5 font-mono text-[10px] leading-relaxed text-slate-200">
               {buildInsertSql(latest)}
             </pre>
           </div>
@@ -834,7 +844,7 @@ export default function ExecutiveReportView({
 
   if (!data || !kpis) {
     return (
-      <div className="fixed inset-0 z-30 flex items-center justify-center bg-[#F8FAFC] text-sm text-slate-500">
+      <div className="fixed inset-0 z-30 flex items-center justify-center bg-[#F8FAFC] text-sm text-stone-500">
         Loading executive report...
       </div>
     );
@@ -845,30 +855,39 @@ export default function ExecutiveReportView({
   const defaultLogRegion = selectedRegionId && selectedRegionId !== 'US6' ? selectedRegionId : whatIfRegionId || regions[0]?.id;
 
   return (
-    <div className="fixed inset-0 z-30 overflow-y-auto bg-[#F8FAFC] text-slate-800">
+    <div className="fixed inset-0 z-30 overflow-y-auto bg-[#F6F1E8] text-stone-700">
+      {/* Warm light bloom, so the glass has something to refract instead of flat grey. */}
+      <div
+        className="pointer-events-none fixed inset-0 -z-10"
+        style={{
+          background:
+            'radial-gradient(1100px 620px at 18% -8%, rgba(242,177,52,0.17), transparent 60%),' +
+            'radial-gradient(900px 560px at 92% 8%, rgba(91,141,184,0.14), transparent 62%)'
+        }}
+      />
       <div className="mx-auto max-w-[1440px] px-6 pt-[84px] pb-10">
         {/* Header */}
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B45309]">
+            <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#D98C1F]">
               Executive Report
             </div>
-            <h2 className="text-[22px] font-semibold tracking-tight text-[#0C1D33]">
+            <h2 className="text-[26px] font-bold tracking-tight text-stone-900">
               U.S. Grid Reliability and AI Load Readiness
             </h2>
-            <p className="text-[12.5px] text-slate-500">
+            <p className="text-[12.5px] text-stone-500">
               Live EIA-930 hourly telemetry across 6 Balancing Authorities · {data.span}
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 font-mono text-[12px] font-medium text-[#0C1D33] shadow-sm">
+            <span className="rounded-full border border-stone-200/80 bg-white px-3 py-1.5 font-mono text-[12px] font-medium text-[#1F2A37] shadow-sm">
               Snapshot {formatPeriodUtc(currentPeriod)}
             </span>
             <button
               type="button"
               onClick={() => onSelectHour(periods.length - 1)}
               disabled={idx === periods.length - 1}
-              className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[12px] font-semibold text-slate-600 shadow-sm hover:text-[#0C1D33] disabled:opacity-40"
+              className="rounded-full border border-stone-200/80 bg-white px-3 py-1.5 text-[12px] font-semibold text-stone-600 shadow-sm hover:text-[#1F2A37] disabled:opacity-40"
             >
               Latest hour
             </button>
@@ -880,19 +899,21 @@ export default function ExecutiveReportView({
           <StatCard
             icon={<Activity className="h-4 w-4" />}
             label="Total U.S. 6-Region Load"
+            rise={0}
             value={kpis.totalLoad.toFixed(1)}
             unit="GW"
             trend={<TrendPill pct={kpis.loadDeltaPct} invert />}
             sub={
               <>
                 vs same hour 24h earlier
-                {aiLoad > 0 && <span className="text-[#B45309]"> · incl +{aiLoad.toFixed(1)} GW What-If</span>}
+                {aiLoad > 0 && <span className="text-[#D98C1F]"> · incl +{aiLoad.toFixed(1)} GW What-If</span>}
               </>
             }
           />
           <StatCard
             icon={<Crown className="h-4 w-4" />}
             label="Peak Region (96h)"
+            rise={1}
             value={kpis.peak.gw.toFixed(1)}
             unit={`GW · ${kpis.peak.id}`}
             sub={`${kpis.peak.name} peaked at ${formatPeriodUtc(kpis.peak.period)}`}
@@ -901,6 +922,7 @@ export default function ExecutiveReportView({
             icon={<Leaf className="h-4 w-4" />}
             accent="green"
             label="Clean Energy Share"
+            rise={2}
             value={kpis.clean.toFixed(1)}
             unit="%"
             trend={<TrendPill pct={kpis.cleanDelta} />}
@@ -910,6 +932,7 @@ export default function ExecutiveReportView({
             icon={<Cpu className="h-4 w-4" />}
             accent="gold"
             label="What-If AI Load Impact"
+            rise={3}
             value={aiLoad > 0 ? `+${aiLoad.toFixed(1)}` : '0.0'}
             unit={`GW · ${whatIfRegionId}`}
             trend={
@@ -929,7 +952,7 @@ export default function ExecutiveReportView({
                   in {whatIfRegionId}
                 </>
               ) : (
-                <button type="button" onClick={onOpenSimulator} className="font-semibold text-[#B45309] hover:underline">
+                <button type="button" onClick={onOpenSimulator} className="font-semibold text-[#D98C1F] hover:underline">
                   No active scenario. Open the simulator in Live 3D
                 </button>
               )
@@ -939,11 +962,11 @@ export default function ExecutiveReportView({
 
         {/* Chart + write-back */}
         <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-          <div className={`${CARD} p-4 xl:col-span-2`}>
+          <div className={`${CARD} p-4 xl:col-span-2`} style={RISE(5)}>
             <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h3 className="text-[14px] font-semibold text-[#0C1D33]">Generation by Fuel vs Demand</h3>
-                <p className="text-[11.5px] text-slate-500">
+                <h3 className="text-[14px] font-semibold text-[#1F2A37]">Generation by Fuel vs Demand</h3>
+                <p className="text-[11.5px] text-stone-500">
                   {periods.length} real EIA hours · hover for exact GW, click to move the snapshot
                 </p>
               </div>
@@ -954,7 +977,7 @@ export default function ExecutiveReportView({
                     type="button"
                     onClick={() => setChartScope(s)}
                     className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold transition-all ${
-                      chartScope === s ? 'bg-white text-[#0C1D33] shadow-sm' : 'text-slate-500 hover:text-[#0C1D33]'
+                      chartScope === s ? 'bg-white text-[#1F2A37] shadow-sm' : 'text-stone-500 hover:text-[#1F2A37]'
                     }`}
                   >
                     {s === 'US6' && <Globe className="h-3 w-3" />}
@@ -971,7 +994,7 @@ export default function ExecutiveReportView({
               aiDeltaGw={chartAiDelta}
             />
 
-            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-slate-600">
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-stone-600">
               {STACK_ORDER.map((k) => {
                 const f = FUEL_META.find((x) => x.key === k);
                 return (
@@ -983,7 +1006,7 @@ export default function ExecutiveReportView({
               })}
               <span className="flex items-center gap-1.5">
                 <svg width="18" height="6">
-                  <line x1="0" y1="3" x2="18" y2="3" stroke="#0C1D33" strokeWidth="1.8" strokeDasharray="5 3" />
+                  <line x1="0" y1="3" x2="18" y2="3" stroke="#1F2A37" strokeWidth="1.8" strokeDasharray="5 3" />
                 </svg>
                 Demand
               </span>
@@ -996,7 +1019,7 @@ export default function ExecutiveReportView({
                 </span>
               )}
               <span className="flex items-center gap-1.5">
-                <span className="h-3 w-0.5 rounded bg-[#F5B942]" />
+                <span className="h-3 w-0.5 rounded bg-[#F2B134]" />
                 Snapshot hour
               </span>
             </div>
@@ -1012,15 +1035,15 @@ export default function ExecutiveReportView({
         </div>
 
         {/* Regional table */}
-        <div className={`${CARD} mt-4 p-4`}>
+        <div className={`${CARD} mt-4 p-4`} style={RISE(7)}>
           <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
             <div>
-              <h3 className="text-[14px] font-semibold text-[#0C1D33]">Regional Comparison</h3>
-              <p className="text-[11.5px] text-slate-500">
+              <h3 className="text-[14px] font-semibold text-[#1F2A37]">Regional Comparison</h3>
+              <p className="text-[11.5px] text-stone-500">
                 6 Balancing Authorities at {formatPeriodUtc(currentPeriod)} · click a row to inspect it in 3D
               </p>
             </div>
-            <div className="flex items-center gap-3 text-[11px] text-slate-500">
+            <div className="flex items-center gap-3 text-[11px] text-stone-500">
               <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-500" />Reserve 25%+</span>
               <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-500" />15 to 25%</span>
               <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-red-500" />Under 15%</span>
@@ -1030,7 +1053,7 @@ export default function ExecutiveReportView({
         </div>
 
         {/* Footer */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-400">
           <span>Source: {data.source}</span>
           <span className="font-mono">Governed by workspace.grid_twin.mv_us_grid_telemetry</span>
         </div>

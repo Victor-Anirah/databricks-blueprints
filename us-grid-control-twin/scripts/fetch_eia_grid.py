@@ -49,6 +49,13 @@ CORRIDORS = [
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = PROJECT_DIR / "app" / "public" / "data" / "grid_data.json"
+DEFAULT_LANDING = PROJECT_DIR / "databricks" / "landing"
+
+# Raw EIA-930 rows, kept as fetched. The app only needs the aggregated file, but the
+# Databricks bronze layer lands these verbatim so the medallion starts from source
+# records rather than from something already summarised.
+RAW_REGION_ROWS: list[dict] = []
+RAW_FUEL_ROWS: list[dict] = []
 
 
 def load_api_key() -> str:
@@ -138,6 +145,7 @@ def fetch_region_demand_and_interchange(
         ("length", str(fetch_hours * 3)),
     ]
     rows = fetch_eia_page(REGION_DATA_API, api_key, params, f"{region_id} region-data")
+    RAW_REGION_ROWS.extend(rows)
     demand: dict[str, float] = {}
     interchange: dict[str, float] = {}
 
@@ -172,6 +180,7 @@ def fetch_region_fuels(
         params.append(("facets[fueltype][]", code))
 
     rows = fetch_eia_page(FUEL_DATA_API, api_key, params, f"{region_id} fuel-type-data")
+    RAW_FUEL_ROWS.extend(rows)
     fuels_by_period: dict[str, dict[str, float]] = {}
 
     for row in rows:
@@ -323,6 +332,17 @@ def main() -> None:
         default=str(DEFAULT_OUT),
         help="Output JSON path (default: app/public/data/grid_data.json).",
     )
+    parser.add_argument(
+        "--landing",
+        nargs="?",
+        const=str(DEFAULT_LANDING),
+        default=None,
+        help=(
+            "Also write the raw EIA rows as JSONL for the Databricks bronze layer "
+            "(default: databricks/landing). Upload these to "
+            "/Volumes/workspace/grid_twin/landing before running notebook 01."
+        ),
+    )
     args = parser.parse_args()
 
     if args.hours < 72:
@@ -332,6 +352,20 @@ def main() -> None:
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(dataset, indent=2), encoding="utf-8")
+
+    if args.landing:
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        landing = Path(args.landing)
+        landing.mkdir(parents=True, exist_ok=True)
+        for name, rows in (
+            ("eia_region_data", RAW_REGION_ROWS),
+            ("eia_fuel_type_data", RAW_FUEL_ROWS),
+        ):
+            f = landing / f"{name}_{stamp}.jsonl"
+            with f.open("w", encoding="utf-8") as fh:
+                for row in rows:
+                    fh.write(json.dumps(row, separators=(",", ":")) + chr(10))
+            print(f"Landing: {f}  ({len(rows)} raw rows)")
 
     print(f"\nWrote {out_path}")
     print(f"Span: {dataset['span']} ({len(dataset['periods'])} hours)")
