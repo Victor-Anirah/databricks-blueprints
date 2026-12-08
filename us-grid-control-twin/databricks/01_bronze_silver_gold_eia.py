@@ -28,6 +28,37 @@ spark.sql(f"CREATE VOLUME IF NOT EXISTS {CATALOG}.{SCHEMA}.landing")
 
 # COMMAND ----------
 # MAGIC %md
+# MAGIC ## 0. Land the raw EIA files
+# MAGIC Databricks Free Edition cannot reach the EIA API from inside the workspace, so the
+# MAGIC raw records travel with the repo. This copies them from the Git folder into the
+# MAGIC Unity Catalog volume, which is where bronze reads from. Idempotent: re-running it
+# MAGIC just overwrites with the same files.
+
+# COMMAND ----------
+
+import glob
+import os
+import shutil
+
+_src = os.path.join(os.getcwd(), "landing")
+_found = sorted(glob.glob(os.path.join(_src, "*.jsonl"))) + sorted(
+    glob.glob(os.path.join(_src, "window.json"))
+)
+
+if not _found:
+    print(
+        f"[WARN] No landing files in {_src}. If you are not running this from the Git "
+        "folder, upload them to the volume by hand instead."
+    )
+else:
+    for _f in _found:
+        shutil.copy(_f, VOLUME_BASE)
+        print(f"landed {os.path.basename(_f)}")
+
+display(dbutils.fs.ls(VOLUME_BASE))
+
+# COMMAND ----------
+# MAGIC %md
 # MAGIC ## Reference Metadata: 6 U.S. Balancing Authorities
 
 # COMMAND ----------
