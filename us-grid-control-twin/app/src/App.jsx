@@ -7,6 +7,7 @@ import BottomTimeline from './components/BottomTimeline';
 import SemanticLayerModal from './components/SemanticLayerModal';
 import ExecutiveReportView from './components/ExecutiveReportView';
 import StoryIntro from './components/StoryIntro';
+import CityMapView from './components/CityMapView';
 
 export default function App() {
   const [data, setData] = useState(null);
@@ -145,7 +146,7 @@ export default function App() {
   const periods = Array.isArray(data?.periods) ? data.periods : [];
   const currentPeriod = periods[hourIndex] || '';
   const viewMode = activeTab === 'analytics' ? 'analytics' : 'operations';
-  const showHud = activeTab !== 'report';
+  const showHud = activeTab !== 'report' && activeTab !== 'map';
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-[#F6F1E8] text-slate-800 antialiased">
@@ -224,6 +225,8 @@ export default function App() {
           />
         </>
       )}
+
+      <CityMapView active={activeTab === 'map'} selectedRegionId={selectedRegionId} />
 
       {activeTab === 'report' && data && (
         <ExecutiveReportView
