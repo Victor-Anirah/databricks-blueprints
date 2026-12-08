@@ -27,6 +27,7 @@ const pageErrors = [];
 const failedRequests = [];
 const steps = [];
 let whatIfValue = null;
+let abortedTiles = 0;
 let whatIfShowsImpact = false;
 
 const settle = (page, ms = 1400) => page.waitForTimeout(ms);
@@ -59,7 +60,17 @@ page.on('console', (m) => {
   if (m.type() === 'error') consoleErrors.push(m.text());
 });
 page.on('pageerror', (e) => pageErrors.push(e.message));
-page.on('requestfailed', (r) => failedRequests.push(`${r.url()} :: ${r.failure()?.errorText}`));
+page.on('requestfailed', (r) => {
+  // A flyTo cancels in-flight tile requests by design; logging those as failures buries
+  // the ones that matter. Count them separately rather than hiding them entirely.
+  const url = r.url();
+  const err = r.failure()?.errorText || '';
+  if (err.includes('ERR_ABORTED') && /\.pbf($|\?)/.test(url)) {
+    abortedTiles += 1;
+    return;
+  }
+  failedRequests.push(`${url} :: ${err}`);
+});
 
 console.log(`Auditing ${BASE}`);
 const t0 = Date.now();
@@ -108,11 +119,11 @@ if (box) {
   await shot(page, '03-zoomed', 'after scrolling to zoom in');
 }
 
-for (const tab of ['Analytics 3D', 'Executive Report', 'Semantic SQL', 'Live 3D']) {
+for (const tab of ['Analytics 3D', 'Executive Report', 'City Map', 'Semantic SQL', 'Live 3D']) {
   const found = await clickText(page, tab);
   if (found) {
-    await settle(page);
-    await shot(page, `04-tab-${tab.toLowerCase()}`, `after clicking the "${tab}" tab`);
+    await settle(page, tab === 'City Map' ? 6500 : 1400);
+    await shot(page, `04-tab-${tab.toLowerCase().replace(/\s+/g, '-')}`, `after clicking the "${tab}" tab`);
   }
 }
 
@@ -153,6 +164,24 @@ if ((await slider.count()) > 0) {
   console.log('  [MISS] no <input type=range>: the what-if control is not a slider');
 }
 
+// Drill into a city the way the copy tells a visitor to, and confirm buildings appear.
+const mapTab = page.getByRole('button', { name: 'City Map' }).first();
+if ((await mapTab.count()) > 0) {
+  await mapTab.click().catch(() => {});
+  await settle(page, 5000);
+  const houston = page.getByRole('button', { name: 'Houston' }).first();
+  if ((await houston.count()) > 0) {
+    await houston.click();
+    await settle(page, 6000);
+    await shot(page, '07-city-houston', 'after flying to Houston on the city map');
+  } else {
+    console.log('  [MISS] no Houston shortcut on the map');
+  }
+  const liveAgain = page.getByRole('button', { name: 'Live 3D' }).first();
+  if ((await liveAgain.count()) > 0) await liveAgain.click().catch(() => {});
+  await settle(page, 800);
+}
+
 await clickText(page, 'Semantic');
 await settle(page);
 await shot(page, '06-semantic', 'after opening the semantic layer view');
@@ -169,6 +198,7 @@ const report = {
   consoleErrors,
   pageErrors,
   failedRequests,
+  abortedTiles,
   steps
 };
 writeFileSync(join(OUT, 'report.json'), JSON.stringify(report, null, 2));
@@ -184,6 +214,7 @@ consoleErrors.slice(0, 8).forEach((e) => console.log(`   ! ${e.slice(0, 160)}`))
 console.log(`uncaught exceptions : ${pageErrors.length}`);
 pageErrors.slice(0, 5).forEach((e) => console.log(`   ! ${e.slice(0, 160)}`));
 console.log(`failed requests     : ${failedRequests.length}`);
+console.log(`aborted map tiles   : ${abortedTiles} (expected during flyTo)`);
 failedRequests.slice(0, 5).forEach((e) => console.log(`   ! ${e.slice(0, 160)}`));
 console.log(`screenshots         : ${steps.filter((s) => s.file).length} in ${OUT}`);
 

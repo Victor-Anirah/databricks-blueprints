@@ -6,6 +6,7 @@ import {
   BarChart3,
   Database,
   Clock,
+  Map,
 } from 'lucide-react';
 import { formatPeriodUtc } from './gridMetrics';
 
@@ -13,6 +14,7 @@ const TABS = [
   { id: 'live', label: 'Live 3D', Icon: Box },
   { id: 'report', label: 'Executive Report', Icon: FileBarChart2 },
   { id: 'analytics', label: 'Analytics 3D', Icon: BarChart3 },
+  { id: 'map', label: 'City Map', Icon: Map },
   { id: 'sql', label: 'Semantic SQL', Icon: Database },
 ];
 
