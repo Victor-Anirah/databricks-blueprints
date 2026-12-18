@@ -10,33 +10,40 @@
     height: 100%;
     margin: 0;
     padding: 0;
-    background-color: #071220;
-    color: #f8fafc;
+    background-color: #eef2f6;
+    color: #0c1d33;
     overflow: hidden;
     font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-/* Custom subtle scrollbars for HUD rails and modals */
+/* Crisp tabular numerals for KPI readouts */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle light scrollbars for HUD rails, report tables, and modals */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(7, 18, 32, 0.5);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(96, 165, 250, 0.28);
+  background: rgba(100, 116, 139, 0.28);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 185, 66, 0.55);
+  background: rgba(217, 119, 6, 0.55);
 }
 
-/* Crisp operational range slider styling */
+/* Executive range slider styling */
 input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
@@ -47,8 +54,8 @@ input[type='range'] {
 input[type='range']::-webkit-slider-runnable-track {
   height: 5px;
   border-radius: 9999px;
-  background: rgba(17, 42, 70, 0.95);
-  border: 1px solid rgba(96, 165, 250, 0.22);
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
 }
 
 input[type='range']::-webkit-slider-thumb {
@@ -59,21 +66,21 @@ input[type='range']::-webkit-slider-thumb {
   margin-top: -5px;
   border-radius: 9999px;
   background: #f5b942;
-  border: 2px solid #071220;
-  box-shadow: 0 0 10px rgba(245, 185, 66, 0.65);
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(12, 29, 51, 0.35);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 input[type='range']::-webkit-slider-thumb:hover {
   transform: scale(1.15);
-  box-shadow: 0 0 14px rgba(245, 185, 66, 0.9);
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.45);
 }
 
 input[type='range']::-moz-range-track {
   height: 5px;
   border-radius: 9999px;
-  background: rgba(17, 42, 70, 0.95);
-  border: 1px solid rgba(96, 165, 250, 0.22);
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
 }
 
 input[type='range']::-moz-range-thumb {
@@ -81,24 +88,6 @@ input[type='range']::-moz-range-thumb {
   height: 14px;
   border-radius: 9999px;
   background: #f5b942;
-  border: 2px solid #071220;
-  box-shadow: 0 0 10px rgba(245, 185, 66, 0.65);
-}
-
-
-/* Report entrance. Short, eased, and once: motion that repeats becomes noise. */
-@keyframes reportRise {
-  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.995); }
-  to   { opacity: 1; transform: none; }
-}
-
-/* Live indicator used on the report and the map readout. */
-@keyframes softPulse {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.45; }
-}
-.soft-pulse { animation: softPulse 2.4s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  [style*="reportRise"], .soft-pulse { animation: none !important; }
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(12, 29, 51, 0.35);
 }
