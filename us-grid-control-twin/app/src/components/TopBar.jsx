@@ -1,13 +1,5 @@
 import React from 'react';
-import {
-  Zap,
-  Box,
-  FileBarChart2,
-  BarChart3,
-  Database,
-  Clock,
-  Map,
-} from 'lucide-react';
+import { BarChart3, Box, Clock, Database, FileBarChart2, Github, Map, Zap } from 'lucide-react';
 import { formatPeriodUtc } from './gridMetrics';
 
 const TABS = [
@@ -56,6 +48,16 @@ export default function TopBar({
           </p>
         </div>
         <div className="ml-1 hidden h-7 w-px bg-slate-200 md:block" />
+        <a
+          href="https://github.com/Victor-Anirah/databricks-blueprints"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Source code, notebooks and the EIA fetch scripts"
+          className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600 transition hover:border-slate-300 hover:bg-white hover:text-[#0C1D33] md:flex"
+        >
+          <Github className="h-3.5 w-3.5" />
+          <span>Source</span>
+        </a>
         <div className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] tabular-nums text-slate-700 md:flex">
           <span className="relative flex h-2 w-2">
             {isPlaying && (
