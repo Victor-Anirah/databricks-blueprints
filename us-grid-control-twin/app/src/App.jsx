@@ -154,6 +154,8 @@ export default function App() {
   const currentPeriod = periods[hourIndex] || '';
   const viewMode = activeTab === 'analytics' ? 'analytics' : 'operations';
   const showHud = activeTab !== 'report' && activeTab !== 'map';
+  // The map reads the same hour as the 3D view, so it needs the same transport.
+  const showTimeline = activeTab !== 'report';
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-[#F6F1E8] text-slate-800 antialiased">
@@ -220,17 +222,6 @@ export default function App() {
             onChangeWhatIfAiLoadGw={handleChangeAiLoad}
             onResetWhatIf={() => setWhatIfAiLoadGw(0)}
           />
-          <BottomTimeline
-            periods={periods}
-            hourIndex={hourIndex}
-            onChangeHourIndex={handleScrub}
-            isPlaying={isPlaying}
-            onTogglePlay={handleTogglePlay}
-            playbackSpeed={playbackSpeed}
-            onToggleSpeed={() => setPlaybackSpeed((s) => (s === 1 ? 2 : 1))}
-            source={data.source}
-            span={data.span}
-          />
         </>
       )}
 
@@ -251,6 +242,20 @@ export default function App() {
           whatIfAiLoadGw={whatIfAiLoadGw}
           whatIfRegionId={whatIfRegionId}
           onOpenSimulator={() => handleChangeTab('live')}
+        />
+      )}
+
+      {showTimeline && data && (
+        <BottomTimeline
+          periods={periods}
+          hourIndex={hourIndex}
+          onChangeHourIndex={handleScrub}
+          isPlaying={isPlaying}
+          onTogglePlay={handleTogglePlay}
+          playbackSpeed={playbackSpeed}
+          onToggleSpeed={() => setPlaybackSpeed((s) => (s === 1 ? 2 : 1))}
+          source={data.source}
+          span={data.span}
         />
       )}
 

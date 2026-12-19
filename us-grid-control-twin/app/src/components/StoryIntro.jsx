@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ArrowRight, MousePointerClick, Orbit, SlidersHorizontal } from 'lucide-react';
 
 /**
@@ -49,6 +49,17 @@ const STEPS = [
 ];
 
 export default function StoryIntro({ open, onDismiss, span, peakRegion, peakGw, tightestPct }) {
+  // Escape is the reflex for anything covering the screen. Without it the only way
+  // out is one button, and a visitor who misses it is stuck looking at a modal.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onDismiss();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, onDismiss]);
+
   if (!open) return null;
   const window = humanSpan(span);
 

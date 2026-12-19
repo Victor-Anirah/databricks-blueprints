@@ -1,6 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Map as MapLibreMap, NavigationControl } from 'maplibre-gl';
+import { Map as MapLibreMap, NavigationControl, setWorkerUrl } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+// MapLibre parses tiles in a web worker it loads by URL. Left to itself the URL does
+// not survive the production bundle, the worker fails, and the map shows "tiles
+// unavailable" while the build stays green. Hand it the URL Vite emits for the
+// worker file that ships with the package, so it resolves under base './' too.
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+
+setWorkerUrl(maplibreWorkerUrl);
 import { Building2, Loader2, MapPin, Search, X } from 'lucide-react';
 
 /**
@@ -127,6 +134,10 @@ const BA_LABEL = {
 export default function CityMapView({ active, selectedRegionId, data, hourIndex }) {
   const holder = useRef(null);
   const map = useRef(null);
+  // Current operator load, read by the rAF pulse loop without restarting it every
+  // hour. Declared here, above the `if (!active) return null` below: a hook after
+  // that line changes the hook count when the tab opens.
+  const loadRef = useRef(0);
   const [status, setStatus] = useState('loading');
   const [meta, setMeta] = useState(null);
   const [picked, setPicked] = useState(null);
@@ -434,10 +445,15 @@ export default function CityMapView({ active, selectedRegionId, data, hourIndex 
     let raf;
     const tick = () => {
       const t = performance.now() / 1000;
-      const breathe = 0.5 + 0.5 * Math.sin(t * 1.15);
+      // Rate and depth track how hard the operator is working this hour, so the
+      // map reads as loaded or slack at a glance instead of breathing on a timer.
+      const load = loadRef.current;
+      const rate = 0.75 + load * 1.6;
+      const depth = 0.35 + load * 0.65;
+      const breathe = 0.5 + 0.5 * Math.sin(t * rate);
       if (m.getLayer('plants-pulse')) {
-        m.setPaintProperty('plants-pulse', 'circle-radius', 9 + breathe * 9);
-        m.setPaintProperty('plants-pulse', 'circle-stroke-opacity', 0.42 * (1 - breathe));
+        m.setPaintProperty('plants-pulse', 'circle-radius', 7 + breathe * depth * 14);
+        m.setPaintProperty('plants-pulse', 'circle-stroke-opacity', (0.22 + depth * 0.34) * (1 - breathe));
       }
       if (m.getLayer('selected-pulse')) {
         const s = (t * 0.85) % 1;
@@ -503,6 +519,29 @@ export default function CityMapView({ active, selectedRegionId, data, hourIndex 
   // Live state of the operator this plant belongs to, straight from the same EIA
   // series the 3D view runs on. This is the only live number the map shows, and it is
   // labelled as operator-level precisely because plant-level hourly output is not published.
+  // The operator the map is focused on, at the hour the timeline is sitting on.
+  // This is what makes the map move when you press play. It is operator level,
+  // and labelled as such, because EIA does not publish plant level hourly output.
+  const selectedBaNow = (() => {
+    if (!Array.isArray(data?.regions)) return null;
+    const r = data.regions.find((x) => x.id === selectedRegionId);
+    const pt = r?.series?.[hourIndex];
+    const gw = Number(pt?.demandGw);
+    const cap = Number(r?.capacityGw) || 0;
+    if (!r || !Number.isFinite(gw) || !cap) return null;
+    return {
+      id: r.id,
+      name: r.name || r.id,
+      gw,
+      cap,
+      load: Math.max(0, Math.min(1, gw / cap)),
+      sparePct: Math.round(((cap - gw) / cap) * 100),
+      period: data.periods?.[hourIndex] || ''
+    };
+  })();
+
+  loadRef.current = selectedBaNow ? selectedBaNow.load : 0;
+
   const pickedBaNow = (() => {
     if (!picked || !Array.isArray(data?.regions)) return null;
     const r = data.regions.find((x) => x.id === picked.ba);
@@ -532,6 +571,47 @@ export default function CityMapView({ active, selectedRegionId, data, hourIndex 
                 Loading {plants ? plants.length.toLocaleString() : ''} power plants...
               </>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Live clock. Reads from the same EIA series the 3D model runs on, so pressing
+          play on the timeline visibly moves the map. */}
+      {selectedBaNow && (
+        <div
+          className={`pointer-events-none absolute left-1/2 top-24 z-30 -translate-x-1/2 px-4 py-2.5 ${GLASS}`}
+        >
+          <div className="flex items-center gap-3.5">
+            <div>
+              <div className="text-[9.5px] font-bold uppercase tracking-wider text-stone-500">
+                {selectedBaNow.name}
+              </div>
+              <div className="font-mono text-[11px] text-stone-600">
+                {selectedBaNow.period.replace('T', '  ')}:00 UTC
+              </div>
+            </div>
+            <div className="h-7 w-px bg-stone-900/10" />
+            <div className="text-right">
+              <div className="font-mono text-[17px] font-semibold leading-none text-stone-800">
+                {selectedBaNow.gw.toFixed(1)}
+                <span className="ml-1 text-[10px] font-normal text-stone-500">GW</span>
+              </div>
+              <div className="mt-1 text-[10px] text-stone-500">
+                {selectedBaNow.sparePct}% spare
+              </div>
+            </div>
+          </div>
+          <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-stone-900/10">
+            <div
+              className="h-full rounded-full transition-[width] duration-300"
+              style={{
+                width: `${selectedBaNow.load * 100}%`,
+                background: selectedBaNow.load > 0.85 ? '#B4654A' : '#5B8DB8'
+              }}
+            />
+          </div>
+          <div className="mt-1.5 text-[9px] uppercase tracking-wider text-stone-400">
+            Operator level · EIA hourly
           </div>
         </div>
       )}
@@ -729,7 +809,7 @@ export default function CityMapView({ active, selectedRegionId, data, hourIndex 
         </div>
       )}
 
-      <div className="pointer-events-none absolute bottom-5 left-1/2 z-20 -translate-x-1/2 rounded-full border border-white/70 bg-white/60 px-4 py-1.5 text-[10.5px] text-stone-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_8px_24px_-10px_rgba(28,25,23,0.3)] backdrop-blur-xl backdrop-saturate-150">
+      <div className="pointer-events-none absolute bottom-24 right-5 z-20 rounded-full border border-white/70 bg-white/60 px-4 py-1.5 text-[10.5px] text-stone-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_8px_24px_-10px_rgba(28,25,23,0.3)] backdrop-blur-xl backdrop-saturate-150">
         {meta?.source || 'U.S. Energy Information Administration, Form EIA-860M'}
         {meta?.file ? ` · ${meta.file.split('/').pop()}` : ''}
       </div>
