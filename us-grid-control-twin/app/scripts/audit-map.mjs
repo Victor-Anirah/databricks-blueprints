@@ -22,7 +22,8 @@ const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
 p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 160)); });
 p.on('pageerror', e => errs.push('UNCAUGHT ' + e.message.slice(0, 160)));
 
-await p.goto('http://localhost:4173/', { waitUntil: 'networkidle' });
+const BASE = process.env.AUDIT_URL || 'http://localhost:4173/';
+await p.goto(BASE, { waitUntil: 'networkidle' });
 await p.waitForTimeout(2500);
 // Dismiss the intro the way a visitor does.
 // TopBar is also z-40, so counting that class never proves the modal closed.
