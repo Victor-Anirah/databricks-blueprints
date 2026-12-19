@@ -1,5 +1,7 @@
 # U.S. Grid Control Twin (Databricks Apps + Unity Catalog Metric Views)
 
+**Live demo: https://victor-anirah.github.io/databricks-blueprints/**
+
 An interactive 3D U.S. electric grid operational digital twin powered by live hourly telemetry from the **U.S. Energy Information Administration (EIA Open Data API v2)** and architected for **Databricks Apps** on top of a governed **Unity Catalog Metric View**.
 
 Instead of splitting operational monitoring and executive BI into separate silos with drifting KPI formulas, a single Unity Catalog Metric View (`workspace.grid_twin.mv_us_grid_telemetry`) defines Net Demand GW, Hourly Ramp GW/hr, Renewable Share %, and Reserve Headroom % once and feeds dashboards, AI/BI Genie rooms, and this 3D control-room screen.
@@ -7,17 +9,20 @@ Instead of splitting operational monitoring and executive BI into separate silos
 ## Live EIA Telemetry Snapshot
 
 - **Source:** U.S. Energy Information Administration (EIA Open Data API v2, EIA-930)
-- **Window:** `2026-12-03T05 to 2026-12-07T04 UTC` (96 aligned hourly periods)
+- **Window:** `2026-12-04T05 to 2026-12-08T04 UTC` (96 aligned hourly periods)
 - **Balancing Authorities Covered:**
 
 | Region ID | Balancing Authority | Capacity (GW) | Peak Demand (GW) | Max Hourly Ramp (GW/hr) | Avg Renewable Share (%) |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| `ERCO` | ERCOT Texas | 92.0 | 58.03 | 2.82 | 40.1% |
-| `PJM` | PJM East | 165.0 | 106.22 | 6.72 | 8.9% |
-| `CISO` | CAISO California | 56.0 | 31.75 | 3.73 | 45.5% |
-| `MISO` | MISO Midcontinent | 132.0 | 78.58 | 4.43 | 19.2% |
-| `SWPP` | SPP Plains | 62.0 | 34.93 | 1.91 | 45.2% |
-| `NYIS` | NYISO New York | 38.0 | 18.86 | 1.47 | 30.2% |
+| `ERCO` | ERCOT Texas | 92.0 | 58.0 | 3.52 | 37.9% |
+| `PJM` | PJM East | 165.0 | 104.7 | 6.60 | 9.3% |
+| `CISO` | CAISO California | 56.0 | 30.1 | 3.93 | 45.3% |
+| `MISO` | MISO Midcontinent | 132.0 | 81.9 | 5.71 | 22.0% |
+| `SWPP` | SPP Plains | 62.0 | 37.2 | 2.34 | 39.6% |
+| `NYIS` | NYISO New York | 38.0 | 19.1 | 1.42 | 31.8% |
+
+Every figure above is generated from `app/public/data/grid_data.json`, the same file
+the application reads, so the README cannot drift away from what the app shows.
 
 ## Architecture
 
