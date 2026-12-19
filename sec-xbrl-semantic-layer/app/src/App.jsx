@@ -233,8 +233,8 @@ export default function App() {
               </h2>
               <p className="mt-2.5 text-[15px] leading-relaxed text-[#44403C]">
                 Public U.S. companies do not use one tag to report the same financial metric. Query one
-                US-GAAP tag and you silently drop trillions of dollars. Sum across all tags without a
-                priority rule and multi-tag filers double-count trillions more.
+                US-GAAP tag and you silently drop up to 59.7% of filers. Sum across related tags without a
+                priority rule and nested balance-sheet and cash-flow tags get double-counted.
               </p>
             </div>
 
@@ -341,8 +341,9 @@ export default function App() {
                 )}
                 {queryMode === 'union' && (
                   <p className="text-[#7F1D1D] font-medium">
-                    Double-counts <span className="font-mono-ed font-bold">{s.multiTagFilers.toLocaleString()}</span>{' '}
-                    multi-tag filers ({s.multiTagPct}%), inflating the total by{' '}
+                    Naive <span className="font-mono-ed">WHERE tag IN (...)</span> sums across nested and competing tags, double-counting{' '}
+                    <span className="font-mono-ed font-bold">{s.multiTagFilers.toLocaleString()}</span>{' '}
+                    multi-tag filers ({s.multiTagPct}%) by{' '}
                     <span className="font-mono-ed font-bold">+{fmtUsdExactBn(s.overcountUsd)}</span> (+{s.overcountUsdPct}%).
                   </p>
                 )}
@@ -418,11 +419,11 @@ export default function App() {
                 {fmtUsdExactBn(s.unreconciledUnionUsd)}
               </div>
               <div className="font-mono-ed text-[12px] text-[#9A3412] font-semibold mt-1">
-                +{fmtUsdExactBn(s.overcountUsd)} phantom (+{s.overcountUsdPct}%)
+                +{fmtUsdExactBn(s.overcountUsd)} nested/overlap (+{s.overcountUsdPct}%)
               </div>
               <p className="text-[12px] text-[#57534E] mt-2 leading-snug">
-                Naive <span className="font-mono-ed">WHERE tag IN (...)</span> sum double-counts{' '}
-                {s.multiTagFilers.toLocaleString()} filers ({s.multiTagPct}%) reporting 2+ tags.
+                Naive <span className="font-mono-ed">WHERE tag IN (...)</span> sum double-counts nested tags across{' '}
+                {s.multiTagFilers.toLocaleString()} filers ({s.multiTagPct}%). Some tags (like restricted cash supersets) are nested by design.
               </p>
             </button>
           </div>

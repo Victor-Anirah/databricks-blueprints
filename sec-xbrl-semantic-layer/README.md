@@ -12,7 +12,7 @@ Thousands of public U.S. companies file Revenue, Capital Expenditure, and Cash w
 | **Capital Expenditure** (`CY2026Q1`) | 8 | 3,032 | $261.3B (`PaymentsToAcquirePropertyPlantAndEquipment`) | **$376.8B** | -$115.5B (**30.7%**, 590 filers) | +$11.0B (+2.9%, 184 overlap filers) |
 | **Cash & Equivalents** (`CY2026Q1I`) | 7 | 5,563 | $2,750.1B (`CashAndCashEquivalentsAtCarryingValue`) | **$4,361.2B** | -$1,611.1B (**36.9%**, 1,214 filers) | +$4,959.4B (**+113.7%**, 5,132 overlap filers) |
 
-*Accounting note: `CapitalExpendituresIncurredButNotYetPaid` is deliberately excluded from Cash CapEx because it is a non-cash supplemental accrual disclosure, not a cash investing outflow. `CY2026Q1` is used so Cash Flow statements (which are reported cumulative YTD in Q2/Q3 10-Qs) match standalone quarterly Revenue and quarter-end Cash.*
+*Accounting notes: (1) `CapitalExpendituresIncurredButNotYetPaid` is deliberately excluded from Cash CapEx because it is a non-cash supplemental accrual disclosure, not a cash investing outflow. (2) `CY2026Q1` is used so Cash Flow statements (which are reported cumulative YTD in Q2/Q3 10-Qs) align with standalone quarterly Revenue and quarter-end Cash. (3) Several multi-tag overlaps (such as `CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents` vs `CashAndCashEquivalentsAtCarryingValue`) are nested by design across cash-flow and balance-sheet schedules; the unreconciled multi-tag column demonstrates the exact failure mode of naive `WHERE tag IN (...)` aggregation without semantic priority rules. (4) Dollar totals can shift slightly (~0.05%) across fetches due to ongoing SEC restatements; filer counts and missed-filer shares are the stable primary metrics.*
 
 ## Architecture
 
