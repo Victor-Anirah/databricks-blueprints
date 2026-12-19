@@ -131,8 +131,12 @@ bronze_fuel_df = (
 
 target_bas = [row[0] for row in BA_METADATA]
 
+# _ingested_at is current_timestamp(), so every row of a single batch read shares it
+# and it cannot order two landing snapshots against each other. _source_file carries the
+# fetch's UTC stamp, so lexicographic order is fetch order. Newest fetch wins, which is
+# what a revised EIA value means.
 dedup_region_win = Window.partitionBy("respondent", "period", "type").orderBy(
-    F.col("_ingested_at").desc()
+    F.col("_ingested_at").desc(), F.col("_source_file").desc()
 )
 
 silver_region_df = (
@@ -147,15 +151,17 @@ silver_region_df = (
     .withColumn("period_ts", F.to_timestamp("period", "yyyy-MM-dd'T'HH"))
     .groupBy(F.col("respondent").alias("region_id"), "period", "period_ts")
     .agg(
-        F.round(
-            F.max(F.when(F.col("type") == "D", F.col("value_mw"))) / 1000.0, 2
+        # No rounding here. Rounding to 2dp in silver and again to 1dp at display
+        # turns 19.148 into 19.15 and then into 19.2 under Spark's HALF_UP, while a
+        # single rounding gives 19.1. Round once, at the point of display.
+        (
+            F.max(F.when(F.col("type") == "D", F.col("value_mw"))) / 1000.0
         ).alias("demand_gw"),
-        F.round(
+        (
             F.coalesce(
                 F.max(F.when(F.col("type") == "TI", F.col("value_mw"))), F.lit(0.0)
             )
-            / 1000.0,
-            2,
+            / 1000.0
         ).alias("interchange_gw"),
     )
     .filter(F.col("demand_gw").isNotNull() & (F.col("demand_gw") > 0))
@@ -169,7 +175,7 @@ silver_region_df = (
 )
 
 dedup_fuel_win = Window.partitionBy("respondent", "period", "fueltype").orderBy(
-    F.col("_ingested_at").desc()
+    F.col("_ingested_at").desc(), F.col("_source_file").desc()
 )
 
 silver_fuel_df = (
