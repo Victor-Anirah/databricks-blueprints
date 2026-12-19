@@ -4,9 +4,10 @@ End-to-end lakehouse builds on real public data, one every two weeks. Each sprin
 
 Built on Databricks Free Edition. Public data only.
 
-| Sprint | Question | Data |
-| :--- | :--- | :--- |
-| [01](sprint-01-grid-demand/) | Does the AI data-center energy story show up in real U.S. grid demand? | EIA Open Data API |
+| Sprint | Question | Data | Live App |
+| :--- | :--- | :--- | :--- |
+| [01](us-grid-control-twin/) | Does the AI data-center energy story show up in real U.S. grid demand? | EIA Open Data API (EIA-930 + EIA-860M) | [Grid Control Twin](https://victor-anirah.github.io/databricks-blueprints/) |
+| [02](sec-xbrl-semantic-layer/) | How much of the U.S. public market disappears when you query one US-GAAP XBRL tag? | SEC EDGAR XBRL Frames API (`CY2026Q1`) | [SEC XBRL Explorer](https://victor-anirah.github.io/databricks-blueprints/sec-xbrl/) |
 
 ## Setup
 
