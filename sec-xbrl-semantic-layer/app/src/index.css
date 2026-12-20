@@ -18,3 +18,17 @@
   font-family: 'IBM Plex Mono', Consolas, monospace;
   font-variant-numeric: tabular-nums;
 }
+
+/* Long US-GAAP tags and Unity Catalog paths are single unbreakable tokens, e.g.
+   workspace.sec_xbrl.mv_sec_financial_metrics and
+   us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax. In prose on a phone they
+   cannot wrap, so they push the whole document wider than the viewport: measured at 360px
+   the page ran 55px wide and scrolled sideways. Let them break mid-token on narrow
+   screens. Desktop keeps them intact, where there is room. */
+@media (max-width: 1023px) {
+  .font-mono-ed,
+  .font-mono {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
