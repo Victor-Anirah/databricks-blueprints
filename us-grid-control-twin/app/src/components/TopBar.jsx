@@ -33,7 +33,7 @@ export default function TopBar({
   const showCamera = activeTab === 'live' || activeTab === 'analytics';
 
   return (
-    <header className="pointer-events-none fixed top-3 left-3.5 right-3.5 z-40 flex flex-wrap items-center justify-between gap-2">
+    <header className="pointer-events-none fixed top-0 left-0 right-0 z-40 flex flex-wrap items-center justify-between gap-2 bg-[#F6F1E8]/95 px-3 py-2 backdrop-blur-sm lg:top-3 lg:right-3.5 lg:left-3.5 lg:flex-nowrap lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
       {/* Brand */}
       <div className={`pointer-events-auto flex items-center gap-3 px-3 py-2 ${SHELL}`}>
         <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0C1D33] shadow-sm">
@@ -73,7 +73,7 @@ export default function TopBar({
       {/* Tabs */}
       <nav
         aria-label="Primary views"
-        className={`pointer-events-auto flex items-center gap-0.5 p-1 ${SHELL}`}
+        className={`pointer-events-auto flex w-full max-w-full items-center gap-0.5 overflow-x-auto p-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:w-auto ${SHELL}`}
       >
         {TABS.map(({ id, label, Icon }) => {
           const active = id === 'sql' ? isSemanticOpen : activeTab === id && !isSemanticOpen;
