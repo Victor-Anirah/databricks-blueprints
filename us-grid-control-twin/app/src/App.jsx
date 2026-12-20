@@ -4,6 +4,7 @@ import TopBar from './components/TopBar';
 import LeftKpiRail from './components/LeftKpiRail';
 import RightWhatIfPanel from './components/RightWhatIfPanel';
 import BottomTimeline from './components/BottomTimeline';
+import useNarrow from './useNarrow';
 import SemanticLayerModal from './components/SemanticLayerModal';
 import ExecutiveReportView from './components/ExecutiveReportView';
 import StoryIntro from './components/StoryIntro';
@@ -20,6 +21,7 @@ export default function App() {
 
   // 'live' | 'report' | 'analytics'. Semantic SQL is a slide-over on top.
   const [activeTab, setActiveTab] = useState('live');
+  const narrow = useNarrow();
   const [semanticOpen, setSemanticOpen] = useState(false);
   const [introOpen, setIntroOpen] = useState(true);
   const [headline, setHeadline] = useState(null);
@@ -158,9 +160,18 @@ export default function App() {
   const showTimeline = activeTab !== 'report';
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#F6F1E8] text-slate-800 antialiased">
+    <div
+      className={
+        narrow
+          ? 'relative min-h-screen w-full overflow-x-hidden bg-[#F6F1E8] text-slate-800 antialiased'
+          : 'relative h-screen w-screen overflow-hidden bg-[#F6F1E8] text-slate-800 antialiased'
+      }
+    >
       {/* Full-bleed 3D campus canvas (kept mounted so camera state survives tab switches). */}
-      <div className="absolute inset-0 z-0" aria-hidden={!showHud}>
+      <div
+        className={narrow ? 'relative z-0 h-[52vh] w-full pt-[104px]' : 'absolute inset-0 z-0'}
+        aria-hidden={!showHud}
+      >
         <GridScene3D
           data={data}
           hourIndex={hourIndex}
@@ -203,8 +214,9 @@ export default function App() {
       />
 
       {showHud && data && (
-        <>
+        <div className={narrow ? 'relative z-20 flex flex-col gap-3 px-3.5 pb-6' : 'contents'}>
           <LeftKpiRail
+            narrow={narrow}
             data={data}
             hourIndex={hourIndex}
             selectedRegionId={selectedRegionId}
@@ -214,6 +226,7 @@ export default function App() {
             onSelectHour={handleScrub}
           />
           <RightWhatIfPanel
+            narrow={narrow}
             data={data}
             hourIndex={hourIndex}
             whatIfRegionId={whatIfRegionId}
@@ -222,7 +235,7 @@ export default function App() {
             onChangeWhatIfAiLoadGw={handleChangeAiLoad}
             onResetWhatIf={() => setWhatIfAiLoadGw(0)}
           />
-        </>
+        </div>
       )}
 
       <CityMapView
@@ -247,6 +260,7 @@ export default function App() {
 
       {showTimeline && data && (
         <BottomTimeline
+          narrow={narrow}
           periods={periods}
           hourIndex={hourIndex}
           onChangeHourIndex={handleScrub}

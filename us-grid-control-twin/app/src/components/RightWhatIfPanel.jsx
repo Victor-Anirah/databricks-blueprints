@@ -4,6 +4,7 @@ import { CARD_CLASS, clampIndex, getReserveStatus } from './gridMetrics';
 import { REGION_CHARACTER } from '../scene/GridDataSchema';
 
 export default function RightWhatIfPanel({
+  narrow = false,
   data,
   hourIndex,
   whatIfRegionId,
@@ -54,7 +55,11 @@ export default function RightWhatIfPanel({
 
   return (
     <aside
-      className={`pointer-events-auto fixed top-[76px] right-3.5 z-20 flex max-h-[calc(100vh-196px)] w-[268px] flex-col gap-3 overflow-y-auto p-3.5 ${CARD_CLASS}`}
+      className={
+        narrow
+          ? `pointer-events-auto relative z-20 flex w-full flex-col gap-3 p-3.5 ${CARD_CLASS}`
+          : `pointer-events-auto fixed top-[76px] right-3.5 z-20 flex max-h-[calc(100vh-196px)] w-[268px] flex-col gap-3 overflow-y-auto p-3.5 ${CARD_CLASS}`
+      }
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-2">

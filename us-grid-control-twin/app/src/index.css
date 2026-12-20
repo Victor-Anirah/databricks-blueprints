@@ -7,15 +7,30 @@
   body,
   #root {
     width: 100%;
-    height: 100%;
+    min-height: 100%;
     margin: 0;
     padding: 0;
     background-color: #eef2f6;
     color: #0c1d33;
-    overflow: hidden;
+    overflow-x: hidden;
     font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-feature-settings: 'cv11', 'ss01';
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* The locked, non-scrolling control-room viewport is a DESKTOP behaviour.
+     Applying height:100% + overflow:hidden unconditionally clamped #root to the
+     viewport on phones, so the stacked panels below the 3D hero were rendered but
+     unreachable: 1582px of content inside a 915px box with the remainder hidden.
+     Most traffic here arrives from a LinkedIn Featured card, which is mostly mobile,
+     so that was the majority experience. Below 1024px the page simply scrolls. */
+  @media (min-width: 1024px) {
+    html,
+    body,
+    #root {
+      height: 100%;
+      overflow: hidden;
+    }
   }
 }
 

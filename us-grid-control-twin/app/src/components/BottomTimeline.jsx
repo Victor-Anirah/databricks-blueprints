@@ -3,6 +3,7 @@ import { Play, Pause, Radio, SkipForward } from 'lucide-react';
 import { formatPeriodUtc, formatDayLabel, parsePeriod } from './gridMetrics';
 
 export default function BottomTimeline({
+  narrow = false,
   periods,
   hourIndex,
   onChangeHourIndex,
@@ -31,7 +32,13 @@ export default function BottomTimeline({
   }, [periods]);
 
   return (
-    <footer className="pointer-events-none fixed right-3.5 bottom-3 left-3.5 z-20 flex justify-center">
+    <footer
+      className={
+        narrow
+          ? 'pointer-events-none relative z-20 mt-3 flex w-full justify-center'
+          : 'pointer-events-none fixed right-3.5 bottom-3 left-3.5 z-20 flex justify-center'
+      }
+    >
       <div className="pointer-events-auto flex w-full max-w-[820px] flex-col gap-1.5 rounded-2xl border border-slate-200/90 bg-white/95 px-4 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.1)] backdrop-blur-md">
         <div className="flex items-center gap-3">
           <button

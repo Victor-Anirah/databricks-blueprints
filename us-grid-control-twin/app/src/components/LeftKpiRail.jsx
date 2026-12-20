@@ -91,6 +91,7 @@ function DemandSparkline({ values, whatIfDelta, hourIndex, onSelectHour }) {
 }
 
 export default function LeftKpiRail({
+  narrow = false,
   data,
   hourIndex,
   selectedRegionId,
@@ -127,7 +128,11 @@ export default function LeftKpiRail({
 
   return (
     <aside
-      className={`pointer-events-auto fixed top-[76px] left-3.5 z-20 flex max-h-[calc(100vh-196px)] w-[272px] flex-col gap-3 overflow-y-auto p-3.5 ${CARD_CLASS}`}
+      className={
+        narrow
+          ? `pointer-events-auto relative z-20 flex w-full flex-col gap-3 p-3.5 ${CARD_CLASS}`
+          : `pointer-events-auto fixed top-[76px] left-3.5 z-20 flex max-h-[calc(100vh-196px)] w-[272px] flex-col gap-3 overflow-y-auto p-3.5 ${CARD_CLASS}`
+      }
     >
       {/* Region selector */}
       <div>
