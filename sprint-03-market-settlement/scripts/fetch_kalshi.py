@@ -138,6 +138,12 @@ def fetch(limit: int | None, dry_run: bool) -> int:
     cursor, page, total = None, 0, 0
     disagreements = 0
     families: dict[str, list[int]] = {}   # family -> [count, wrong_side]
+    # Rotating max_close_ts windows overlap, so the same settled market can
+    # appear in two of them. The first run produced 303 duplicates out of
+    # 1,600 rows, 18.9%, and nothing noticed because the row count looked fine.
+    # Dedupe on ticker, which is the actual identity of a market.
+    seen_tickers: set[str] = set()
+    duplicates = 0
     windows = list(TIME_WINDOWS)
     window = None
     pages_here = 0
@@ -163,6 +169,21 @@ def fetch(limit: int | None, dry_run: bool) -> int:
             break
         page += 1
 
+        fresh = []
+        for m in markets:
+            t = m.get("ticker")
+            if t in seen_tickers:
+                duplicates += 1
+                continue
+            seen_tickers.add(t)
+            fresh.append(m)
+        markets = fresh
+        if not markets:
+            if windows:
+                window, cursor, pages_here = windows.pop(0), None, 0
+                continue
+            break
+
         if not dry_run:
             out = LANDING_DIR / f"settled_{stamp}_p{page:04d}.jsonl"
             with out.open("w", encoding="utf-8") as fh:
@@ -176,6 +197,17 @@ def fetch(limit: int | None, dry_run: bool) -> int:
         # signal. The real calculation belongs in the pipeline, not here.
         for m in markets:
             res, px = m.get("result"), m.get("last_price_dollars")
+            # Score only contracts that traded. 56.2% of settled markets in the
+            # first corpus had volume_fp = 0 and last_price = 0.0000. An untraded
+            # contract that settles "yes" looks wrong to a naive check, but there
+            # was never an opinion to be wrong: that artifact alone produced a
+            # bogus 54.7% headline before it was caught.
+            try:
+                traded = float(m.get("volume_fp") or 0) > 0
+            except (TypeError, ValueError):
+                traded = False
+            if not traded:
+                continue
             if res in ("yes", "no") and px is not None:
                 try:
                     p = float(px)
@@ -213,7 +245,9 @@ def fetch(limit: int | None, dry_run: bool) -> int:
 
     pct = (100.0 * disagreements / total) if total else 0.0
     print(f"\n  {total} settled markets into {LANDING_DIR}")
-    print(f"  {disagreements} closed on the wrong side of 0.50 ({pct:.1f}%)")
+    print(f"  {duplicates} cross-window duplicates dropped")
+    print(f"  {disagreements} TRADED contracts closed on the wrong side of 0.50 ({pct:.1f}%)")
+    print("  Untraded contracts are excluded. They have no price to be wrong about.")
     print(f"\n  {len(families)} market families. Top by volume:")
     for f, (n, bad) in sorted(families.items(), key=lambda kv: -kv[1][0])[:10]:
         print(f"    {f[:30]:32}{n:>6}{bad:>8}{100 * bad / n:>7.1f}%")
