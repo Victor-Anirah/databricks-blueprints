@@ -185,7 +185,7 @@ spark.sql("DROP TABLE IF EXISTS workspace.market_settlement.gold_market_converge
 (
     gold_df.write.format("delta")
     .mode("overwrite")
-    .clusterBy("family", "is_traded", "result")
+    .clusterBy("family", "result", "close_ts")
     .saveAsTable("workspace.market_settlement.gold_market_convergence")
 )
 
