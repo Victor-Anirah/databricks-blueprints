@@ -206,6 +206,12 @@ WHEN MATCHED AND (
 
 WHEN NOT MATCHED THEN INSERT *;
 
+-- Now that MERGE has refreshed gold with max-across-reported-tags reconciled_usd,
+-- enforce reconciled_usd >= naive_usd on the table itself (true by construction).
+ALTER TABLE workspace.sec_xbrl.gold_sec_reconciled_filers
+  ADD CONSTRAINT reconciled_gte_naive
+  CHECK (reconciled_usd >= naive_usd);
+
 
 -- -----------------------------------------------------------------------------
 -- 5. Verification. Run this after every load.

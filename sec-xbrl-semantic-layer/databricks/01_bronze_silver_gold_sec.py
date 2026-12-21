@@ -153,8 +153,11 @@ print(f"Silver table ready: {silver_df.count():,} deduplicated filer-tag rows")
 
 # COMMAND ----------
 
-# Gold: reconcile to ONE governed row per (concept_id, frame_period, cik) using priority_rank ASC,
-# while preserving naive single-tag visibility and multi-tag overlap counts.
+# Gold: reconcile to ONE governed row per (concept_id, frame_period, cik).
+# priority_rank ASC chooses the canonical primary_tag label, while reconciled_usd
+# takes the GREATEST reported value across a filer's matched tags so banks and
+# insurers (where ASC 606 contract revenue is a smaller slice of total Revenues)
+# never under-report total revenue.
 silver = spark.table("workspace.sec_xbrl.silver_sec_facts")
 
 primary_win = Window.partitionBy("concept_id", "frame_period", "cik").orderBy(
@@ -173,7 +176,6 @@ primary_df = (
         "loc",
         F.col("tag").alias("primary_tag"),
         F.col("tag_label").alias("primary_tag_label"),
-        F.greatest(F.lit(0.0), F.col("val_usd")).alias("reconciled_usd"),
     )
 )
 
@@ -193,6 +195,7 @@ overlap_df = (
     silver
     .groupBy("concept_id", "frame_period", "cik")
     .agg(
+        F.max(F.greatest(F.lit(0.0), F.col("val_usd"))).alias("reconciled_usd"),
         F.countDistinct("tag").alias("reported_tag_count"),
         F.collect_set("tag").alias("all_reported_tags"),
     )
