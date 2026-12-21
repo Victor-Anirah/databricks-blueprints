@@ -183,54 +183,65 @@ export default function App() {
     queryMode === 'naive' ? s.naiveFilerCount : s.totalUniqueFilers;
 
   return (
-    <div className="min-h-screen bg-[#FAF8F4] text-[#141413]">
-      {/* Masthead */}
-      <header className="border-b border-[#D8D1C4] bg-[#F6F2EA]">
-        <div className="mx-auto max-w-6xl px-5 py-4 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6B655B]">
-              <span>Victor Anirah</span>
-              <span className="h-3 w-px bg-[#B8B0A2]" />
-              <span>Databricks Free Edition · Unity Catalog</span>
-            </div>
-            <h1 className="font-serif-ed text-[26px] sm:text-[30px] font-semibold tracking-tight leading-tight text-[#141413] mt-0.5">
-              SEC XBRL Semantic Layer Explorer
-            </h1>
+    <div className="min-h-screen text-[#1C1917]">
+      {/* Unified Frosted Glass Topbar */}
+      <header className="glass-topbar sticky top-0 z-30">
+        <div className="mx-auto max-w-6xl px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="font-mono-ed text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0E2A47]">
+            Databricks Blueprints
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setSqlOpen(true)}
-              className="inline-flex items-center gap-2 border border-[#141413] bg-[#141413] px-3.5 py-2 text-[12px] font-semibold text-[#FAF8F4] transition hover:bg-[#0E2A47] hover:border-[#0E2A47]"
+          <nav className="flex flex-wrap items-center gap-1.5 text-[13px] font-medium">
+            <a
+              href="../"
+              className="rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"
             >
-              <Database className="h-3.5 w-3.5" />
-              Unity Catalog SQL
-            </button>
+              U.S. Grid Twin
+            </a>
+            <a
+              href="./"
+              className="rounded-full bg-[#0E2A47] px-3.5 py-1.5 font-semibold text-[#FAF8F4] shadow-sm"
+            >
+              SEC XBRL Explorer
+            </a>
+            <a
+              href="../market-settlement/"
+              className="rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"
+            >
+              Market Settlement
+            </a>
             <a
               href="https://github.com/Victor-Anirah/databricks-blueprints/tree/main/sec-xbrl-semantic-layer"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 border border-[#C8C0B2] bg-white px-3.5 py-2 text-[12px] font-semibold text-[#141413] transition hover:border-[#141413]"
+              className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"
             >
-              Source
-              <ExternalLink className="h-3.5 w-3.5 text-stone-500" />
+              GitHub
+              <ExternalLink className="h-3.5 w-3.5" />
             </a>
-          </div>
+            <button
+              type="button"
+              onClick={() => setSqlOpen(true)}
+              className="ml-1 inline-flex items-center gap-1.5 rounded-full border border-[#0E2A47]/20 bg-white/80 px-3.5 py-1.5 text-[12px] font-semibold text-[#0E2A47] shadow-sm transition hover:bg-[#0E2A47] hover:text-white"
+            >
+              <Database className="h-3.5 w-3.5" />
+              UC Metric SQL
+            </button>
+          </nav>
         </div>
       </header>
 
       <main className="mx-auto max-w-6xl px-5 py-8 space-y-8">
         {/* Thesis + Concept Tabs */}
-        <section className="border-t-[3px] border-[#141413] pt-5">
+        <section className="pt-2">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <div className="font-mono-ed text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0F4C3A]">
-                Real SEC EDGAR XBRL Data · Period {concept.framePeriod} · Not a Simulation
+              <div className="font-mono-ed text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B45309]">
+                Real SEC EDGAR XBRL Data · Period {concept.framePeriod} · Databricks Free Edition
               </div>
-              <h2 className="font-serif-ed text-[32px] sm:text-[42px] font-semibold leading-[1.08] tracking-tight mt-1.5">
+              <h1 className="font-serif-ed text-[32px] sm:text-[44px] font-semibold leading-[1.08] tracking-tight text-[#0E2A47] mt-1.5">
                 Why the semantic layer decides what a number means.
-              </h2>
+              </h1>
               <p className="mt-2.5 text-[15px] leading-relaxed text-[#44403C]">
                 Public U.S. companies do not use one tag to report the same financial metric. Query one
                 US-GAAP tag and you silently drop up to 59.7% of filers. Sum across related tags without a
@@ -239,7 +250,7 @@ export default function App() {
             </div>
 
             {/* Concept switcher */}
-            <div className="flex flex-wrap border border-[#C8C0B2] bg-[#F6F2EA] p-1">
+            <div className="glass-card flex flex-wrap rounded-full p-1">
               {conceptOrder.map((cid) => {
                 const c = bundle.concepts[cid];
                 const active = cid === conceptId;
@@ -248,10 +259,10 @@ export default function App() {
                     key={cid}
                     type="button"
                     onClick={() => setConceptId(cid)}
-                    className={`px-4 py-2 text-[13px] font-semibold transition ${
+                    className={`rounded-full px-4 py-2 text-[13px] font-semibold transition ${
                       active
-                        ? 'bg-[#0E2A47] text-white'
-                        : 'text-[#44403C] hover:text-[#141413]'
+                        ? 'bg-[#0E2A47] text-white shadow-sm'
+                        : 'text-[#44403C] hover:text-[#0E2A47]'
                     }`}
                   >
                     {c.label}
@@ -263,8 +274,8 @@ export default function App() {
         </section>
 
         {/* Interactive Before / After Semantic Layer Demo */}
-        <section className="border border-[#D8D1C4] bg-white">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E0D5] bg-[#F6F2EA] px-5 py-3.5">
+        <section className="glass-card rounded-2xl overflow-hidden">
+          <div className="glass-subbar flex flex-wrap items-center justify-between gap-4 border-b border-[#0E2A47]/10 px-5 py-3.5">
             <div className="flex items-center gap-2.5">
               <Layers className="h-4 w-4 text-[#0E2A47]" />
               <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#141413]">
@@ -430,8 +441,8 @@ export default function App() {
         </section>
 
         {/* Tag Fragmentation Breakdown */}
-        <section className="border border-[#D8D1C4] bg-white">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5E0D5] bg-[#F6F2EA] px-5 py-3.5">
+        <section className="glass-card rounded-2xl overflow-hidden">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5E0D5] glass-subbar px-5 py-3.5">
             <div>
               <h3 className="font-serif-ed text-[22px] font-semibold text-[#141413]">
                 How {s.totalUniqueFilers.toLocaleString()} filers split across {s.distinctActiveTags} active US-GAAP tags
@@ -507,8 +518,8 @@ export default function App() {
 
         {/* Filer Inspector */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-7 border border-[#D8D1C4] bg-white">
-            <div className="border-b border-[#E5E0D5] bg-[#F6F2EA] px-5 py-3.5 space-y-3">
+          <div className="lg:col-span-7 glass-card rounded-2xl overflow-hidden">
+            <div className="border-b border-[#E5E0D5] glass-subbar px-5 py-3.5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-serif-ed text-[21px] font-semibold text-[#141413]">
                   Inspect Real Public Filers
@@ -606,8 +617,8 @@ export default function App() {
           </div>
 
           {/* Selected Filer Detail Card */}
-          <div className="lg:col-span-5 border border-[#D8D1C4] bg-white">
-            <div className="border-b border-[#E5E0D5] bg-[#F6F2EA] px-5 py-3.5">
+          <div className="lg:col-span-5 glass-card rounded-2xl overflow-hidden">
+            <div className="border-b border-[#E5E0D5] glass-subbar px-5 py-3.5">
               <div className="font-mono-ed text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6B655B]">
                 Filer Tag Audit ({concept.framePeriod})
               </div>
@@ -690,7 +701,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="border-t border-[#D8D1C4] bg-[#F6F2EA] mt-12">
+      <footer className="border-t border-[#D8D1C4] glass-subbar mt-12">
         <div className="mx-auto max-w-6xl px-5 py-5 flex flex-wrap items-center justify-between gap-3 text-[12px] text-[#57534E]">
           <div>
             Data: {bundle.source} · Window: <span className="font-mono-ed">{bundle.period}</span> ·{' '}
@@ -710,7 +721,7 @@ export default function App() {
             className="w-full max-w-2xl h-full bg-white border-l border-[#D8D1C4] flex flex-col shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#E5E0D5] bg-[#F6F2EA] px-6 py-4">
+            <div className="flex items-center justify-between border-b border-[#E5E0D5] glass-subbar px-6 py-4">
               <div className="flex items-center gap-3">
                 <ShieldCheck className="h-5 w-5 text-[#0E2A47]" />
                 <div>

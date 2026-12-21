@@ -3,10 +3,18 @@
 @tailwind utilities;
 
 @layer base {
+  html,
   body {
+    min-height: 100%;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-    background-color: #FAF8F4;
-    color: #141413;
+    background:
+      radial-gradient(900px 520px at 8% 4%, rgba(14, 42, 71, 0.11), transparent 62%),
+      radial-gradient(760px 480px at 94% 12%, rgba(15, 118, 110, 0.10), transparent 60%),
+      radial-gradient(840px 540px at 78% 72%, rgba(180, 83, 9, 0.08), transparent 62%),
+      linear-gradient(180deg, #F3F6FA 0%, #F8F6F1 52%, #F1F5F9 100%);
+    background-attachment: fixed;
+    color: #1C1917;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
@@ -19,12 +27,32 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Long US-GAAP tags and Unity Catalog paths are single unbreakable tokens, e.g.
-   workspace.sec_xbrl.mv_sec_financial_metrics and
-   us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax. In prose on a phone they
-   cannot wrap, so they push the whole document wider than the viewport: measured at 360px
-   the page ran 55px wide and scrolled sideways. Let them break mid-token on narrow
-   screens. Desktop keeps them intact, where there is room. */
+/* Unified Databricks Blueprints translucent liquid-glass template */
+.glass-topbar {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 4px 24px -10px rgba(14, 42, 71, 0.14);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.94) inset,
+    0 14px 36px -16px rgba(14, 42, 71, 0.18),
+    0 2px 6px rgba(14, 42, 71, 0.05);
+}
+
+.glass-subbar {
+  background: rgba(242, 238, 230, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
 @media (max-width: 1023px) {
   .font-mono-ed,
   .font-mono {
