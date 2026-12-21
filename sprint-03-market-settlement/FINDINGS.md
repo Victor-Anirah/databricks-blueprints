@@ -98,3 +98,35 @@ overlapping ranges, so 18.9% of the corpus was the same ticker fetched twice.
 A row count was never the right check. Deduplicating on ticker is, and the fetch script
 now does it. Two bugs in two days from the same instinct: trusting a count instead of
 looking at what the rows actually were.
+
+
+---
+
+## Finding 4 (2026-12-21): Rotating time windows introduces 18.9% duplicate tickers + 1 voided empty-result market
+
+- **What Silver caught on Databricks Free Edition Serverless:** Ingesting the 8 landed JSONL files (`1,600` raw Bronze rows via Auto Loader `cloudFiles` + `trigger(availableNow=True)`) and deduplicating deterministically on `ticker` revealed:
+  - **1,600** raw Bronze rows -> **1,297** unique tickers (**303** cross-window duplicates = **18.9%**).
+  - Without Silver deduplication, `KXWTIW` was overcounted by 51.7% (`546` vs `360`) and `KXTRUMPMENTION` by 51.4% (`53` vs `35`).
+  - **1 finalized market** (`KXDOGE-25DEC0517-T0.2349999`) arrived with `status = 'finalized'`, `result = ''` (empty string), and `settlement_ts = null`. Silver flags it (`is_valid_binary = false`) and quarantines it before Gold's `CHECK (result IN ('yes', 'no'))` constraint.
+
+---
+
+## Finding 5 (2026-12-21): 56.3% of the corpus are zero-volume `$0.00` ghost markets (and they created Finding 3's 54.7% headline)
+
+- **What profiling + Gold + UC Metric View (`workspace.market_settlement.mv_market_convergence`) proved:**
+  - Out of **1,296** deduplicated binary settled markets, **729 (56.3%)** have `volume_fp = 0.00` and `last_price_dollars = 0.0000`.
+  - Every single `KXTRUMPMENTION` (`35`), `KXWTIW` (`360`), and `KXSPOTIFY*` row in the older `max_close_ts` windows had zero trading volume (`volume_fp = 0.00`).
+  - Whenever an untraded contract settles `yes`, naive SQL (`result = 'yes' AND last_price_dollars < 0.5`) scores the `$0.00` default as "wrong at close", inflating `KXTRUMPMENTION` to `51.43%` (deduped) / `54.7%` (raw) even though **zero contracts traded**.
+  - On **actually traded contracts (`volume_fp > 0`, `n = 567`)**, zero rows have `$0.00` prices:
+    - **Governed Traded Wrong-at-Close Share %:** **`8.47%`** (`48 / 567`, mean convergence gap `0.1197`)
+    - **Naive Unfiltered Wrong-at-Close Share %:** **`7.72%`** (`100 / 1,296`, `52` ghost disagreements)
+    - Top traded families: `KXMVECROSSCATEGORY` (`400` markets, `10.75%` wrong, `226,705.0` vol), `KXGTA6SONGS` (`14`, `0.00%`, `770,539.4` vol), `KXREDISTRICTING` (`10`, `0.00%`, `988,614.9` vol), `KXMUSKCHALLENGERS` (`8`, `62.5%` wrong).
+- **Semantic layer payoff:** `workspace.market_settlement.mv_market_convergence` exposes both `Traded Wrong-at-Close Share %` and `Naive Unfiltered Wrong-at-Close Share %` side by side. In Databricks Genie (`Kalshi Real-Time Market Settlement`), asking to compare both metrics immediately surfaces the 9 zero-volume families (`null` governed rate vs up to `51.43%` naive rate) without anyone writing a single custom `WHERE` clause.
+
+---
+
+## Finding 6 (2026-12-21): Delta Liquid Clustering rejects `BOOLEAN` columns
+
+- **Platform check hit on Cell 4:** `.clusterBy("family", "is_traded", "result")` failed on Databricks Free Edition Serverless with:
+  `[DELTA_CLUSTERING_COLUMNS_DATATYPE_NOT_SUPPORTED] CLUSTER BY is not supported because the following column(s): is_traded : BOOLEAN don't support data skipping. SQLSTATE: 0A000`
+- **Fix:** Clustered Gold by `("family", "result", "close_ts")` (`STRING`, `STRING`, `TIMESTAMP`). Re-ran cleanly in `11s` with all 4 Delta `CHECK` constraints (`ticker_present`, `valid_binary_result`, `price_in_unit_interval`, `convergence_gap_bounded`) verified passing.
