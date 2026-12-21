@@ -443,11 +443,13 @@
 
   <main class="container">
     <div class="kicker">CFTC-Regulated Settlement Infrastructure | Read-Only Public API</div>
-    <h1>Why Naive SQL Overstates Market Disagreement by 4.77 Points</h1>
+    <h1>8.82% Governed vs. 13.59% Naive: Why Ghost Liquidity Breaks Settlement SQL</h1>
     <p class="subtitle">
       Ingesting real settled Kalshi contracts via Databricks Auto Loader (<code>cloudFiles</code> + <code>trigger(availableNow=True)</code>)
-      revealed that <strong>63.8% of settled contracts had zero traded volume</strong> and defaulted to <code>$0.00</code>.
-      Without a governed Unity Catalog Metric View separating traded contracts from zero-volume ghost rows, naive SQL flags untraded <code>yes</code> settlements as wrong at close.
+      exposes a <strong>4.77-point gap between governed and naive wrong-at-close rates</strong> because
+      <strong>63.8% of settled contracts (1,000 of 1,567) had zero traded volume</strong> and defaulted to <code>$0.00</code>.
+      Without a Unity Catalog Metric View separating traded contracts from zero-volume ghost rows, naive SQL flags untraded <code>yes</code> settlements as wrong at close.
+      Families with fewer than 50 contracts show raw counts only (small-N rates suppressed).
     </p>
 
     <div class="pill-row">
@@ -554,7 +556,7 @@
             <li><strong>Serverless Streaming Limit:</strong> Continuous <code>trigger(processingTime="5 seconds")</code> throws <code>INFINITE_STREAMING_TRIGGER_NOT_SUPPORTED</code>. Production Bronze uses Auto Loader (<code>cloudFiles</code>) + <code>trigger(availableNow=True)</code> + UC Volume checkpoints.</li>
             <li><strong>Deterministic Silver Dedup &amp; Quarantine:</strong> Rotating <code>max_close_ts</code> windows avoids single-family cursor lock-in but can create cross-window duplicates and empty-result finalized rows (<code>KXDOGE-25DEC0517-T0.2349999</code>). Silver deduplicates on <code>ticker</code> and quarantines non-binary rows before Gold.</li>
             <li><strong>Delta Liquid Clustering Rule:</strong> <code>CLUSTER BY</code> rejects <code>BOOLEAN</code> columns (<code>DELTA_CLUSTERING_COLUMNS_DATATYPE_NOT_SUPPORTED</code>). Gold clusters on <code>(family, result, close_ts)</code> and passes all 4 Delta <code>CHECK</code> constraints.</li>
-            <li><strong>Governed Genie Space:</strong> <code>workspace.market_settlement.mv_market_convergence</code> exposes both governed and naive measures so Databricks Genie surfaces the exact distortion in plain English.</li>
+            <li><strong>Governed Genie Space &amp; Snapshot Provenance:</strong> <code>workspace.market_settlement.mv_market_convergence</code> exposes both governed and naive measures so Databricks Genie surfaces the exact distortion in plain English. The live Serverless Gold/Genie run verified on the <code>073653Z</code> snapshot (1,296 binary rows, 56.3% ghosts, 8.47% traded vs 7.72% naive); this explorer renders the deduplicated <code>074606Z</code> snapshot (1,567 binary rows, 63.8% ghosts, 8.82% traded vs 13.59% naive).</li>
           </ul>
         </div>
         <div>
@@ -639,15 +641,25 @@ $$;</pre>
         return;
       }
 
-      const maxPct = Math.max(60, ...rows.map(r => Math.max(r.naive_wrong_pct || 0, r.traded_wrong_pct || 0)));
+      const MIN_N = 50;
+      const maxPct = Math.max(60, ...rows.map(r => Math.max(
+        r.total_markets >= MIN_N ? (r.naive_wrong_pct || 0) : 0,
+        r.traded_markets >= MIN_N ? (r.traded_wrong_pct || 0) : 0
+      )));
       el.innerHTML = rows.map(r => {
-        const tradedPct = r.traded_wrong_pct;
-        const naivePct = r.naive_wrong_pct;
-        const wTraded = tradedPct !== null ? Math.max(1.5, (tradedPct / maxPct) * 100) : 0;
-        const wNaive = naivePct > 0 ? Math.max(1.5, (naivePct / maxPct) * 100) : 0;
+        const showTradedPct = r.traded_markets >= MIN_N && r.traded_wrong_pct !== null;
+        const showNaivePct = r.total_markets >= MIN_N;
+        const wTraded = showTradedPct ? Math.max(1.5, (r.traded_wrong_pct / maxPct) * 100) : 0;
+        const wNaive = showNaivePct && r.naive_wrong_pct > 0 ? Math.max(1.5, (r.naive_wrong_pct / maxPct) * 100) : 0;
         const badge = r.traded_markets > 0
           ? `<span class="badge-traded">${fmtNum(r.traded_markets)} traded</span>`
           : `<span class="badge-ghost">${fmtNum(r.untraded_ghost_markets)} ghost ($0.00)</span>`;
+        const tradedLabel = showTradedPct
+          ? `${r.traded_wrong_pct.toFixed(1)}% traded`
+          : (r.traded_markets > 0 ? `${r.traded_wrong}/${r.traded_markets} (n&lt;50)` : 'null (0 vol)');
+        const naiveLabel = showNaivePct
+          ? `${r.naive_wrong_pct.toFixed(1)}% naive`
+          : `${r.naive_wrong}/${r.total_markets} naive (n&lt;50)`;
         return `
           <div class="bar-row">
             <div>
@@ -655,16 +667,16 @@ $$;</pre>
               <div class="fam-meta">${fmtNum(r.total_markets)} settled &middot; ${badge}</div>
             </div>
             <div class="bars-stack">
-              <div class="bar-track" title="Governed Traded Wrong-at-Close %">
+              <div class="bar-track" title="Governed Traded Wrong-at-Close % (suppressed when n < 50)">
                 <div class="bar-fill teal" style="width:${wTraded}%"></div>
               </div>
-              <div class="bar-track" title="Naive Unfiltered Wrong-at-Close %">
+              <div class="bar-track" title="Naive Unfiltered Wrong-at-Close % (suppressed when n < 50)">
                 <div class="bar-fill amber" style="width:${wNaive}%"></div>
               </div>
             </div>
             <div class="bar-nums">
-              <div style="color:var(--teal);font-weight:600">${tradedPct !== null ? tradedPct.toFixed(1) + '% traded' : 'null (0 vol)'}</div>
-              <div style="color:var(--amber)">${naivePct.toFixed(1)}% naive</div>
+              <div style="color:var(--teal);font-weight:600">${tradedLabel}</div>
+              <div style="color:var(--amber)">${naiveLabel}</div>
             </div>
           </div>`;
       }).join('');
