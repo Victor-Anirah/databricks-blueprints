@@ -35,70 +35,50 @@ waiting for a cursor to exhaust. Same 1,600 rows, 95 families instead of 1.
 60% of the corpus, it prints a warning that any headline rate describes that product
 and not the market. The sampling bug can recur; silently publishing it should not.
 
-## Finding 3, CORRECTED: more than half of settled markets never traded
+## Finding 3, CORRECTED and reconciled: the headline was an artifact
 
 My first version of this finding published a table claiming Trump-mention markets close
-on the wrong side 54.7% of the time and Spotify chart markets 0.0%. Antigravity caught it
-before it reached a post. The table was an artifact and the numbers were meaningless.
+on the wrong side 54.7% of the time and Spotify chart markets 0.0%, and marked it as the
+Sprint 3 post. Antigravity caught it before anything went out, and the Databricks run
+produced better numbers than my local profiling did.
 
-Verified independently, on the same 1,600 landed rows:
+**The full evidence is in Finding 4 and Finding 5 below.** This section exists to state
+the correction plainly, because the wrong number was published here first.
 
-| | |
+| Claim | Status |
 |---|---|
-| Raw rows | 1,600 |
-| Unique tickers | 1,297 (**303 duplicates, 18.9%**) |
-| Settled binary markets | 1,296 |
-| **Zero-volume, never traded** | **729 (56.2%)** |
-| Actually traded | 567 |
+| Trump-mention markets wrong 54.7% of the time | **False.** Zero of those contracts traded |
+| Spotify chart markets wrong 0.0% of the time | **False in the same way.** Also untraded |
+| Wrong-at-close, traded contracts only | **8.47%** (48 of 567) |
+| Wrong-at-close, naive and unfiltered | **7.72%** (100 of 1,296) |
+| Settled markets that never traded | **56.3%** (729 of 1,296) |
 
-**Wrong-at-close on all binary markets: 7.7%. On traded contracts only: 8.47%.**
+A contract with `volume_fp = 0.00` and `last_price_dollars = 0.0000` that settles `yes`
+looks, to a naive query, like the market said no and was wrong. Nothing traded. There was
+no opinion to be wrong about.
 
-The 54.7% figure came from scoring untraded contracts. A market with `volume_fp = 0.00`
-and `last_price_dollars = 0.0000` that settles `yes` looks, to a naive query, like the
-market said "no" and was wrong. Nothing was traded. There was no opinion to be wrong.
-Every KXTRUMPMENTION and KXSPOTIFY row in the sample was a ghost, which is why one showed
-54.7% and the others showed 0.0%: neither number described a market, they described an
-absence of one.
-
-### Why this is the better finding
+### Why the correction is the better finding
 
 A naive query over settled markets answers "how often is the market wrong" with a number
-that is mostly noise, because the majority of its rows are contracts nobody touched. The
-fix is not a better query, it is a definition: **wrong-at-close only means anything over
+that is mostly noise, because most of its rows are contracts nobody touched. The fix is
+not a better query. It is a definition: **wrong-at-close only means anything over
 contracts that traded.**
 
-That is the whole Sprint 2 argument in a different dataset. `us-gaap:Revenues` silently
-drops 59.7% of filers because the tag choice is a definition nobody governed. Here,
-56.2% of rows are phantom liquidity because the volume filter is a definition nobody
-governed. Same failure, different industry.
+That is the Sprint 2 argument in a different dataset. `us-gaap:Revenues` silently drops
+59.7% of filers because the tag choice was a definition nobody governed. Here 56.3% of
+rows are phantom liquidity because the volume filter was a definition nobody governed.
+Same failure mode, different industry, which is the thesis.
 
-The metric view therefore defines two measures side by side, so the gap is visible rather
-than assumed:
+The metric view therefore carries both measures side by side, so the gap is visible
+rather than assumed:
 
-    Traded Wrong-at-Close Share %
-    Naive Unfiltered Wrong-at-Close Share %
+    Traded Wrong-at-Close Share %            8.47%  (n = 567)
+    Naive Unfiltered Wrong-at-Close Share %  7.72%  (n = 1,296)
 
-### Per family, traded contracts only
+### A note on sample sizes
 
-| Family | Traded | Wrong at close |
-|---|---|---|
-| KXMVECROSSCATEGORY | 400 | 10.8% |
-| KXMUSKCHALLENGERS | 8 | 62.5% |
-| KXGTA6SONGS | 14 | 0.0% |
-| KXREDISTRICTING | 10 | 0.0% |
-
-Sample sizes below about 50 are not worth quoting publicly. KXMUSKCHALLENGERS at 62.5% is
-five markets out of eight, which is a coin flip with a decimal point attached.
-
-## Finding 4: my own window rotation created 303 duplicates
-
-Rotating `max_close_ts` windows to escape the single-family problem in Finding 2 produced
-overlapping ranges, so 18.9% of the corpus was the same ticker fetched twice.
-
-A row count was never the right check. Deduplicating on ticker is, and the fetch script
-now does it. Two bugs in two days from the same instinct: trusting a count instead of
-looking at what the rows actually were.
-
+KXMUSKCHALLENGERS shows 62.5% wrong on 8 traded markets. That is five coin flips with a
+decimal point attached. Nothing below roughly 50 traded contracts belongs in a post.
 
 ---
 
