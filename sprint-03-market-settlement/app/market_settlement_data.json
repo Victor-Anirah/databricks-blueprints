@@ -2204,5 +2204,487 @@
       "settlement_lag_sec": 1800.6,
       "is_late": true
     }
-  ]
+  ],
+  "price_distribution": {
+    "_note": "Every settled binary market bucketed into 2-cent bins by last traded price, split by whether it traded and how it resolved. This is the hero: the spike at bin 0 is 1,000 contracts sitting at exactly $0.00 because nobody ever priced them.",
+    "binWidth": 0.02,
+    "total": 1567,
+    "ghostsAtZero": 1000,
+    "bins": [
+      {
+        "bin": 0,
+        "traded": 0,
+        "yes": 0,
+        "n": 837
+      },
+      {
+        "bin": 0,
+        "traded": 0,
+        "yes": 1,
+        "n": 163
+      },
+      {
+        "bin": 0,
+        "traded": 1,
+        "yes": 0,
+        "n": 180
+      },
+      {
+        "bin": 0,
+        "traded": 1,
+        "yes": 1,
+        "n": 2
+      },
+      {
+        "bin": 1,
+        "traded": 1,
+        "yes": 0,
+        "n": 56
+      },
+      {
+        "bin": 1,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 2,
+        "traded": 1,
+        "yes": 0,
+        "n": 48
+      },
+      {
+        "bin": 2,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 3,
+        "traded": 1,
+        "yes": 0,
+        "n": 26
+      },
+      {
+        "bin": 3,
+        "traded": 1,
+        "yes": 1,
+        "n": 2
+      },
+      {
+        "bin": 4,
+        "traded": 1,
+        "yes": 0,
+        "n": 19
+      },
+      {
+        "bin": 4,
+        "traded": 1,
+        "yes": 1,
+        "n": 2
+      },
+      {
+        "bin": 5,
+        "traded": 1,
+        "yes": 0,
+        "n": 13
+      },
+      {
+        "bin": 6,
+        "traded": 1,
+        "yes": 0,
+        "n": 10
+      },
+      {
+        "bin": 7,
+        "traded": 1,
+        "yes": 0,
+        "n": 8
+      },
+      {
+        "bin": 7,
+        "traded": 1,
+        "yes": 1,
+        "n": 2
+      },
+      {
+        "bin": 8,
+        "traded": 1,
+        "yes": 0,
+        "n": 10
+      },
+      {
+        "bin": 8,
+        "traded": 1,
+        "yes": 1,
+        "n": 2
+      },
+      {
+        "bin": 9,
+        "traded": 1,
+        "yes": 0,
+        "n": 3
+      },
+      {
+        "bin": 10,
+        "traded": 1,
+        "yes": 0,
+        "n": 6
+      },
+      {
+        "bin": 10,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 11,
+        "traded": 1,
+        "yes": 0,
+        "n": 3
+      },
+      {
+        "bin": 12,
+        "traded": 1,
+        "yes": 0,
+        "n": 4
+      },
+      {
+        "bin": 12,
+        "traded": 1,
+        "yes": 1,
+        "n": 2
+      },
+      {
+        "bin": 13,
+        "traded": 1,
+        "yes": 0,
+        "n": 5
+      },
+      {
+        "bin": 13,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 14,
+        "traded": 1,
+        "yes": 0,
+        "n": 1
+      },
+      {
+        "bin": 14,
+        "traded": 1,
+        "yes": 1,
+        "n": 2
+      },
+      {
+        "bin": 15,
+        "traded": 1,
+        "yes": 0,
+        "n": 1
+      },
+      {
+        "bin": 15,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 16,
+        "traded": 1,
+        "yes": 0,
+        "n": 2
+      },
+      {
+        "bin": 16,
+        "traded": 1,
+        "yes": 1,
+        "n": 3
+      },
+      {
+        "bin": 17,
+        "traded": 1,
+        "yes": 0,
+        "n": 3
+      },
+      {
+        "bin": 18,
+        "traded": 1,
+        "yes": 0,
+        "n": 3
+      },
+      {
+        "bin": 18,
+        "traded": 1,
+        "yes": 1,
+        "n": 2
+      },
+      {
+        "bin": 19,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 20,
+        "traded": 1,
+        "yes": 0,
+        "n": 3
+      },
+      {
+        "bin": 20,
+        "traded": 1,
+        "yes": 1,
+        "n": 2
+      },
+      {
+        "bin": 21,
+        "traded": 1,
+        "yes": 0,
+        "n": 2
+      },
+      {
+        "bin": 21,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 22,
+        "traded": 1,
+        "yes": 0,
+        "n": 2
+      },
+      {
+        "bin": 22,
+        "traded": 1,
+        "yes": 1,
+        "n": 2
+      },
+      {
+        "bin": 23,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 24,
+        "traded": 1,
+        "yes": 0,
+        "n": 1
+      },
+      {
+        "bin": 24,
+        "traded": 1,
+        "yes": 1,
+        "n": 3
+      },
+      {
+        "bin": 25,
+        "traded": 1,
+        "yes": 0,
+        "n": 1
+      },
+      {
+        "bin": 25,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 26,
+        "traded": 1,
+        "yes": 0,
+        "n": 1
+      },
+      {
+        "bin": 26,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 27,
+        "traded": 1,
+        "yes": 0,
+        "n": 3
+      },
+      {
+        "bin": 27,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 28,
+        "traded": 1,
+        "yes": 0,
+        "n": 1
+      },
+      {
+        "bin": 29,
+        "traded": 1,
+        "yes": 0,
+        "n": 1
+      },
+      {
+        "bin": 29,
+        "traded": 1,
+        "yes": 1,
+        "n": 2
+      },
+      {
+        "bin": 30,
+        "traded": 1,
+        "yes": 0,
+        "n": 1
+      },
+      {
+        "bin": 30,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 31,
+        "traded": 1,
+        "yes": 0,
+        "n": 1
+      },
+      {
+        "bin": 31,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 32,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 33,
+        "traded": 1,
+        "yes": 0,
+        "n": 1
+      },
+      {
+        "bin": 33,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 34,
+        "traded": 1,
+        "yes": 0,
+        "n": 3
+      },
+      {
+        "bin": 35,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 36,
+        "traded": 1,
+        "yes": 1,
+        "n": 3
+      },
+      {
+        "bin": 37,
+        "traded": 1,
+        "yes": 1,
+        "n": 3
+      },
+      {
+        "bin": 38,
+        "traded": 1,
+        "yes": 1,
+        "n": 4
+      },
+      {
+        "bin": 39,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 40,
+        "traded": 1,
+        "yes": 0,
+        "n": 1
+      },
+      {
+        "bin": 40,
+        "traded": 1,
+        "yes": 1,
+        "n": 2
+      },
+      {
+        "bin": 41,
+        "traded": 1,
+        "yes": 1,
+        "n": 3
+      },
+      {
+        "bin": 42,
+        "traded": 1,
+        "yes": 0,
+        "n": 1
+      },
+      {
+        "bin": 42,
+        "traded": 1,
+        "yes": 1,
+        "n": 4
+      },
+      {
+        "bin": 44,
+        "traded": 1,
+        "yes": 1,
+        "n": 1
+      },
+      {
+        "bin": 45,
+        "traded": 1,
+        "yes": 1,
+        "n": 3
+      },
+      {
+        "bin": 47,
+        "traded": 1,
+        "yes": 0,
+        "n": 1
+      },
+      {
+        "bin": 47,
+        "traded": 1,
+        "yes": 1,
+        "n": 5
+      },
+      {
+        "bin": 48,
+        "traded": 1,
+        "yes": 1,
+        "n": 8
+      },
+      {
+        "bin": 49,
+        "traded": 1,
+        "yes": 1,
+        "n": 16
+      },
+      {
+        "bin": 50,
+        "traded": 1,
+        "yes": 1,
+        "n": 45
+      }
+    ]
+  }
 }

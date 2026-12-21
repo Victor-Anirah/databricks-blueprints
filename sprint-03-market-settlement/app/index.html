@@ -135,6 +135,76 @@
       border-color: var(--navy);
     }
 
+
+    /* ----------------------------------------------------------------
+       Depth pass, 2026-12-21.
+       Sprint 1 carried 13 backdrop-filter rules and 26 shadows. Sprints 2
+       and 3 shipped with 1 and 0 between them, which is why they read as
+       documents while Sprint 1 reads as a product. My own brief caused it:
+       I wrote "not another 3D scene" and "match Sprint 2, not liquid glass",
+       and the result was flat cards on a flat field.
+       Elevation is not decoration. It tells a reader what sits on top of
+       what, which is the first thing the eye asks.
+       ---------------------------------------------------------------- */
+    .kpi-card, .panel, .table-wrap, .hero-plot {
+      box-shadow:
+        0 1px 2px rgba(28, 25, 23, 0.04),
+        0 8px 24px -12px rgba(14, 42, 71, 0.18);
+      transition: box-shadow .35s cubic-bezier(.2,.7,.3,1), transform .35s cubic-bezier(.2,.7,.3,1);
+    }
+    .kpi-card:hover, .hero-plot:hover {
+      box-shadow:
+        0 2px 4px rgba(28, 25, 23, 0.05),
+        0 20px 44px -16px rgba(14, 42, 71, 0.26);
+      transform: translateY(-2px);
+    }
+
+    /* The hero. A frosted panel over a soft navy wash, so the plot sits in
+       front of the page rather than being printed on it. */
+    .hero-plot {
+      position: relative;
+      margin: 34px 0 10px;
+      padding: 26px 26px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.72) 100%),
+        radial-gradient(1200px 320px at 18% -10%, rgba(14,42,71,.14), transparent 60%),
+        radial-gradient(900px 300px at 92% 110%, rgba(180,83,9,.10), transparent 62%);
+      backdrop-filter: blur(14px) saturate(1.15);
+      -webkit-backdrop-filter: blur(14px) saturate(1.15);
+      overflow: hidden;
+    }
+    .hero-plot__title {
+      font-family: var(--serif); font-size: 1.45rem; line-height: 1.2;
+      color: var(--navy); margin: 0 0 4px;
+    }
+    .hero-plot__sub {
+      font-size: .9rem; color: var(--ink-muted); margin: 0 0 18px; max-width: 62ch;
+    }
+    .hero-plot svg { display: block; width: 100%; height: auto; }
+
+    /* Bars grow on load. Motion earns attention honestly here because it is
+       showing the shape of the data arriving, not decorating a static chart. */
+    .hp-bar { transform-origin: bottom; animation: hpGrow .85s cubic-bezier(.2,.8,.25,1) both; }
+    @keyframes hpGrow { from { transform: scaleY(0); opacity: .25; } to { transform: scaleY(1); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .hp-bar { animation: none; }
+      .kpi-card, .hero-plot { transition: none; }
+    }
+    .hp-ghost { fill: #B45309; }
+    .hp-traded { fill: #0F766E; }
+    .hp-axis { stroke: var(--border); stroke-width: 1; }
+    .hp-tick { font-family: var(--mono); font-size: 10px; fill: var(--ink-muted); }
+    .hp-callout {
+      font-family: var(--sans); font-size: 11.5px; fill: var(--navy); font-weight: 600;
+    }
+    .hp-legend { font-family: var(--sans); font-size: 11.5px; fill: var(--ink-muted); }
+    @media (max-width: 640px) {
+      .hero-plot { padding: 18px 14px 12px; margin: 24px 0 8px; }
+      .hero-plot__title { font-size: 1.15rem; }
+    }
+
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -504,6 +574,16 @@
       <span class="pill">Unity Catalog Metric View + Genie</span>
     </div>
 
+    <section class="hero-plot" id="hero-plot" aria-label="Distribution of final traded price across every settled contract">
+      <h2 class="hero-plot__title">Every settled contract, by its final price</h2>
+      <p class="hero-plot__sub">
+        One bar per two cents. The spike on the left is not a price signal. It is 1,000 contracts
+        that never traded, parked at <code>$0.00</code> because nobody ever took a side. Naive SQL
+        reads those as predictions and scores them wrong.
+      </p>
+      <svg id="hp-svg" viewBox="0 0 980 300" role="img"></svg>
+    </section>
+
     <section class="kpi-grid" id="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-label">Zero-Volume Ghost Share</div>
@@ -782,6 +862,7 @@ $$;</pre>
       .then(r => r.json())
       .then(d => {
         DATA = d;
+        drawHero();
         renderKPIs(d.summary);
         renderFamilies();
         renderContracts();
@@ -790,6 +871,60 @@ $$;</pre>
         document.getElementById('family-chart').innerHTML =
           '<div class="fam-meta">Failed to load market_settlement_data.json: ' + err + '</div>';
       });
-  </script>
+  
+  // Hero distribution. Drawn from price_distribution in the data payload, which
+  // buckets all 1,567 settled binary markets into 2-cent bins. Nothing here is
+  // hardcoded: if the snapshot changes, the shape changes with it.
+  function drawHero() {
+    var root = document.getElementById('hp-svg');
+    if (!root || typeof DATA === 'undefined' || !DATA.price_distribution) return;
+    var d = DATA.price_distribution, bins = d.bins || [];
+    if (!bins.length) return;
+
+    var W = 980, H = 300, padL = 44, padR = 16, padB = 34, padT = 10;
+    var maxBin = 50;
+    var agg = {};
+    bins.forEach(function (b) {
+      var k = b.bin;
+      agg[k] = agg[k] || { ghost: 0, traded: 0 };
+      agg[k][b.traded ? 'traded' : 'ghost'] += b.n;
+    });
+    var peak = 0;
+    Object.keys(agg).forEach(function (k) { peak = Math.max(peak, agg[k].ghost + agg[k].traded); });
+
+    // Square root scale. The ghost spike is 1,000 against a traded peak near 45,
+    // and on a linear axis everything except the spike becomes an invisible line.
+    // Sqrt keeps the spike dominant, which is the point, while leaving the rest readable.
+    var bw = (W - padL - padR) / (maxBin + 1);
+    var h = function (n) { return n <= 0 ? 0 : (H - padT - padB) * Math.sqrt(n / peak); };
+    var out = [];
+
+    out.push('<line class="hp-axis" x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '"/>');
+    for (var t = 0; t <= 50; t += 10) {
+      var x = padL + t * bw + bw / 2;
+      out.push('<line class="hp-axis" x1="' + x + '" y1="' + (H - padB) + '" x2="' + x + '" y2="' + (H - padB + 4) + '"/>');
+      out.push('<text class="hp-tick" x="' + x + '" y="' + (H - padB + 17) + '" text-anchor="middle">$' + (t * 0.02).toFixed(2) + '</text>');
+    }
+
+    for (var i = 0; i <= maxBin; i++) {
+      var a = agg[i]; if (!a) continue;
+      var x0 = padL + i * bw, w = Math.max(bw - 1.5, 1), y = H - padB, delay = (i * 11) + 'ms';
+      if (a.traded) { var ht = h(a.traded); y -= ht;
+        out.push('<rect class="hp-bar hp-traded" x="' + x0 + '" y="' + y + '" width="' + w + '" height="' + ht + '" rx="1" style="animation-delay:' + delay + '"><title>$' + (i * 0.02).toFixed(2) + ' , ' + a.traded + ' traded</title></rect>'); }
+      if (a.ghost) { var hg = h(a.ghost); y -= hg;
+        out.push('<rect class="hp-bar hp-ghost" x="' + x0 + '" y="' + y + '" width="' + w + '" height="' + hg + '" rx="1" style="animation-delay:' + delay + '"><title>$' + (i * 0.02).toFixed(2) + ' , ' + a.ghost + ' never traded</title></rect>'); }
+    }
+
+    var gx = padL + bw / 2 + 14, gy = H - padB - h(agg[0] ? agg[0].ghost + agg[0].traded : 0) - 8;
+    out.push('<text class="hp-callout" x="' + gx + '" y="' + Math.max(gy, padT + 12) + '">' + (d.ghostsAtZero || 0).toLocaleString() + ' never traded</text>');
+    out.push('<rect class="hp-ghost" x="' + (W - 250) + '" y="12" width="9" height="9" rx="2"/>');
+    out.push('<text class="hp-legend" x="' + (W - 236) + '" y="21">never traded</text>');
+    out.push('<rect class="hp-traded" x="' + (W - 140) + '" y="12" width="9" height="9" rx="2"/>');
+    out.push('<text class="hp-legend" x="' + (W - 126) + '" y="21">traded</text>');
+
+    root.innerHTML = out.join('');
+  }
+
+</script>
 </body>
 </html>
