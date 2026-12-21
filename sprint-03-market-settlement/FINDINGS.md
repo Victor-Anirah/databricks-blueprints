@@ -35,6 +35,31 @@ waiting for a cursor to exhaust. Same 1,600 rows, 95 families instead of 1.
 60% of the corpus, it prints a warning that any headline rate describes that product
 and not the market. The sampling bug can recur; silently publishing it should not.
 
+> **SNAPSHOT NOTE, added 2026-12-21.** Findings 3 to 5 below were written against the
+> `073653Z` corpus: 1,600 raw rows containing 303 duplicates, leaving 1,296 unique binary
+> markets. After dedupe was added to `fetch_kalshi.py` the fetch was re-run, and the
+> current `074606Z` corpus is 1,568 raw rows with zero duplicates and **1,567** unique
+> binary markets, because deduplicating at fetch time let more distinct markets through
+> inside the same limit.
+>
+> **The live explorer renders `074606Z`. Quote these numbers, not the ones below:**
+>
+> | | 073653Z (stale) | **074606Z (live)** |
+> |---|---|---|
+> | Unique binary markets | 1,296 | **1,567** |
+> | Zero-volume ghosts | 56.3% | **63.8%** |
+> | Traded wrong-at-close | 8.47% | **8.82%** (50/567) |
+> | Naive unfiltered | 7.72% | **13.59%** (213/1,567) |
+>
+> Verified independently against the landed JSONL on 2026-12-21: all four figures match
+> the app exactly.
+>
+> **The larger corpus also fixes a weakness in the argument.** On `073653Z` the naive rate
+> (7.72%) was *lower* than the governed rate (8.47%), which made "naive inflates the
+> number" hard to say honestly. On `074606Z` naive is **13.59% against 8.82% governed**,
+> so the ungoverned query overstates by roughly 54%. That is the clean version of the
+> claim and it is the one to post.
+
 ## Finding 3, CORRECTED and reconciled: the headline was an artifact
 
 My first version of this finding published a table claiming Trump-mention markets close
