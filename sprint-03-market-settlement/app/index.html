@@ -35,7 +35,13 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      min-height: 100%;
+      background:
+        radial-gradient(900px 520px at 8% 4%, rgba(14, 42, 71, 0.11), transparent 62%),
+        radial-gradient(760px 480px at 94% 12%, rgba(15, 118, 110, 0.10), transparent 60%),
+        radial-gradient(840px 540px at 78% 72%, rgba(180, 83, 9, 0.08), transparent 62%),
+        linear-gradient(180deg, #F3F6FA 0%, #F8F6F1 52%, #F1F5F9 100%);
+      background-attachment: fixed;
       color: var(--ink);
       font-family: var(--sans);
       line-height: 1.55;
@@ -46,12 +52,14 @@
     a:hover { text-decoration: underline; }
 
     .topbar {
-      border-bottom: 1px solid var(--border);
-      background: rgba(250, 248, 244, 0.92);
-      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.66);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      box-shadow: 0 4px 24px -10px rgba(14, 42, 71, 0.12);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
     .topbar-inner {
       max-width: 1120px;
@@ -67,19 +75,35 @@
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--navy);
     }
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      align-items: center;
+      gap: 6px;
       font-size: 13px;
       font-weight: 500;
     }
-    .nav-links a { color: var(--ink-muted); }
-    .nav-links a.active { color: var(--navy); font-weight: 600; }
+    .nav-links a {
+      color: var(--ink-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .nav-links a:hover {
+      background: rgba(14, 42, 71, 0.07);
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .nav-links a.active {
+      background: var(--navy);
+      color: #FAF8F4;
+      font-weight: 600;
+      box-shadow: 0 4px 12px -4px rgba(14, 42, 71, 0.4);
+    }
 
     .container {
       max-width: 1120px;
@@ -118,22 +142,98 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 28px;
+      margin-bottom: 14px;
     }
     .pill {
       font-family: var(--mono);
       font-size: 11.5px;
-      padding: 5px 10px;
+      font-weight: 500;
+      padding: 7px 13px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
+      border: 1px solid rgba(14, 42, 71, 0.16);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
       color: var(--navy);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 4px 12px -6px rgba(14, 42, 71, 0.18);
+      transition: all 0.2s cubic-bezier(.2,.7,.3,1);
     }
-    .pill.accent {
+    .pill:hover {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(14, 42, 71, 0.36);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px -8px rgba(14, 42, 71, 0.26);
+    }
+    .pill.active {
       background: var(--navy);
       color: #FAF8F4;
       border-color: var(--navy);
+      box-shadow: 0 8px 20px -6px rgba(14, 42, 71, 0.45);
     }
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex-shrink: 0;
+    }
+    .pill.active .pill-dot { background: #5EEAD4; }
+
+    .arch-drawer {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-left: 4px solid var(--navy);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 14px 32px -14px rgba(14, 42, 71, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .arch-drawer-body { flex: 1 1 320px; min-width: 0; }
+    .arch-drawer-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .arch-drawer-text {
+      font-size: 13.5px;
+      color: var(--ink);
+      margin: 0;
+    }
+    .arch-drawer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .arch-link-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #FAF8F4 !important;
+      text-decoration: none !important;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px -6px rgba(14, 42, 71, 0.45);
+      transition: transform 0.15s ease;
+    }
+    .arch-link-btn:hover { transform: translateY(-1px); }
 
 
     /* ----------------------------------------------------------------
@@ -219,10 +319,13 @@
     }
 
     .kpi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.92) inset, 0 12px 30px -14px rgba(14, 42, 71, 0.18);
     }
     .kpi-label {
       font-family: var(--mono);
@@ -248,11 +351,14 @@
     }
 
     .section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 16px;
+      padding: 26px;
       margin-bottom: 24px;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.92) inset, 0 14px 36px -16px rgba(14, 42, 71, 0.18);
     }
     @media (max-width: 540px) {
       .section { padding: 16px; }
@@ -544,12 +650,12 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">Databricks Blueprints / Sprint 03</div>
+      <div class="brand">Databricks Blueprints</div>
       <nav class="nav-links">
-        <a href="../">Sprint 1: U.S. Grid Twin</a>
-        <a href="../sec-xbrl/">Sprint 2: SEC EDGAR XBRL</a>
-        <a href="./" class="active">Sprint 3: Market Settlement</a>
-        <a href="https://github.com/Victor-Anirah/databricks-blueprints/tree/main/sprint-03-market-settlement" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="../">U.S. Grid Twin</a>
+        <a href="../sec-xbrl/">SEC XBRL Explorer</a>
+        <a href="./" class="active">Market Settlement</a>
+        <a href="https://github.com/Victor-Anirah/databricks-blueprints/tree/main/sprint-03-market-settlement" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
@@ -565,13 +671,24 @@
       Families with fewer than 50 contracts show raw counts only (small-N rates suppressed).
     </p>
 
-    <div class="pill-row">
-      <span class="pill accent">Databricks Free Edition Serverless</span>
-      <span class="pill">Auto Loader (cloudFiles)</span>
-      <span class="pill">15m Event-Time Watermark</span>
-      <span class="pill">Liquid Clustering (family, result, close_ts)</span>
-      <span class="pill">4 Delta CHECK Constraints</span>
-      <span class="pill">Unity Catalog Metric View + Genie</span>
+    <div class="pill-row" role="tablist" aria-label="Interactive Databricks architecture components">
+      <button type="button" class="pill active" data-arch="serverless"><span class="pill-dot"></span>Databricks Free Edition Serverless</button>
+      <button type="button" class="pill" data-arch="autoloader"><span class="pill-dot"></span>Auto Loader (cloudFiles)</button>
+      <button type="button" class="pill" data-arch="watermark"><span class="pill-dot"></span>15m Event-Time Watermark</button>
+      <button type="button" class="pill" data-arch="liquid"><span class="pill-dot"></span>Liquid Clustering</button>
+      <button type="button" class="pill" data-arch="checks"><span class="pill-dot"></span>4 Delta CHECK Constraints</button>
+      <button type="button" class="pill" data-arch="genie"><span class="pill-dot"></span>Unity Catalog Metric View + Genie</button>
+    </div>
+    <div class="arch-drawer" id="arch-drawer" aria-live="polite">
+      <div class="arch-drawer-body">
+        <div class="arch-drawer-title" id="arch-title">Databricks Free Edition Serverless</div>
+        <p class="arch-drawer-text" id="arch-text">
+          Tested directly on Serverless compute: continuous <code>trigger(processingTime="5 seconds")</code> throws <code>INFINITE_STREAMING_TRIGGER_NOT_SUPPORTED</code>. Production Bronze runs incrementally via <code>trigger(availableNow=True)</code> with Unity Catalog Volume checkpoints.
+        </p>
+      </div>
+      <div class="arch-drawer-actions">
+        <a class="arch-link-btn" id="arch-link" href="https://github.com/Victor-Anirah/databricks-blueprints/blob/main/sprint-03-market-settlement/databricks/01_autoloader_bronze_silver_gold.py" target="_blank" rel="noopener">Open Pipeline Notebook</a>
+      </div>
     </div>
 
     <section class="hero-plot" id="hero-plot" aria-label="Distribution of final traded price across every settled contract">
@@ -924,6 +1041,59 @@ $$;</pre>
 
     root.innerHTML = out.join('');
   }
+
+  const ARCH_DETAILS = {
+    serverless: {
+      title: 'Databricks Free Edition Serverless',
+      html: 'Tested directly on Serverless compute: continuous <code>trigger(processingTime="5 seconds")</code> throws <code>INFINITE_STREAMING_TRIGGER_NOT_SUPPORTED</code>. Production Bronze runs incrementally via <code>trigger(availableNow=True)</code> with Unity Catalog Volume checkpoints.',
+      href: 'https://github.com/Victor-Anirah/databricks-blueprints/blob/main/sprint-03-market-settlement/databricks/01_autoloader_bronze_silver_gold.py',
+      label: 'Open Pipeline Notebook'
+    },
+    autoloader: {
+      title: 'Auto Loader (cloudFiles)',
+      html: 'Reads landed <code>settled_*.jsonl</code> files incrementally from <code>/Volumes/workspace/market_settlement/landing</code> with schema evolution persisted to <code>_schema/bronze</code> and exactly-once state in <code>_checkpoints/bronze</code>. Preserves raw strings plus <code>_metadata.file_path</code> lineage.',
+      href: 'https://github.com/Victor-Anirah/databricks-blueprints/blob/main/sprint-03-market-settlement/databricks/01_autoloader_bronze_silver_gold.py',
+      label: 'View Auto Loader Code'
+    },
+    watermark: {
+      title: '15-Minute Event-Time Watermark + Silver Quarantine',
+      html: 'Structured Streaming applies <code>.withWatermark("close_ts", "15 minutes")</code> into <code>silver_watermarked_hourly_counts</code> (148 hourly windows). Silver deduplicates cross-window tickers and quarantines empty-result finalized rows (<code>KXDOGE-25DEC0517-T0.2349999</code>) before Gold.',
+      href: 'https://github.com/Victor-Anirah/databricks-blueprints/blob/main/sprint-03-market-settlement/FINDINGS.md',
+      label: 'Read FINDINGS.md'
+    },
+    liquid: {
+      title: 'Delta Liquid Clustering (family, result, close_ts)',
+      html: 'Clustering on <code>is_traded</code> failed on Serverless with <code>DELTA_CLUSTERING_COLUMNS_DATATYPE_NOT_SUPPORTED</code> because Delta data skipping rejects <code>BOOLEAN</code> columns. Gold clusters cleanly on <code>(family, result, close_ts)</code>.',
+      href: 'https://github.com/Victor-Anirah/databricks-blueprints/blob/main/sprint-03-market-settlement/FINDINGS.md',
+      label: 'See Finding 6'
+    },
+    checks: {
+      title: '4 Verified Delta CHECK Constraints',
+      html: 'Enforced on <code>workspace.market_settlement.gold_market_convergence</code>: <code>ticker_present</code>, <code>valid_binary_result</code> (<code>yes</code>/<code>no</code>), <code>price_in_unit_interval</code> (<code>0.0..1.0</code>), and <code>convergence_gap_bounded</code> (<code>0.0..1.0</code>). All 4 pass with zero violations.',
+      href: 'https://github.com/Victor-Anirah/databricks-blueprints/blob/main/sprint-03-market-settlement/databricks/01_autoloader_bronze_silver_gold.py',
+      label: 'Inspect CHECK SQL'
+    },
+    genie: {
+      title: 'Unity Catalog Metric View + Live Genie Space',
+      html: '<code>workspace.market_settlement.mv_market_convergence</code> exposes <code>Traded Wrong-at-Close Share %</code> right next to <code>Naive Unfiltered Wrong-at-Close Share %</code> so Databricks Genie surfaces the ghost-liquidity distortion in plain English.',
+      href: 'https://github.com/Victor-Anirah/databricks-blueprints/blob/main/sprint-03-market-settlement/databricks/02_uc_metric_view.sql',
+      label: 'View Metric View YAML'
+    }
+  };
+
+  document.querySelectorAll('[data-arch]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-arch]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const item = ARCH_DETAILS[btn.dataset.arch];
+      if (!item) return;
+      document.getElementById('arch-title').textContent = item.title;
+      document.getElementById('arch-text').innerHTML = item.html;
+      const link = document.getElementById('arch-link');
+      link.href = item.href;
+      link.textContent = item.label;
+    });
+  });
 
 </script>
 </body>
