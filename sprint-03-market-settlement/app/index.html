@@ -429,11 +429,14 @@
 
     .arch-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
+    .arch-grid > * { min-width: 0; }
+    code { overflow-wrap: anywhere; word-break: break-word; }
+    .ticker-cell { overflow-wrap: anywhere; }
     @media (max-width: 760px) {
-      .arch-grid { grid-template-columns: 1fr; }
+      .arch-grid { grid-template-columns: minmax(0, 1fr); }
     }
     .code-box {
       background: #132236;
