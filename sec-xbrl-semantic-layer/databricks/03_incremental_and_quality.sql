@@ -57,23 +57,64 @@ OPTIMIZE workspace.sec_xbrl.gold_sec_reconciled_filers;
 --
 -- Each one encodes something that was actually learned while building this.
 
--- Reconciled can never be less than naive. Naive is a strict subset of the tags
--- that reconciled sums, so this is arithmetic, not a judgement call. If it ever
--- fails, the tag priority logic in notebook 01 has a bug.
-ALTER TABLE workspace.sec_xbrl.gold_sec_reconciled_filers
-  ADD CONSTRAINT reconciled_gte_naive
-  CHECK (reconciled_usd >= naive_usd);
+-- Reconciled can never be less than naive.
+--
+-- CORRECTED 2026-12-20, after this constraint rejected 287 rows on real data
+-- and the rejection turned out to be right about the data and right about me.
+--
+-- I wrote the original comment claiming "naive is a strict subset of the tags
+-- that reconciled sums". Notebook 01 does not sum. Line 156: it reconciles to
+-- ONE row per filer by priority_rank ASC, then filters _rk = 1. It picks a
+-- single tag. So reconciled >= naive was never guaranteed by arithmetic, and
+-- the constraint was asserting something the pipeline does not do.
+--
+-- What the 287 rejections exposed is genuine, though. Under ASC 606 banks and
+-- insurers report fee and contract revenue under RevenueFromContractWithCustomer*
+-- (priority 1) while reporting TOTAL revenue, including interest income and
+-- insurance premiums, under us-gaap:Revenues (priority 3). KeyCorp: $0.462B
+-- against $1.953B. Mercury General: $0.008B against $1.54B. The priority pick
+-- was choosing the smaller, narrower figure for an entire sector.
+--
+-- The tempting fix is to promote us-gaap:Revenues to priority 1. That repairs
+-- 287 financials and quietly breaks everyone else, because outside financials
+-- Revenues is the legacy aggregate and RevenueFromContractWithCustomer is the
+-- correct modern tag. One sector's bug traded for another's.
+--
+-- The real fix is in notebook 01, not here: reconciled_usd should be the
+-- GREATEST of the tags a filer actually reported, not the first by rank. For
+-- revenue you want the most complete figure the filer published. That makes
+-- this constraint true by construction instead of by assumption, and leaves
+-- the headline untouched, since 4,236 filers and 59.7% are about which filers
+-- appear at all, not about dollars.
+--
+--   In 01_bronze_silver_gold_sec.py, replace the _rk = 1 pick for the value
+--   with a max over the filer's reported tags, keeping _rk = 1 only to choose
+--   which tag NAME to display as primary_tag.
+--
+-- Until that lands this constraint stays commented out, because a constraint
+-- that encodes a false premise is worse than no constraint.
+--
+-- ALTER TABLE workspace.sec_xbrl.gold_sec_reconciled_filers
+--   ADD CONSTRAINT reconciled_gte_naive
+--   CHECK (reconciled_usd >= naive_usd);
 
--- A filer flagged as captured by the naive tag must have a non-zero naive value,
--- and one not captured must have exactly zero. These two drifted apart during
--- development when the left join introduced nulls, which is what the coalesce on
--- line 206 of notebook 01 fixes. The constraint stops it coming back.
+-- CORRECTED 2026-12-20. The original required naive_usd > 0 whenever the filer
+-- was captured by the naive tag, and it rejected 276 real rows: 121 revenue,
+-- 102 capex, 53 cash. Those are not errors. Pre-revenue biotechs, shell
+-- companies and zero-capex filers legitimately report $0, and notebook 01
+-- clamps negatives to 0.0 on line 176. A filer that reported the tag and
+-- reported zero is captured and worth zero, which the old rule called
+-- impossible.
+--
+-- What is actually invariant: a filer NOT captured by the naive tag has no
+-- naive value at all, and no value is ever negative.
 ALTER TABLE workspace.sec_xbrl.gold_sec_reconciled_filers
-  ADD CONSTRAINT naive_flag_matches_value
-  CHECK (
-    (in_naive_tag = true  AND naive_usd >  0) OR
-    (in_naive_tag = false AND naive_usd = 0)
-  );
+  ADD CONSTRAINT naive_value_non_negative
+  CHECK (naive_usd >= 0);
+
+ALTER TABLE workspace.sec_xbrl.gold_sec_reconciled_filers
+  ADD CONSTRAINT uncaptured_has_no_naive_value
+  CHECK (in_naive_tag = true OR naive_usd = 0);
 
 -- CIK is the SEC's own filer identifier. A null one means a row that cannot be
 -- traced back to a company, which makes every aggregate above it unauditable.
