@@ -6,6 +6,7 @@ on:
     paths:
       - "us-grid-control-twin/app/**"
       - "sec-xbrl-semantic-layer/app/**"
+      - "sprint-03-market-settlement/app/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -44,9 +45,10 @@ jobs:
 
       - name: Assemble combined Pages site
         run: |
-          mkdir -p _site/sec-xbrl
+          mkdir -p _site/sec-xbrl _site/market-settlement
           cp -r us-grid-control-twin/app/dist/. _site/
           cp -r sec-xbrl-semantic-layer/app/dist/. _site/sec-xbrl/
+          cp -r sprint-03-market-settlement/app/. _site/market-settlement/
           touch _site/.nojekyll
 
       - name: Setup Pages

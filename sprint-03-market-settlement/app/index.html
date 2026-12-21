@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalshi Real-Time Market Settlement | Databricks Semantic Layer & Auto Loader</title>
+  <meta name="description" content="CFTC-regulated market settlement pipeline on Databricks Auto Loader, Unity Catalog Metric Views, and Genie. Why 63.8% zero-volume ghost contracts distort naive wrong-at-close SQL." />
+  <meta property="og:title" content="Kalshi Market Settlement: 63.8% Ghost Liquidity vs 8.82% Governed Rate" />
+  <meta property="og:description" content="Built on Databricks Free Edition Serverless: Auto Loader, 15m Watermarking, Liquid Clustering, Delta CHECK constraints, and Unity Catalog Metric Views." />
+  <meta property="og:image" content="https://victor-anirah.github.io/databricks-blueprints/market-settlement/og-cover.png" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #F2EEE6;
+      --card: #FFFFFF;
+      --ink: #1C1917;
+      --ink-muted: #57534E;
+      --navy: #0E2A47;
+      --navy-soft: #1E3A5F;
+      --teal: #0F766E;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --teal-bg: #CCFBF1;
+      --border: #E5DFD3;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--navy); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 248, 244, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--ink-muted); }
+    .nav-links a.active { color: var(--navy); font-weight: 600; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.12;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 0 0 14px;
+      max-width: 860px;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 760px;
+      margin: 0 0 22px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--navy);
+    }
+    .pill.accent {
+      background: var(--navy);
+      color: #FAF8F4;
+      border-color: var(--navy);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .kpi-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-family: var(--serif);
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .kpi-value.amber { color: var(--amber); }
+    .kpi-value.teal { color: var(--teal); }
+    .kpi-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 540px) {
+      .section { padding: 16px; }
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+    .section h2 {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 0 0 4px;
+    }
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--navy); }
+    .btn.active {
+      background: var(--navy);
+      color: #FAF8F4;
+      border-color: var(--navy);
+    }
+    .search-input {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      min-width: 190px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .dot.teal { background: var(--teal); }
+    .dot.amber { background: var(--amber); }
+
+    .chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 220px 1fr 130px;
+      gap: 12px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #ECE6DB;
+    }
+    @media (max-width: 700px) {
+      .bar-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+    .fam-name {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      word-break: break-word;
+    }
+    .fam-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .bars-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .bar-track {
+      height: 12px;
+      background: var(--surface);
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.25s ease;
+    }
+    .bar-fill.teal { background: var(--teal); }
+    .bar-fill.amber { background: var(--amber); }
+    .bar-nums {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 700px) {
+      .bar-nums { text-align: left; }
+    }
+    .badge-ghost {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--amber-bg);
+      color: var(--amber);
+      font-weight: 600;
+    }
+    .badge-traded {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--teal-bg);
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #EFEAE0;
+      vertical-align: top;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+    .ticker-cell {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .title-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 760px) {
+      .arch-grid { grid-template-columns: 1fr; }
+    }
+    .code-box {
+      background: #132236;
+      color: #E2E8F0;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.55;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 0;
+    }
+    .finding-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .finding-list li { margin-bottom: 10px; }
+    .finding-list strong { color: var(--navy); }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Databricks Blueprints / Sprint 03</div>
+      <nav class="nav-links">
+        <a href="../">Sprint 1: U.S. Grid Twin</a>
+        <a href="../sec-xbrl/">Sprint 2: SEC EDGAR XBRL</a>
+        <a href="./" class="active">Sprint 3: Market Settlement</a>
+        <a href="https://github.com/Victor-Anirah/databricks-blueprints/tree/main/sprint-03-market-settlement" target="_blank" rel="noopener">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="kicker">CFTC-Regulated Settlement Infrastructure | Read-Only Public API</div>
+    <h1>Why Naive SQL Overstates Market Disagreement by 4.77 Points</h1>
+    <p class="subtitle">
+      Ingesting real settled Kalshi contracts via Databricks Auto Loader (<code>cloudFiles</code> + <code>trigger(availableNow=True)</code>)
+      revealed that <strong>63.8% of settled contracts had zero traded volume</strong> and defaulted to <code>$0.00</code>.
+      Without a governed Unity Catalog Metric View separating traded contracts from zero-volume ghost rows, naive SQL flags untraded <code>yes</code> settlements as wrong at close.
+    </p>
+
+    <div class="pill-row">
+      <span class="pill accent">Databricks Free Edition Serverless</span>
+      <span class="pill">Auto Loader (cloudFiles)</span>
+      <span class="pill">15m Event-Time Watermark</span>
+      <span class="pill">Liquid Clustering (family, result, close_ts)</span>
+      <span class="pill">4 Delta CHECK Constraints</span>
+      <span class="pill">Unity Catalog Metric View + Genie</span>
+    </div>
+
+    <section class="kpi-grid" id="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Zero-Volume Ghost Share</div>
+        <div class="kpi-value amber" id="kpi-ghost">63.8%</div>
+        <div class="kpi-note" id="kpi-ghost-note">1,000 of 1,567 binary contracts have volume = 0 &amp; price = $0.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Governed Traded Wrong-at-Close</div>
+        <div class="kpi-value teal" id="kpi-traded">8.82%</div>
+        <div class="kpi-note" id="kpi-traded-note">50 of 567 traded contracts (avg gap $0.1218)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Naive Unfiltered Wrong-at-Close</div>
+        <div class="kpi-value amber" id="kpi-naive">13.59%</div>
+        <div class="kpi-note" id="kpi-naive-note">213 of 1,567 rows (+4.77 pt ghost distortion)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Product Families Audited</div>
+        <div class="kpi-value" id="kpi-fams">98</div>
+        <div class="kpi-note" id="kpi-fams-note">1 empty-result row quarantined before Gold CHECKs</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>Governed vs. Naive Wrong-at-Close by Market Family</h2>
+          <p class="section-desc">
+            Every zero-volume family shows <code>null</code> on the governed traded metric while naive SQL reports up to 50%+ wrong-at-close.
+          </p>
+        </div>
+        <div class="controls">
+          <button class="btn active" data-filter="all">All Top Families</button>
+          <button class="btn" data-filter="traded">Traded Only</button>
+          <button class="btn" data-filter="ghost">Zero-Volume Ghosts</button>
+          <input class="search-input" id="family-search" type="search" placeholder="Filter family (e.g. WTIW)..." />
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><i class="dot teal"></i>Governed Traded Wrong-at-Close % (<code>volume_fp &gt; 0</code>)</span>
+        <span><i class="dot amber"></i>Naive Unfiltered Wrong-at-Close % (includes <code>$0.00</code> ghosts)</span>
+      </div>
+
+      <div class="chart-list" id="family-chart"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>Contract-Level Settlement Inspector</h2>
+          <p class="section-desc">
+            Inspect individual settled contracts where real traded prices missed the outcome vs. zero-volume <code>$0.00</code> false positives.
+          </p>
+        </div>
+        <div class="controls">
+          <button class="btn active" data-cfilter="traded-miss">Traded Misses</button>
+          <button class="btn" data-cfilter="ghost-miss">Ghost $0.00 False Positives</button>
+          <button class="btn" data-cfilter="traded-hit">Top Volume Traded Hits</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Contract / Title</th>
+              <th>Status</th>
+              <th class="num">Last Price</th>
+              <th class="num">Result</th>
+              <th class="num">Volume</th>
+              <th class="num">Gap</th>
+            </tr>
+          </thead>
+          <tbody id="contract-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>Databricks Serverless Architecture &amp; Verified Findings</h2>
+          <p class="section-desc">
+            Every design choice was tested directly on Databricks Free Edition Serverless and logged in <code>FINDINGS.md</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="arch-grid">
+        <div>
+          <ul class="finding-list">
+            <li><strong>Serverless Streaming Limit:</strong> Continuous <code>trigger(processingTime="5 seconds")</code> throws <code>INFINITE_STREAMING_TRIGGER_NOT_SUPPORTED</code>. Production Bronze uses Auto Loader (<code>cloudFiles</code>) + <code>trigger(availableNow=True)</code> + UC Volume checkpoints.</li>
+            <li><strong>Deterministic Silver Dedup &amp; Quarantine:</strong> Rotating <code>max_close_ts</code> windows avoids single-family cursor lock-in but can create cross-window duplicates and empty-result finalized rows (<code>KXDOGE-25DEC0517-T0.2349999</code>). Silver deduplicates on <code>ticker</code> and quarantines non-binary rows before Gold.</li>
+            <li><strong>Delta Liquid Clustering Rule:</strong> <code>CLUSTER BY</code> rejects <code>BOOLEAN</code> columns (<code>DELTA_CLUSTERING_COLUMNS_DATATYPE_NOT_SUPPORTED</code>). Gold clusters on <code>(family, result, close_ts)</code> and passes all 4 Delta <code>CHECK</code> constraints.</li>
+            <li><strong>Governed Genie Space:</strong> <code>workspace.market_settlement.mv_market_convergence</code> exposes both governed and naive measures so Databricks Genie surfaces the exact distortion in plain English.</li>
+          </ul>
+        </div>
+        <div>
+          <pre class="code-box">CREATE OR REPLACE VIEW
+  workspace.market_settlement.mv_market_convergence
+WITH METRICS LANGUAGE YAML AS $$
+version: 1.1
+source: workspace.market_settlement.gold_market_convergence
+dimensions:
+  - name: Market Family
+    expr: family
+  - name: Is Traded
+    expr: "CASE WHEN is_traded THEN 'Traded' ELSE 'Untraded' END"
+measures:
+  - name: Traded Wrong-at-Close Share %
+    expr: &gt;
+      ROUND(100.0 * COUNT(1) FILTER (WHERE traded_closed_wrong_side)
+      / NULLIF(COUNT(1) FILTER (WHERE is_traded), 0), 2)
+  - name: Naive Unfiltered Wrong-at-Close Share %
+    expr: &gt;
+      ROUND(100.0 * COUNT(1) FILTER (WHERE closed_wrong_side)
+      / NULLIF(COUNT(1), 0), 2)
+$$;</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Built by Victor Anirah. Read-only public Kalshi settled market data. Not financial or trading advice.</div>
+      <div>
+        <a href="https://github.com/Victor-Anirah/databricks-blueprints/blob/main/sprint-03-market-settlement/FINDINGS.md" target="_blank" rel="noopener">Read FINDINGS.md</a>
+        &nbsp;|&nbsp;
+        <a href="https://github.com/Victor-Anirah/databricks-blueprints/tree/main/sprint-03-market-settlement/databricks" target="_blank" rel="noopener">View Notebooks</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    let DATA = null;
+    let famFilter = 'all';
+    let famSearch = '';
+    let contractFilter = 'traded-miss';
+
+    function fmtNum(n) {
+      return Number(n).toLocaleString('en-US');
+    }
+
+    function renderKPIs(s) {
+      document.getElementById('kpi-ghost').textContent = s.ghost_share_pct.toFixed(1) + '%';
+      document.getElementById('kpi-ghost-note').textContent =
+        `${fmtNum(s.untraded_ghost_markets)} of ${fmtNum(s.gold_binary_markets)} binary contracts have volume = 0 & price = $0.00`;
+
+      document.getElementById('kpi-traded').textContent = s.traded_wrong_pct.toFixed(2) + '%';
+      document.getElementById('kpi-traded-note').textContent =
+        `${fmtNum(s.traded_wrong_at_close)} of ${fmtNum(s.traded_markets)} traded contracts (avg gap $${s.traded_avg_gap.toFixed(4)})`;
+
+      const diff = (s.naive_wrong_pct - s.traded_wrong_pct).toFixed(2);
+      const sign = Number(diff) >= 0 ? '+' : '';
+      document.getElementById('kpi-naive').textContent = s.naive_wrong_pct.toFixed(2) + '%';
+      document.getElementById('kpi-naive-note').textContent =
+        `${fmtNum(s.naive_wrong_at_close)} of ${fmtNum(s.gold_binary_markets)} rows (${sign}${diff} pt ghost distortion)`;
+
+      document.getElementById('kpi-fams').textContent = fmtNum(s.distinct_families);
+      document.getElementById('kpi-fams-note').textContent =
+        `${s.quarantined_non_binary} empty-result row quarantined before Gold CHECKs`;
+    }
+
+    function renderFamilies() {
+      if (!DATA) return;
+      const el = document.getElementById('family-chart');
+      let rows = DATA.families.slice();
+      if (famFilter === 'traded') rows = rows.filter(r => r.traded_markets > 0);
+      if (famFilter === 'ghost') rows = rows.filter(r => r.traded_markets === 0);
+      if (famSearch) {
+        const q = famSearch.toLowerCase();
+        rows = rows.filter(r => r.family.toLowerCase().includes(q));
+      }
+      rows = rows.slice(0, 18);
+
+      if (!rows.length) {
+        el.innerHTML = '<div class="fam-meta">No market families match this filter.</div>';
+        return;
+      }
+
+      const maxPct = Math.max(60, ...rows.map(r => Math.max(r.naive_wrong_pct || 0, r.traded_wrong_pct || 0)));
+      el.innerHTML = rows.map(r => {
+        const tradedPct = r.traded_wrong_pct;
+        const naivePct = r.naive_wrong_pct;
+        const wTraded = tradedPct !== null ? Math.max(1.5, (tradedPct / maxPct) * 100) : 0;
+        const wNaive = naivePct > 0 ? Math.max(1.5, (naivePct / maxPct) * 100) : 0;
+        const badge = r.traded_markets > 0
+          ? `<span class="badge-traded">${fmtNum(r.traded_markets)} traded</span>`
+          : `<span class="badge-ghost">${fmtNum(r.untraded_ghost_markets)} ghost ($0.00)</span>`;
+        return `
+          <div class="bar-row">
+            <div>
+              <div class="fam-name">${r.family}</div>
+              <div class="fam-meta">${fmtNum(r.total_markets)} settled &middot; ${badge}</div>
+            </div>
+            <div class="bars-stack">
+              <div class="bar-track" title="Governed Traded Wrong-at-Close %">
+                <div class="bar-fill teal" style="width:${wTraded}%"></div>
+              </div>
+              <div class="bar-track" title="Naive Unfiltered Wrong-at-Close %">
+                <div class="bar-fill amber" style="width:${wNaive}%"></div>
+              </div>
+            </div>
+            <div class="bar-nums">
+              <div style="color:var(--teal);font-weight:600">${tradedPct !== null ? tradedPct.toFixed(1) + '% traded' : 'null (0 vol)'}</div>
+              <div style="color:var(--amber)">${naivePct.toFixed(1)}% naive</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderContracts() {
+      if (!DATA) return;
+      const tbody = document.getElementById('contract-tbody');
+      let list = DATA.notable_contracts || [];
+      if (contractFilter === 'traded-miss') {
+        list = list.filter(c => c.is_traded && c.wrong_at_close);
+      } else if (contractFilter === 'ghost-miss') {
+        list = list.filter(c => !c.is_traded && c.wrong_at_close);
+      } else {
+        list = list.filter(c => c.is_traded && !c.wrong_at_close);
+      }
+      tbody.innerHTML = list.slice(0, 15).map(c => {
+        const badge = c.is_traded
+          ? '<span class="badge-traded">Traded</span>'
+          : '<span class="badge-ghost">Ghost $0.00</span>';
+        return `
+          <tr>
+            <td>
+              <div class="ticker-cell">${c.ticker}</div>
+              <div class="title-sub">${c.title || c.family}</div>
+            </td>
+            <td>${badge}</td>
+            <td class="num">$${c.last_price.toFixed(2)}</td>
+            <td class="num" style="text-transform:uppercase;font-weight:600">${c.result}</td>
+            <td class="num">${fmtNum(c.volume)}</td>
+            <td class="num" style="font-weight:600;color:${c.wrong_at_close ? 'var(--amber)' : 'var(--teal)'}">$${c.convergence_gap.toFixed(2)}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        famFilter = btn.dataset.filter;
+        renderFamilies();
+      });
+    });
+
+    document.getElementById('family-search').addEventListener('input', e => {
+      famSearch = e.target.value.trim();
+      renderFamilies();
+    });
+
+    document.querySelectorAll('[data-cfilter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-cfilter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        contractFilter = btn.dataset.cfilter;
+        renderContracts();
+      });
+    });
+
+    fetch('./market_settlement_data.json')
+      .then(r => r.json())
+      .then(d => {
+        DATA = d;
+        renderKPIs(d.summary);
+        renderFamilies();
+        renderContracts();
+      })
+      .catch(err => {
+        document.getElementById('family-chart').innerHTML =
+          '<div class="fam-meta">Failed to load market_settlement_data.json: ' + err + '</div>';
+      });
+  </script>
+</body>
+</html>
