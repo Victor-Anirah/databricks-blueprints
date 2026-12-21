@@ -207,8 +207,8 @@ gold_df = (
     .withColumn("is_multi_tag", F.col("reported_tag_count") > F.lit(1))
 )
 
-gold_df.write.mode("overwrite").saveAsTable("workspace.sec_xbrl.gold_sec_reconciled_filers")
-print(f"Gold table ready: {gold_df.count():,} reconciled filer-concept rows")
+gold_df.write.mode("overwrite").saveAsTable("workspace.sec_xbrl.staging_sec_reconciled_filers")
+print(f"Staging table ready: {gold_df.count():,} reconciled filer-concept rows (run 03_incremental_and_quality.sql to MERGE into gold)")
 
 # COMMAND ----------
 
