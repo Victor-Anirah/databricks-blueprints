@@ -35,26 +35,66 @@ waiting for a cursor to exhaust. Same 1,600 rows, 95 families instead of 1.
 60% of the corpus, it prints a warning that any headline rate describes that product
 and not the market. The sampling bug can recur; silently publishing it should not.
 
-## Finding 3: "the market was wrong" means nothing without saying which market
+## Finding 3, CORRECTED: more than half of settled markets never traded
 
-From the corrected 1,600-row, 95-family corpus:
+My first version of this finding published a table claiming Trump-mention markets close
+on the wrong side 54.7% of the time and Spotify chart markets 0.0%. Antigravity caught it
+before it reached a post. The table was an artifact and the numbers were meaningless.
 
-| Family | n | Closed wrong side of 0.50 |
+Verified independently, on the same 1,600 landed rows:
+
+| | |
+|---|---|
+| Raw rows | 1,600 |
+| Unique tickers | 1,297 (**303 duplicates, 18.9%**) |
+| Settled binary markets | 1,296 |
+| **Zero-volume, never traded** | **729 (56.2%)** |
+| Actually traded | 567 |
+
+**Wrong-at-close on all binary markets: 7.7%. On traded contracts only: 8.47%.**
+
+The 54.7% figure came from scoring untraded contracts. A market with `volume_fp = 0.00`
+and `last_price_dollars = 0.0000` that settles `yes` looks, to a naive query, like the
+market said "no" and was wrong. Nothing was traded. There was no opinion to be wrong.
+Every KXTRUMPMENTION and KXSPOTIFY row in the sample was a ghost, which is why one showed
+54.7% and the others showed 0.0%: neither number described a market, they described an
+absence of one.
+
+### Why this is the better finding
+
+A naive query over settled markets answers "how often is the market wrong" with a number
+that is mostly noise, because the majority of its rows are contracts nobody touched. The
+fix is not a better query, it is a definition: **wrong-at-close only means anything over
+contracts that traded.**
+
+That is the whole Sprint 2 argument in a different dataset. `us-gaap:Revenues` silently
+drops 59.7% of filers because the tag choice is a definition nobody governed. Here,
+56.2% of rows are phantom liquidity because the volume filter is a definition nobody
+governed. Same failure, different industry.
+
+The metric view therefore defines two measures side by side, so the gap is visible rather
+than assumed:
+
+    Traded Wrong-at-Close Share %
+    Naive Unfiltered Wrong-at-Close Share %
+
+### Per family, traded contracts only
+
+| Family | Traded | Wrong at close |
 |---|---|---|
-| KXTRUMPMENTION | 53 | **54.7%** |
-| KXMVECROSSCATEGORY | 400 | 17.8% |
-| KXWTIW (WTI oil) | 546 | 6.8% |
-| KXEURUSD | 30 | 6.7% |
-| KXSPOTIFY (5 families) | ~230 | **0.0%** |
+| KXMVECROSSCATEGORY | 400 | 10.8% |
+| KXMUSKCHALLENGERS | 8 | 62.5% |
+| KXGTA6SONGS | 14 | 0.0% |
+| KXREDISTRICTING | 10 | 0.0% |
 
-The aggregate is 9.9%, and the aggregate is the least interesting number here. It is
-an average across products whose real rates run from zero to over half.
+Sample sizes below about 50 are not worth quoting publicly. KXMUSKCHALLENGERS at 62.5% is
+five markets out of eight, which is a coin flip with a decimal point attached.
 
-Spotify chart markets essentially never close on the wrong side, because the outcome
-is nearly determined by the time trading ends. Trump-mention markets are coin flips
-dressed as prices.
+## Finding 4: my own window rotation created 303 duplicates
 
-This is the semantic layer argument in a different domain. "Percentage of markets that
-closed wrong" is a measure that has no single correct value until someone decides what
-population it covers, and that decision belongs in a governed definition rather than
-in whoever wrote the query.
+Rotating `max_close_ts` windows to escape the single-family problem in Finding 2 produced
+overlapping ranges, so 18.9% of the corpus was the same ticker fetched twice.
+
+A row count was never the right check. Deduplicating on ticker is, and the fetch script
+now does it. Two bugs in two days from the same instinct: trusting a count instead of
+looking at what the rows actually were.
