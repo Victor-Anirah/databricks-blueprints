@@ -76,7 +76,7 @@ export default function StoryIntro({ open, onDismiss, span, peakRegion, peakGw, 
           </div>
 
           <h1 className="text-[30px] font-bold leading-[1.15] tracking-tight text-stone-900">
-            What the U.S. power grid actually did this week
+            What the U.S. power grid actually did across 96 real hours
           </h1>
 
           <p className="mt-3 max-w-xl text-[14.5px] leading-relaxed text-stone-600">

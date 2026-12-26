@@ -49,6 +49,20 @@ export default function TopBar({
         </div>
         <div className="ml-1 hidden h-7 w-px bg-slate-200 md:block" />
         <a
+          href="https://victor-anirah.github.io/databricks-blueprints/sec-xbrl/"
+          title="Sprint 2: SEC XBRL Semantic Layer Explorer"
+          className="hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600 transition hover:border-slate-300 hover:bg-white hover:text-[#0C1D33] xl:flex"
+        >
+          <span>SEC XBRL</span>
+        </a>
+        <a
+          href="https://victor-anirah.github.io/databricks-blueprints/market-settlement/"
+          title="Sprint 3: Kalshi Market Settlement Explorer"
+          className="hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600 transition hover:border-slate-300 hover:bg-white hover:text-[#0C1D33] xl:flex"
+        >
+          <span>Market Settlement</span>
+        </a>
+        <a
           href="https://github.com/Victor-Anirah/databricks-blueprints"
           target="_blank"
           rel="noopener noreferrer"
