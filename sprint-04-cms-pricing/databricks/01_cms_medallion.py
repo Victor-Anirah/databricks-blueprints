@@ -13,6 +13,26 @@ spark.sql(f"CREATE SCHEMA IF NOT EXISTS {CATALOG}.{SCHEMA}")
 spark.sql(f"CREATE VOLUME IF NOT EXISTS {CATALOG}.{SCHEMA}.raw_landing")
 
 # COMMAND ----------
+# 0. LAND RAW PUBLIC CMS DATA INTO UNITY CATALOG VOLUME (read-only public API, zero credentials)
+import json, urllib.request
+from pathlib import Path
+
+vol = Path(VOLUME_PATH)
+if not list(vol.glob("cms_provider_pricing_*.jsonl")):
+    api_base = "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data"
+    for p_idx in range(5):
+        url = f"{api_base}?offset={p_idx * 1000}&size=1000"
+        req = urllib.request.Request(url, headers={"User-Agent": "VictorAnirah-DatabricksBlueprints/1.0"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            rows = json.loads(resp.read().decode("utf-8"))
+        (vol / f"cms_provider_pricing_p{p_idx+1:04d}.jsonl").write_text(
+            "\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8"
+        )
+    print("Landed 5,000 real CMS rows into", VOLUME_PATH)
+else:
+    print("Raw CMS JSONL already present in", VOLUME_PATH)
+
+# COMMAND ----------
 # 1. BRONZE: Auto Loader (cloudFiles + availableNow=True) on raw CMS NDJSON
 bronze_schema = StructType([
     StructField("Rndrng_NPI", StringType(), True),

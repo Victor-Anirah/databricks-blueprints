@@ -11,7 +11,31 @@ SCHEMA = "macro_treasury"
 VOLUME_PATH = f"/Volumes/{CATALOG}/{SCHEMA}/raw_landing"
 
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {CATALOG}.{SCHEMA}")
-spark.sql(f"CREATE VOLUME IF NOT EXISTS {CATALOG}/{SCHEMA}.raw_landing")
+spark.sql(f"CREATE VOLUME IF NOT EXISTS {CATALOG}.{SCHEMA}.raw_landing")
+
+# COMMAND ----------
+# 0. LAND RAW PUBLIC NY FED + U.S. TREASURY DATA INTO UNITY CATALOG VOLUME (zero credentials)
+import json, urllib.request
+from pathlib import Path
+
+vol = Path(VOLUME_PATH)
+def _get(u):
+    req = urllib.request.Request(u, headers={"User-Agent": "VictorAnirah-DatabricksBlueprints/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+if not list(vol.glob("nyfed_effr_*.jsonl")):
+    effr = _get("https://markets.newyorkfed.org/api/rates/unsecured/effr/last/500.json")["refRates"]
+    sofr = _get("https://markets.newyorkfed.org/api/rates/secured/sofr/last/500.json")["refRates"]
+    debt = _get("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page[size]=500")["data"]
+    rates = _get("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates?sort=-record_date&page[size]=500")["data"]
+    (vol / "nyfed_effr_live.jsonl").write_text("\n".join(json.dumps(r) for r in effr) + "\n", encoding="utf-8")
+    (vol / "nyfed_sofr_live.jsonl").write_text("\n".join(json.dumps(r) for r in sofr) + "\n", encoding="utf-8")
+    (vol / "treasury_debt_live.jsonl").write_text("\n".join(json.dumps(r) for r in debt) + "\n", encoding="utf-8")
+    (vol / "treasury_avg_rates_live.jsonl").write_text("\n".join(json.dumps(r) for r in rates) + "\n", encoding="utf-8")
+    print(f"Landed NY Fed ({len(effr)} EFFR, {len(sofr)} SOFR) + Treasury ({len(debt)} debt, {len(rates)} avg rates)")
+else:
+    print("Raw macro JSONL already present in", VOLUME_PATH)
 
 # COMMAND ----------
 # 1. BRONZE: Land raw NY Fed (daily EFFR, SOFR) + U.S. Treasury (daily Debt, monthly Avg Interest Rates)
