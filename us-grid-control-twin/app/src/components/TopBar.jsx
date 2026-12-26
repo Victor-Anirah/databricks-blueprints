@@ -63,6 +63,20 @@ export default function TopBar({
           <span>Market Settlement</span>
         </a>
         <a
+          href="https://victor-anirah.github.io/databricks-blueprints/cms-pricing/"
+          title="Sprint 4: CMS Hospital Pricing, one metric across three surfaces"
+          className="hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600 transition hover:border-slate-300 hover:bg-white hover:text-[#0C1D33] xl:flex"
+        >
+          <span>CMS Pricing</span>
+        </a>
+        <a
+          href="https://victor-anirah.github.io/databricks-blueprints/macro-treasury/"
+          title="Sprint 5: Federal Reserve and U.S. Treasury ASOF lakehouse"
+          className="hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600 transition hover:border-slate-300 hover:bg-white hover:text-[#0C1D33] xl:flex"
+        >
+          <span>Macro Treasury</span>
+        </a>
+        <a
           href="https://github.com/Victor-Anirah/databricks-blueprints"
           target="_blank"
           rel="noopener noreferrer"

@@ -131,6 +131,13 @@
       td::before { content: attr(data-label); display: block; font-family: var(--mono); font-size: 10px; text-transform: uppercase; color: var(--ink-muted); }
     }
     footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--ink-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  
+    /* Nine columns do not fit 390px. Without this the browser wraps every
+       cell and each row becomes ~430px tall: measured 2026-12-26, the CMS
+       table alone was 13,416px of a 17,873px page, 16 phone screens of one
+       table. Scroll the table sideways instead, which is what Sprint 3 does. */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .table-wrap > table { min-width: 640px; }
   </style>
 </head>
 <body>
@@ -197,6 +204,7 @@
           <p class="card-sub">Latest 20 live business days showing how every trading day aligns to the latest published Treasury snapshot with zero look-ahead</p>
         </div>
       </div>
+      <div class="table-wrap">
       <table>
         <thead>
           <tr>
@@ -206,6 +214,7 @@
         </thead>
         <tbody id="rows"></tbody>
       </table>
+      </div>
     </section>
 
     <footer>

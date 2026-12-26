@@ -20,6 +20,6 @@ DIVIDE(
     SUM(gold_cms_hospital_pricing[total_medicare_paid_usd])
 )
 
-// Anti-pattern (what naive BI / ad-hoc SQL writes — overstates billed by +189.7%):
+// Anti-pattern (what naive BI / ad-hoc SQL writes, overstates billed by +189.7%):
 Naive Unweighted Avg Billed ($) =
 AVERAGE(gold_cms_hospital_pricing[avg_submitted_charge])

@@ -36,7 +36,7 @@ async function shot(page, name, note) {
   const file = join(OUT, `${name}.png`);
   await page.screenshot({ path: file });
   steps.push({ name, note, file });
-  console.log(`  [shot] ${name} — ${note}`);
+  console.log(`  [shot] ${name}: ${note}`);
 }
 
 /** Click by visible text, reporting honestly when the control cannot be found. */
