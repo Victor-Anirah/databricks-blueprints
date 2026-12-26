@@ -1,0 +1,36 @@
+name: Weekly Kalshi Market Settlement Refresh
+
+on:
+  schedule:
+    - cron: "0 14 * * 0"  # Every Sunday 07:00 AM MT (14:00 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-kalshi:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout databricks-blueprints
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch latest settled Kalshi contracts (public read-only API)
+        run: python sprint-03-market-settlement/scripts/fetch_kalshi.py --pages 10
+
+      - name: Commit fresh landing JSONL if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/kalshi_settled_landing/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(sprint-03): weekly Kalshi settled market refresh ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "No new settled files to commit."
+          fi

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMS Hospital Pricing | One Metric, Three Surfaces (Databricks + Power BI)</title>
+  <meta name="description" content="Why naive AVG(charge) SQL overstates CMS Medicare billed charges by +189.7% ($495.15 vs. $170.89 governed). Reconciled across Databricks Genie, Power BI DAX, and Web App." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #F2EEE6;
+      --card: rgba(255, 255, 255, 0.72);
+      --ink: #1C1917;
+      --ink-muted: #57534E;
+      --navy: #0E2A47;
+      --teal: #0F766E;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --teal-bg: #CCFBF1;
+      --border: rgba(14, 42, 71, 0.12);
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background:
+        radial-gradient(900px 520px at 8% 4%, rgba(14, 42, 71, 0.11), transparent 62%),
+        radial-gradient(760px 480px at 94% 12%, rgba(15, 118, 110, 0.10), transparent 60%),
+        radial-gradient(840px 540px at 78% 72%, rgba(180, 83, 9, 0.08), transparent 62%),
+        linear-gradient(180deg, #F3F6FA 0%, #F8F6F1 52%, #F1F5F9 100%);
+      background-attachment: fixed;
+      color: var(--ink); font-family: var(--sans); line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--navy); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      box-shadow: 0 4px 24px -10px rgba(14, 42, 71, 0.12);
+      position: sticky; top: 0; z-index: 30;
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
+    .nav-links a { color: var(--ink-muted); padding: 6px 12px; border-radius: 999px; transition: background 0.18s ease, color 0.18s ease; }
+    .nav-links a:hover { background: rgba(14, 42, 71, 0.08); color: var(--navy); text-decoration: none; }
+    .nav-links a.active { background: var(--navy); color: #FAF8F4; font-weight: 600; }
+    .nav-links a.pill-sql { border: 1px solid var(--border); background: rgba(255,255,255,0.85); color: var(--navy); font-family: var(--mono); font-size: 12px; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 72px; }
+    .eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
+    h1 { font-family: var(--serif); font-size: clamp(30px, 4.4vw, 48px); line-height: 1.08; font-weight: 600; color: var(--navy); margin: 0 0 14px; max-width: 840px; }
+    .lead { font-size: 15.5px; color: var(--ink-muted); max-width: 780px; margin: 0 0 22px; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill {
+      appearance: none; border: 1px solid var(--border); background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(12px); color: var(--navy); font-family: var(--mono); font-size: 12px;
+      font-weight: 500; padding: 7px 13px; border-radius: 999px; cursor: pointer;
+      transition: all 0.18s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+    .pill:hover { transform: translateY(-1px); border-color: var(--navy); }
+    .pill.active { background: var(--navy); color: #FAF8F4; border-color: var(--navy); }
+    .pill.active::before { background: #F5B942; }
+
+    .drawer {
+      background: rgba(255,255,255,0.82); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.85); border-left: 4px solid var(--navy);
+      border-radius: 14px; padding: 16px 20px; margin-bottom: 28px;
+      box-shadow: 0 10px 30px -14px rgba(14, 42, 71, 0.14);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .drawer-title { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); margin-bottom: 4px; }
+    .drawer-body { font-size: 13.5px; color: var(--ink-muted); max-width: 760px; }
+    .drawer-cta { background: var(--navy); color: #FAF8F4; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+    .drawer-cta:hover { text-decoration: none; opacity: 0.92; }
+
+    .glass-card {
+      background: var(--card); backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 18px; padding: 24px; margin-bottom: 24px;
+      box-shadow: 0 12px 34px -14px rgba(14, 42, 71, 0.12);
+    }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .card-title { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--navy); margin: 0; }
+    .card-sub { font-size: 13px; color: var(--ink-muted); margin: 4px 0 0; }
+
+    .toggle-btn {
+      appearance: none; border: 1px solid var(--teal); background: var(--teal-bg); color: var(--teal);
+      font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 8px 14px;
+      border-radius: 999px; cursor: pointer; transition: all 0.18s ease;
+    }
+    .toggle-btn.naive { border-color: var(--amber); background: var(--amber-bg); color: var(--amber); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .kpi { background: rgba(255,255,255,0.88); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+    .kpi.highlight { border: 2px solid var(--teal); background: rgba(204, 251, 241, 0.28); }
+    .kpi.warn { border: 2px solid var(--amber); background: rgba(254, 243, 199, 0.35); }
+    .kpi-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+    .kpi-val { font-family: var(--mono); font-size: 28px; font-weight: 600; color: var(--navy); margin: 6px 0 4px; }
+    .kpi-note { font-size: 12.5px; color: var(--ink-muted); }
+
+    .parity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+    .parity-box { background: rgba(14, 42, 71, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .parity-head { font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+    .parity-num { font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--navy); }
+    .parity-code { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); margin-top: 6px; overflow-wrap: anywhere; }
+
+    .spec-row { display: grid; grid-template-columns: minmax(150px, 230px) 1fr minmax(120px, 160px); gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(14,42,71,0.08); }
+    .spec-row:last-child { border-bottom: none; }
+    .bar-track { height: 11px; background: var(--surface); border-radius: 4px; overflow: hidden; margin: 3px 0; }
+    .bar-fill { height: 100%; border-radius: 4px; transition: width 0.3s ease; }
+    .bar-fill.teal { background: var(--teal); }
+    .bar-fill.amber { background: var(--amber); }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .search-in { flex: 1 1 220px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: rgba(255,255,255,0.9); font-size: 13px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--ink-muted); text-align: left; padding: 10px 8px; border-bottom: 2px solid var(--border); }
+    td { padding: 10px 8px; border-bottom: 1px solid rgba(14,42,71,0.08); vertical-align: top; }
+    .num { text-align: right; font-family: var(--mono); }
+    .badge-f { display: inline-block; font-family: var(--mono); font-size: 10.5px; padding: 2px 6px; border-radius: 4px; background: var(--amber-bg); color: var(--amber); font-weight: 600; }
+    .badge-o { display: inline-block; font-family: var(--mono); font-size: 10.5px; padding: 2px 6px; border-radius: 4px; background: var(--teal-bg); color: var(--teal); font-weight: 600; }
+
+    @media (max-width: 780px) {
+      .kpi-grid, .parity-grid { grid-template-columns: minmax(0, 1fr); }
+      .spec-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    }
+    @media (max-width: 640px) {
+      table, thead, tbody, tr, td { display: block; width: 100%; }
+      thead { display: none; }
+      tr { background: rgba(255,255,255,0.86); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+      td { border: none; padding: 4px 0; text-align: left !important; }
+      td::before { content: attr(data-label); display: block; font-family: var(--mono); font-size: 10px; text-transform: uppercase; color: var(--ink-muted); }
+    }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--ink-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Databricks Blueprints</div>
+      <nav class="nav-links">
+        <a href="../">U.S. Grid Twin</a>
+        <a href="../sec-xbrl/">SEC XBRL</a>
+        <a href="../market-settlement/">Market Settlement</a>
+        <a href="./" class="active">CMS Pricing</a>
+        <a href="../macro-treasury/">Macro Treasury</a>
+        <a href="https://github.com/Victor-Anirah/databricks-blueprints/tree/main/sprint-04-cms-pricing" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Victor-Anirah/databricks-blueprints/blob/main/sprint-04-cms-pricing/databricks/02_uc_metric_view.sql" target="_blank" rel="noopener" class="pill-sql">UC Metric SQL</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="eyebrow">Sprint 04 · Official CMS Medicare Public API · One Metric, Three Surfaces</div>
+    <h1>$170.89 Governed vs. $495.15 Naive: Why Unweighted AVG() Breaks Healthcare Pricing</h1>
+    <p class="lead">
+      Across 5,000 real CMS Medicare provider-service records covering 1.05M services ($179.7M billed vs. $41.2M paid across 50 states), naive <code>AVG(Avg_Sbmtd_Chrg)</code> overstates average billed charges by <strong>+189.7%</strong>. A single Unity Catalog Metric View and matching Power BI DAX measure reconcile all three surfaces to the exact penny.
+    </p>
+
+    <div class="pills" id="arch-pills">
+      <button class="pill active" data-k="uc">Unity Catalog Metric View</button>
+      <button class="pill" data-k="pbi">Power BI DAX Parity</button>
+      <button class="pill" data-k="delta">Delta Lake + CHECK Constraints</button>
+      <button class="pill" data-k="genie">AI/BI Genie Space</button>
+    </div>
+    <div class="drawer" id="arch-drawer"></div>
+
+    <section class="glass-card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Live Semantic Layer Comparison (CMS Medicare)</h2>
+          <p class="card-sub">Toggle between Governed Ratio-of-Sums (Unity Catalog + Power BI DAX) and Naive Unweighted SQL</p>
+        </div>
+        <button id="mode-toggle" class="toggle-btn">Unity Catalog Metric View: ON (Governed)</button>
+      </div>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="parity-grid">
+        <div class="parity-box">
+          <div class="parity-head">Surface 1 · Databricks AI/BI Genie</div>
+          <div class="parity-num" id="p-genie">$170.89 / $39.16 · 4.36x</div>
+          <div class="parity-code">workspace.cms_pricing.mv_cms_hospital_pricing</div>
+        </div>
+        <div class="parity-box">
+          <div class="parity-head">Surface 2 · Power BI DirectQuery (DAX)</div>
+          <div class="parity-num" id="p-pbi">$170.89 / $39.16 · 4.36x</div>
+          <div class="parity-code">DIVIDE(SUM(total_billed_usd), SUM(total_services))</div>
+        </div>
+        <div class="parity-box">
+          <div class="parity-head">Surface 3 · Public Web Explorer</div>
+          <div class="parity-num" id="p-web">$170.89 / $39.16 · 4.36x</div>
+          <div class="parity-code">Reconciled Gold Delta Table (Exact Penny Parity)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass-card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Where Naive AVG() Distorts Specialty Pricing Most</h2>
+          <p class="card-sub">Amber = Naive unweighted AVG(charge) · Teal = Governed volume-weighted charge (min 25 rows)</p>
+        </div>
+      </div>
+      <div id="spec-bars"></div>
+    </section>
+
+    <section class="glass-card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Highest-Volume Provider &amp; Service Records</h2>
+          <p class="card-sub">Real CMS NPI records showing billed chargemaster vs. actual Medicare payment</p>
+        </div>
+      </div>
+      <div class="controls">
+        <input id="q" class="search-in" type="search" placeholder="Filter by provider, specialty, state, or HCPCS code..." />
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Provider</th><th>Specialty</th><th>State</th><th>Setting</th><th>HCPCS</th>
+            <th class="num">Services</th><th class="num">Avg Billed</th><th class="num">Avg Paid</th><th class="num">Markup</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+
+    <footer>
+      <span>Source: CMS data.cms.gov (Dataset 92396110-2aed-4d63-a6a2-5d6207d46a29) · Public Read-Only API</span>
+      <span id="meta-ts"></span>
+    </footer>
+  </main>
+
+  <script>
+    const ARCH = {
+      uc: {
+        title: 'Unity Catalog Metric View (Ratio-of-Sums Governance)',
+        body: 'Enforces SUM(total_billed_usd) / SUM(total_services) once in YAML so neither BI tools nor Genie AI agents can ever average pre-aggregated provider charges.',
+        cta: 'Open UC Metric SQL',
+        href: 'https://github.com/Victor-Anirah/databricks-blueprints/blob/main/sprint-04-cms-pricing/databricks/02_uc_metric_view.sql'
+      },
+      pbi: {
+        title: 'Power BI DAX Semantic Model Parity',
+        body: 'DirectQuery measures over gold_cms_hospital_pricing use DIVIDE(SUM(...), SUM(...)) to guarantee Power BI reports match Databricks AI/BI Genie and this Web App to the exact penny.',
+        cta: 'View DAX Measures',
+        href: 'https://github.com/Victor-Anirah/databricks-blueprints/blob/main/sprint-04-cms-pricing/databricks/03_powerbi_dax_parity.dax'
+      },
+      delta: {
+        title: 'Delta Lake Medallion + Liquid Clustering + CHECK Constraints',
+        body: 'Auto Loader (cloudFiles + availableNow=True) lands raw CMS NDJSON, deduplicates (NPI, HCPCS, Place_Of_Srvc), clusters by (state, specialty, place_of_service), and enforces 3 Delta CHECK constraints.',
+        cta: 'Open Medallion Notebook',
+        href: 'https://github.com/Victor-Anirah/databricks-blueprints/blob/main/sprint-04-cms-pricing/databricks/01_cms_medallion.py'
+      },
+      genie: {
+        title: 'Databricks AI/BI Genie Natural-Language Governance',
+        body: 'Business users can ask "What is the average Medicare markup by specialty?" in plain English and receive $170.89 / 4.36x instead of the naive $495.15 / 5.63x trap.',
+        cta: 'Read Sprint 4 Findings',
+        href: 'https://github.com/Victor-Anirah/databricks-blueprints/blob/main/sprint-04-cms-pricing/FINDINGS.md'
+      }
+    };
+
+    let DATA = null;
+    let governed = true;
+
+    function renderDrawer(k) {
+      const a = ARCH[k];
+      document.querySelectorAll('.pill').forEach(b => b.classList.toggle('active', b.dataset.k === k));
+      document.getElementById('arch-drawer').innerHTML = `
+        <div><div class="drawer-title">${a.title}</div><div class="drawer-body">${a.body}</div></div>
+        <a class="drawer-cta" href="${a.href}" target="_blank" rel="noopener">${a.cta}</a>
+      `;
+    }
+    document.querySelectorAll('.pill').forEach(b => b.addEventListener('click', () => renderDrawer(b.dataset.k)));
+    renderDrawer('uc');
+
+    function renderKpis() {
+      const s = DATA.summary;
+      const btn = document.getElementById('mode-toggle');
+      btn.textContent = governed ? 'Unity Catalog Metric View: ON (Governed)' : 'Naive SQL Mode: AVG(charge) (Distorted)';
+      btn.classList.toggle('naive', !governed);
+
+      const chrg = governed ? s.governedAvgCharge : s.naiveAvgCharge;
+      const paid = governed ? s.governedAvgPaid : s.naiveAvgPaid;
+      const mk = governed ? s.governedMarkup : s.naiveMarkup;
+      const cls = governed ? 'highlight' : 'warn';
+
+      document.getElementById('kpi-grid').innerHTML = `
+        <div class="kpi ${cls}">
+          <div class="kpi-label">${governed ? 'Governed Avg Billed (Volume-Weighted)' : 'Naive Avg Billed (Unweighted AVG)'}</div>
+          <div class="kpi-val">$${chrg.toFixed(2)}</div>
+          <div class="kpi-note">${governed ? 'Exact SUM(billed)/SUM(services) across 1.05M services' : '+189.7% overstated vs. true $170.89 billed'}</div>
+        </div>
+        <div class="kpi ${cls}">
+          <div class="kpi-label">${governed ? 'Governed Avg Medicare Paid' : 'Naive Avg Medicare Paid'}</div>
+          <div class="kpi-val">$${paid.toFixed(2)}</div>
+          <div class="kpi-note">${governed ? 'Exact $41.18M paid / 1.05M services' : '+124.6% overstated vs. true $39.16 paid'}</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">${governed ? 'Governed Chargemaster Markup' : 'Naive Markup Ratio'}</div>
+          <div class="kpi-val">${mk.toFixed(2)}x</div>
+          <div class="kpi-note">${s.validRows.toLocaleString()} CMS rows · ${s.uniqueProviders} providers · ${s.uniqueStates} states</div>
+        </div>
+      `;
+    }
+
+    function renderSpecs() {
+      const maxVal = Math.max(...DATA.specialties.map(x => Math.max(x.naiveAvgCharge, x.governedAvgCharge)));
+      document.getElementById('spec-bars').innerHTML = DATA.specialties.map(sp => `
+        <div class="spec-row">
+          <div>
+            <div style="font-weight:600;font-size:13.5px;color:var(--navy)">${sp.specialty}</div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--ink-muted)">${sp.rows} rows · ${Math.round(sp.totalServices).toLocaleString()} svcs</div>
+          </div>
+          <div>
+            <div class="bar-track"><div class="bar-fill amber" style="width:${(sp.naiveAvgCharge/maxVal*100).toFixed(1)}%"></div></div>
+            <div class="bar-track"><div class="bar-fill teal" style="width:${(sp.governedAvgCharge/maxVal*100).toFixed(1)}%"></div></div>
+          </div>
+          <div class="num" style="font-size:12px;">
+            <div style="color:var(--amber)">Naive $${sp.naiveAvgCharge.toFixed(0)}</div>
+            <div style="color:var(--teal);font-weight:600">Gov $${sp.governedAvgCharge.toFixed(0)} (${sp.governedMarkup}x)</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderTable() {
+      const q = (document.getElementById('q').value || '').toLowerCase().trim();
+      const rows = DATA.topProviderServices.filter(r =>
+        !q || `${r.provider} ${r.specialty} ${r.state} ${r.hcpcs} ${r.hcpcsDesc}`.toLowerCase().includes(q)
+      );
+      document.getElementById('rows').innerHTML = rows.map(r => `
+        <tr>
+          <td data-label="Provider"><strong>${r.provider}</strong></td>
+          <td data-label="Specialty">${r.specialty}</td>
+          <td data-label="State">${r.state}</td>
+          <td data-label="Setting"><span class="${r.place==='F'?'badge-f':'badge-o'}">${r.place==='F'?'Facility':'Office'}</span></td>
+          <td data-label="HCPCS"><code>${r.hcpcs}</code> <span style="color:var(--ink-muted);font-size:11.5px">${r.hcpcsDesc}</span></td>
+          <td class="num" data-label="Services">${r.services.toLocaleString()}</td>
+          <td class="num" data-label="Avg Billed">$${r.avgCharge.toLocaleString()}</td>
+          <td class="num" data-label="Avg Paid">$${r.avgPaid.toLocaleString()}</td>
+          <td class="num" data-label="Markup"><strong>${r.markup}x</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('mode-toggle').addEventListener('click', () => { governed = !governed; renderKpis(); });
+    document.getElementById('q').addEventListener('input', renderTable);
+
+    fetch('./cms_pricing_data.json').then(r => r.json()).then(d => {
+      DATA = d;
+      document.getElementById('meta-ts').textContent = `Snapshot: ${d.fetchedAtUtc}`;
+      renderKpis();
+      renderSpecs();
+      renderTable();
+    });
+  </script>
+</body>
+</html>

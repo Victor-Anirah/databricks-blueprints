@@ -211,6 +211,18 @@ export default function App() {
               Market Settlement
             </a>
             <a
+              href="../cms-pricing/"
+              className="rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"
+            >
+              CMS Pricing
+            </a>
+            <a
+              href="../macro-treasury/"
+              className="rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"
+            >
+              Macro Treasury
+            </a>
+            <a
               href="https://github.com/Victor-Anirah/databricks-blueprints/tree/main/sec-xbrl-semantic-layer"
               target="_blank"
               rel="noreferrer"
@@ -218,6 +230,14 @@ export default function App() {
             >
               GitHub
               <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="./data/dropped_revenue_filers_cy2026q1.csv"
+              download="dropped_revenue_filers_cy2026q1.csv"
+              className="ml-1 inline-flex items-center gap-1.5 rounded-full border border-[#B45309]/30 bg-[#FEF3C7]/85 px-3 py-1.5 text-[12px] font-semibold text-[#92400E] shadow-sm transition hover:bg-[#B45309] hover:text-white"
+              title="Download all 2,528 U.S. public filers silently dropped by naive us-gaap:Revenues"
+            >
+              Download 2,528 Dropped CSV
             </a>
             <button
               type="button"

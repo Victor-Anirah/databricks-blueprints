@@ -7,6 +7,8 @@ on:
       - "us-grid-control-twin/app/**"
       - "sec-xbrl-semantic-layer/app/**"
       - "sprint-03-market-settlement/app/**"
+      - "sprint-04-cms-pricing/app/**"
+      - "sprint-05-macro-treasury/app/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -45,10 +47,12 @@ jobs:
 
       - name: Assemble combined Pages site
         run: |
-          mkdir -p _site/sec-xbrl _site/market-settlement
+          mkdir -p _site/sec-xbrl _site/market-settlement _site/cms-pricing _site/macro-treasury
           cp -r us-grid-control-twin/app/dist/. _site/
           cp -r sec-xbrl-semantic-layer/app/dist/. _site/sec-xbrl/
           cp -r sprint-03-market-settlement/app/. _site/market-settlement/
+          cp -r sprint-04-cms-pricing/app/. _site/cms-pricing/
+          cp -r sprint-05-macro-treasury/app/. _site/macro-treasury/
           touch _site/.nojekyll
 
       - name: Setup Pages
