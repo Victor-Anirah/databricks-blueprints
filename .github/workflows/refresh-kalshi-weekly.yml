@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
 
       - name: Fetch latest settled Kalshi contracts (public read-only API)
-        run: python sprint-03-market-settlement/scripts/fetch_kalshi.py --pages 10
+        run: python sprint-03-market-settlement/scripts/fetch_kalshi.py --limit 1000
 
       - name: Commit fresh landing JSONL if changed
         run: |
