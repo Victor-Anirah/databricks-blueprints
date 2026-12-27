@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Sprint 4: CMS Medicare Provider & Hospital Pricing Ingestion (Read-Only Public API).
+Sprint 4: CMS Medicare Provider & Practitioner Pricing Ingestion (Read-Only Public API).
 
 Fetches real Medicare provider-service billing & reimbursement records from
 data.cms.gov (zero API key required), lands raw NDJSON in

@@ -1,5 +1,5 @@
 # Databricks notebook source
-# Sprint 4: CMS Medicare Provider & Hospital Pricing Medallion Pipeline
+# Sprint 4: CMS Medicare Provider & Practitioner Pricing Medallion Pipeline
 # Runs on Databricks Free Edition Serverless (Delta + Iceberg/UniForm + CHECK constraints)
 
 from pyspark.sql import functions as F
@@ -122,11 +122,11 @@ gold_df = (
     .mode("overwrite")
     .option("overwriteSchema", "true")
     .clusterBy("state", "specialty", "place_of_service")
-    .saveAsTable(f"{CATALOG}.{SCHEMA}.gold_cms_hospital_pricing")
+    .saveAsTable(f"{CATALOG}.{SCHEMA}.gold_cms_provider_pricing")
 )
 
-spark.sql(f"ALTER TABLE {CATALOG}.{SCHEMA}.gold_cms_hospital_pricing ADD CONSTRAINT chk_services_pos CHECK (total_services > 0)")
-spark.sql(f"ALTER TABLE {CATALOG}.{SCHEMA}.gold_cms_hospital_pricing ADD CONSTRAINT chk_billed_pos CHECK (total_billed_usd > 0)")
-spark.sql(f"ALTER TABLE {CATALOG}.{SCHEMA}.gold_cms_hospital_pricing ADD CONSTRAINT chk_paid_nonneg CHECK (total_medicare_paid_usd >= 0)")
+spark.sql(f"ALTER TABLE {CATALOG}.{SCHEMA}.gold_cms_provider_pricing ADD CONSTRAINT chk_services_pos CHECK (total_services > 0)")
+spark.sql(f"ALTER TABLE {CATALOG}.{SCHEMA}.gold_cms_provider_pricing ADD CONSTRAINT chk_billed_pos CHECK (total_billed_usd > 0)")
+spark.sql(f"ALTER TABLE {CATALOG}.{SCHEMA}.gold_cms_provider_pricing ADD CONSTRAINT chk_paid_nonneg CHECK (total_medicare_paid_usd >= 0)")
 
-print("Sprint 4 Gold rows:", spark.table(f"{CATALOG}.{SCHEMA}.gold_cms_hospital_pricing").count())
+print("Sprint 4 Gold rows:", spark.table(f"{CATALOG}.{SCHEMA}.gold_cms_provider_pricing").count())

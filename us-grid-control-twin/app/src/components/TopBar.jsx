@@ -64,7 +64,7 @@ export default function TopBar({
         </a>
         <a
           href="https://victor-anirah.github.io/databricks-blueprints/cms-pricing/"
-          title="Sprint 4: CMS Hospital Pricing, one metric across three surfaces"
+          title="Sprint 4: CMS Medicare Provider Pricing, one metric across three surfaces"
           className="hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600 transition hover:border-slate-300 hover:bg-white hover:text-[#0C1D33] xl:flex"
         >
           <span>CMS Pricing</span>
