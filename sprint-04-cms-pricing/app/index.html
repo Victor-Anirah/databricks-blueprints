@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230E2A47'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23F6F2EA' font-family='Georgia,serif' font-size='18' font-weight='700'>C</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230E2A47'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23F6F2EA' font-family='Gelasio,Georgia,serif' font-size='18' font-weight='700'>C</text></svg>" />
   <title>CMS Medicare Provider Pricing | One Metric, Three Surfaces (Databricks + Power BI)</title>
   <meta name="description" content="Why naive AVG(charge) SQL overstates CMS Medicare billed charges by +189.7% ($495.15 vs. $170.89 governed). Reconciled across Databricks Genie, Power BI DAX, and Web App." />
   <meta property="og:title" content="Naive AVG() Overstates Medicare Charges by 189.7%" />
@@ -12,12 +12,12 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gelasio:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #FAF8F4;
       --surface: #F2EEE6;
-      --card: rgba(255, 255, 255, 0.72);
+      --card: #FFFFFF;
       --ink: #1C1917;
       --ink-muted: #57534E;
       --navy: #0E2A47;
@@ -25,54 +25,47 @@
       --amber: #B45309;
       --amber-bg: #FEF3C7;
       --teal-bg: #CCFBF1;
-      --border: rgba(14, 42, 71, 0.12);
-      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-      --serif: 'Newsreader', Georgia, serif;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --border: #E3DDD1;
+      --head: 'Gelasio', Georgia, 'Times New Roman', serif;
+      --body: 'Tinos', 'Times New Roman', Georgia, serif;
+      --label: 'Arimo', Arial, Helvetica, sans-serif;
+      --code: 'JetBrains Mono', Consolas, ui-monospace, monospace;
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0; min-height: 100%;
-      background:
-        radial-gradient(900px 520px at 8% 4%, rgba(14, 42, 71, 0.11), transparent 62%),
-        radial-gradient(760px 480px at 94% 12%, rgba(15, 118, 110, 0.10), transparent 60%),
-        radial-gradient(840px 540px at 78% 72%, rgba(180, 83, 9, 0.08), transparent 62%),
-        linear-gradient(180deg, #F3F6FA 0%, #F8F6F1 52%, #F1F5F9 100%);
-      background-attachment: fixed;
-      color: var(--ink); font-family: var(--sans); line-height: 1.55;
+      background: var(--bg);
+      color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.58;
       -webkit-font-smoothing: antialiased;
     }
     a { color: var(--navy); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
     .topbar {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.72);
-      background: rgba(255, 255, 255, 0.68);
-      backdrop-filter: blur(20px) saturate(170%);
-      -webkit-backdrop-filter: blur(20px) saturate(170%);
-      box-shadow: 0 4px 24px -10px rgba(14, 42, 71, 0.12);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
       position: sticky; top: 0; z-index: 30;
     }
     .topbar-inner {
       max-width: 1120px; margin: 0 auto; padding: 12px 20px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
-    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
+    .brand { font-family: var(--label); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--label); font-size: 14.5px; font-weight: 400; }
     .nav-links a { color: var(--ink-muted); padding: 6px 12px; border-radius: 999px; transition: background 0.18s ease, color 0.18s ease; }
     .nav-links a:hover { background: rgba(14, 42, 71, 0.08); color: var(--navy); text-decoration: none; }
     .nav-links a.active { background: var(--navy); color: #FAF8F4; font-weight: 600; }
-    .nav-links a.pill-sql { border: 1px solid var(--border); background: rgba(255,255,255,0.85); color: var(--navy); font-family: var(--mono); font-size: 12px; }
+    .nav-links a.pill-sql { border: 1px solid var(--border); background: rgba(255,255,255,0.85); color: var(--navy); font-family: var(--code); font-size: 13px; }
 
     .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 72px; }
-    .eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
-    h1 { font-family: var(--serif); font-size: clamp(30px, 4.4vw, 48px); line-height: 1.08; font-weight: 600; color: var(--navy); margin: 0 0 14px; max-width: 840px; }
-    .lead { font-size: 15.5px; color: var(--ink-muted); max-width: 780px; margin: 0 0 22px; }
+    .eyebrow { font-family: var(--label); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
+    h1 { font-family: var(--head); font-size: clamp(30px, 3.5vw, 40px); line-height: 1.16; font-weight: 700; color: var(--navy); margin: 0 0 16px; max-width: 900px; }
+    .lead { font-size: 17.5px; line-height: 1.6; color: var(--ink); max-width: 68ch; margin: 0 0 22px; }
 
     .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .pill {
       appearance: none; border: 1px solid var(--border); background: rgba(255,255,255,0.75);
-      backdrop-filter: blur(12px); color: var(--navy); font-family: var(--mono); font-size: 12px;
+      color: var(--navy); font-family: var(--label); font-size: 13.5px;
       font-weight: 500; padding: 7px 13px; border-radius: 999px; cursor: pointer;
       transition: all 0.18s ease; display: inline-flex; align-items: center; gap: 6px;
     }
@@ -88,9 +81,9 @@
       box-shadow: 0 10px 30px -14px rgba(14, 42, 71, 0.14);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
     }
-    .drawer-title { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); margin-bottom: 4px; }
-    .drawer-body { font-size: 13.5px; color: var(--ink-muted); max-width: 760px; }
-    .drawer-cta { background: var(--navy); color: #FAF8F4; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+    .drawer-title { font-family: var(--label); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); margin-bottom: 4px; }
+    .drawer-body { font-size: 15.5px; line-height: 1.55; color: var(--ink); max-width: 68ch; }
+    .drawer-cta { background: var(--navy); color: #FAF8F4; padding: 9px 16px; border-radius: 8px; font-family: var(--label); font-size: 14px; font-weight: 700; white-space: nowrap; }
     .drawer-cta:hover { text-decoration: none; opacity: 0.92; }
 
     .glass-card {
@@ -101,29 +94,29 @@
       box-shadow: 0 12px 34px -14px rgba(14, 42, 71, 0.12);
     }
     .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-    .card-title { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--navy); margin: 0; }
-    .card-sub { font-size: 13px; color: var(--ink-muted); margin: 4px 0 0; }
+    .card-title { font-family: var(--head); font-size: 26px; font-weight: 700; color: var(--navy); margin: 0; }
+    .card-sub { font-size: 15px; color: var(--ink-muted); margin: 5px 0 0; }
 
     .toggle-btn {
       appearance: none; border: 1px solid var(--teal); background: var(--teal-bg); color: var(--teal);
-      font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 8px 14px;
+      font-family: var(--label); font-size: 13.5px; font-weight: 700; padding: 9px 15px;
       border-radius: 999px; cursor: pointer; transition: all 0.18s ease;
     }
     .toggle-btn.naive { border-color: var(--amber); background: var(--amber-bg); color: var(--amber); }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .kpi { background: rgba(255,255,255,0.88); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
     .kpi.highlight { border: 2px solid var(--teal); background: rgba(204, 251, 241, 0.28); }
     .kpi.warn { border: 2px solid var(--amber); background: rgba(254, 243, 199, 0.35); }
-    .kpi-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
-    .kpi-val { font-family: var(--mono); font-size: 28px; font-weight: 600; color: var(--navy); margin: 6px 0 4px; }
-    .kpi-note { font-size: 12.5px; color: var(--ink-muted); }
+    .kpi-label { display: block; min-height: 2.5em; font-family: var(--label); font-size: 13px; font-weight: 700; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+    .kpi-val { font-family: var(--head); font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--navy); margin: 6px 0 4px; }
+    .kpi-note { font-size: 14px; line-height: 1.45; color: var(--ink-muted); }
 
     .parity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
     .parity-box { background: rgba(14, 42, 71, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
-    .parity-head { font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
-    .parity-num { font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--navy); }
-    .parity-code { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); margin-top: 6px; overflow-wrap: anywhere; }
+    .parity-head { font-family: var(--label); font-size: 13px; font-weight: 700; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+    .parity-num { font-family: var(--code); font-size: 18px; font-weight: 500; color: var(--navy); }
+    .parity-code { font-family: var(--code); font-size: 13px; color: var(--ink-muted); margin-top: 6px; overflow-wrap: anywhere; }
 
     .spec-row { display: grid; grid-template-columns: minmax(150px, 230px) 1fr minmax(120px, 160px); gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(14,42,71,0.08); }
     .spec-row:last-child { border-bottom: none; }
@@ -133,16 +126,30 @@
     .bar-fill.amber { background: var(--amber); }
 
     .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .search-in { flex: 1 1 220px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: rgba(255,255,255,0.9); font-size: 13px; }
+    .search-in { flex: 1 1 220px; padding: 10px 13px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font-family: var(--label); font-size: 15px; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--ink-muted); text-align: left; padding: 10px 8px; border-bottom: 2px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th { font-family: var(--label); font-size: 13px; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); text-align: left; padding: 10px 8px; border-bottom: 2px solid var(--border); }
     td { padding: 10px 8px; border-bottom: 1px solid rgba(14,42,71,0.08); vertical-align: top; }
-    .num { text-align: right; font-family: var(--mono); }
-    .badge-f { display: inline-block; font-family: var(--mono); font-size: 10.5px; padding: 2px 6px; border-radius: 4px; background: var(--amber-bg); color: var(--amber); font-weight: 600; }
-    .badge-o { display: inline-block; font-family: var(--mono); font-size: 10.5px; padding: 2px 6px; border-radius: 4px; background: var(--teal-bg); color: var(--teal); font-weight: 600; }
+    .num { text-align: right; font-family: var(--code); font-variant-numeric: tabular-nums; }
+    .badge-f { display: inline-block; font-family: var(--label); font-size: 12.5px; padding: 2px 6px; border-radius: 4px; background: var(--amber-bg); color: var(--amber); font-weight: 600; }
+    .badge-o { display: inline-block; font-family: var(--label); font-size: 12.5px; padding: 2px 6px; border-radius: 4px; background: var(--teal-bg); color: var(--teal); font-weight: 600; }
 
     @media (max-width: 780px) {
+      .topbar-inner { flex-wrap: nowrap; align-items: center; gap: 14px; padding: 10px 16px; }
+      .brand { flex: 0 0 auto; }
+      .nav-links {
+        flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+        -webkit-overflow-scrolling: touch; margin: 0 -16px 0 0; padding: 2px 16px 2px 0;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { white-space: nowrap; flex: 0 0 auto; }
+      .pills {
+        flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+        -webkit-overflow-scrolling: touch; margin-right: -20px; padding-right: 20px;
+      }
+      .pills::-webkit-scrollbar { display: none; }
+      .pill { white-space: nowrap; flex: 0 0 auto; }
       .kpi-grid, .parity-grid { grid-template-columns: minmax(0, 1fr); }
       .spec-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
     }
@@ -151,9 +158,9 @@
       thead { display: none; }
       tr { background: rgba(255,255,255,0.86); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
       td { border: none; padding: 4px 0; text-align: left !important; }
-      td::before { content: attr(data-label); display: block; font-family: var(--mono); font-size: 10px; text-transform: uppercase; color: var(--ink-muted); }
+      td::before { content: attr(data-label); display: block; font-family: var(--label); font-size: 12.5px; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); }
     }
-    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--ink-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); font-family: var(--label); font-size: 14px; color: var(--ink-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
   
   </style>
     <meta property="og:image:alt" content="The CMS Medicare Provider Pricing explorer showing the naive $495.15 average charge beside the service-weighted $170.89 governed figure." />
@@ -334,14 +341,14 @@
       document.getElementById('spec-bars').innerHTML = DATA.specialties.map(sp => `
         <div class="spec-row">
           <div>
-            <div style="font-weight:600;font-size:13.5px;color:var(--navy)">${sp.specialty}</div>
-            <div style="font-family:var(--mono);font-size:11px;color:var(--ink-muted)">${sp.rows} rows · ${Math.round(sp.totalServices).toLocaleString()} svcs</div>
+            <div style="font-weight:700;font-size:15px;color:var(--navy)">${sp.specialty}</div>
+            <div style="font-family:var(--code);font-size:13px;color:var(--ink-muted)">${sp.rows} rows · ${Math.round(sp.totalServices).toLocaleString()} svcs</div>
           </div>
           <div>
             <div class="bar-track"><div class="bar-fill amber" style="width:${(sp.naiveAvgCharge/maxVal*100).toFixed(1)}%"></div></div>
             <div class="bar-track"><div class="bar-fill teal" style="width:${(sp.governedAvgCharge/maxVal*100).toFixed(1)}%"></div></div>
           </div>
-          <div class="num" style="font-size:12px;">
+          <div class="num" style="font-size:14px;">
             <div style="color:var(--amber)">Naive $${sp.naiveAvgCharge.toFixed(0)}</div>
             <div style="color:var(--teal);font-weight:600">Gov $${sp.governedAvgCharge.toFixed(0)} (${sp.governedMarkup}x)</div>
           </div>
@@ -363,7 +370,7 @@
           <td data-label="Specialty">${r.specialty}</td>
           <td data-label="State">${r.state}</td>
           <td data-label="Setting"><span class="${r.place==='F'?'badge-f':'badge-o'}">${r.place==='F'?'Facility':'Office'}</span></td>
-          <td data-label="HCPCS"><code>${r.hcpcs}</code> <span style="color:var(--ink-muted);font-size:11.5px">${r.hcpcsDesc}</span></td>
+          <td data-label="HCPCS"><code>${r.hcpcs}</code> <span style="color:var(--ink-muted);font-size:13.5px">${r.hcpcsDesc}</span></td>
           <td class="num" data-label="Services">${r.services.toLocaleString()}</td>
           <td class="num" data-label="Avg Billed">$${r.avgCharge.toLocaleString()}</td>
           <td class="num" data-label="Avg Paid">$${r.avgPaid.toLocaleString()}</td>
