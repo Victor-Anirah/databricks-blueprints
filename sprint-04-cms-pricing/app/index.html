@@ -245,6 +245,7 @@
         </thead>
         <tbody id="rows"></tbody>
       </table>
+      <div id="table-toggle-wrap" style="margin-top:14px;display:flex;justify-content:center;"></div>
     </section>
 
     <footer>
@@ -345,12 +346,15 @@
       `).join('');
     }
 
+    let showAllRows = false;
     function renderTable() {
       const q = (document.getElementById('q').value || '').toLowerCase().trim();
       const rows = DATA.topProviderServices.filter(r =>
         !q || `${r.provider} ${r.specialty} ${r.state} ${r.hcpcs} ${r.hcpcsDesc}`.toLowerCase().includes(q)
       );
-      document.getElementById('rows').innerHTML = rows.map(r => `
+      const limit = (q || showAllRows) ? rows.length : 10;
+      const visible = rows.slice(0, limit);
+      document.getElementById('rows').innerHTML = visible.map(r => `
         <tr>
           <td data-label="Provider"><strong>${r.provider}</strong></td>
           <td data-label="Specialty">${r.specialty}</td>
@@ -363,6 +367,13 @@
           <td class="num" data-label="Markup"><strong>${r.markup}x</strong></td>
         </tr>
       `).join('');
+      const wrap = document.getElementById('table-toggle-wrap');
+      if (!q && rows.length > 10) {
+        wrap.innerHTML = `<button type="button" class="pill" id="rows-toggle-btn">${showAllRows ? 'Show top 10 rows' : `Show all ${rows.length} rows`}</button>`;
+        document.getElementById('rows-toggle-btn').addEventListener('click', () => { showAllRows = !showAllRows; renderTable(); });
+      } else {
+        wrap.innerHTML = '';
+      }
     }
 
     document.getElementById('mode-toggle').addEventListener('click', () => { governed = !governed; renderKpis(); });

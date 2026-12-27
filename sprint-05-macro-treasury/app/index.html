@@ -208,6 +208,7 @@
         </thead>
         <tbody id="rows"></tbody>
       </table>
+      <div id="table-toggle-wrap" style="margin-top:14px;display:flex;justify-content:center;"></div>
     </section>
 
     <footer>
@@ -325,9 +326,11 @@
       `;
     }
 
+    let showAllRows = false;
     function renderTable() {
       const recent = DATA.series.slice(-20).reverse();
-      document.getElementById('rows').innerHTML = recent.map(r => `
+      const visible = showAllRows ? recent : recent.slice(0, 10);
+      document.getElementById('rows').innerHTML = visible.map(r => `
         <tr>
           <td data-label="Trade Date"><code>${r.date}</code></td>
           <td class="num" data-label="EFFR">${r.effr.toFixed(2)}%</td>
@@ -339,6 +342,11 @@
           <td data-label="Naive Join?"><span class="${r.exactMatch?'pill-ok':'pill-drop'}">${r.exactMatch?'Matched':'DROPPED'}</span></td>
         </tr>
       `).join('');
+      const wrap = document.getElementById('table-toggle-wrap');
+      if (recent.length > 10) {
+        wrap.innerHTML = `<button type="button" class="pill" id="rows-toggle-btn">${showAllRows ? 'Show top 10 days' : `Show all ${recent.length} days`}</button>`;
+        document.getElementById('rows-toggle-btn').addEventListener('click', () => { showAllRows = !showAllRows; renderTable(); });
+      }
     }
 
     document.getElementById('mode-toggle').addEventListener('click', () => { asofOn = !asofOn; renderKpis(); renderChart(); });
