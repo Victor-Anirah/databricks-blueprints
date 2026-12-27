@@ -1,6 +1,6 @@
 {
   "source": "Federal Reserve Bank of New York (EFFR & SOFR) + U.S. Treasury Fiscal Data API (Debt to the Penny & Avg Interest Rates)",
-  "fetchedAtUtc": "2026-12-26T23:07:24Z",
+  "fetchedAtUtc": "2026-12-27T19:00:02Z",
   "summary": {
     "tradingDays": 500,
     "dateStart": "2024-12-26",
