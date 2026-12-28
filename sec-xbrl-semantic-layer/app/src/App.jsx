@@ -186,39 +186,39 @@ export default function App() {
     <div className="min-h-screen text-[#1C1917]">
       {/* Unified Frosted Glass Topbar */}
       <header className="glass-topbar sticky top-0 z-30">
-        <div className="mx-auto max-w-6xl px-5 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="font-mono-ed text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0E2A47]">
+        <div className="mx-auto max-w-6xl px-5 py-3 flex flex-nowrap items-center justify-between gap-4">
+          <div className="font-label-ed shrink-0 text-[13px] sm:text-[14px] font-bold uppercase tracking-[0.08em] text-[#0E2A47]">
             Databricks Blueprints
           </div>
 
-          <nav className="flex flex-wrap items-center gap-1.5 text-[13px] font-medium">
+          <nav className="nav-scroll font-label-ed flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto sm:justify-end text-[15px] font-medium">
             <a
               href="../"
-              className="rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"
+              className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"
             >
               U.S. Grid Twin
             </a>
             <a
               href="./"
-              className="rounded-full bg-[#0E2A47] px-3.5 py-1.5 font-semibold text-[#FAF8F4] shadow-sm"
+              className="shrink-0 whitespace-nowrap rounded-full bg-[#0E2A47] px-3.5 py-1.5 font-semibold text-[#FAF8F4]"
             >
               SEC XBRL Explorer
             </a>
             <a
               href="../market-settlement/"
-              className="rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"
+              className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"
             >
               Market Settlement
             </a>
             <a
               href="../cms-pricing/"
-              className="rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"
+              className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"
             >
               CMS Pricing
             </a>
             <a
               href="../macro-treasury/"
-              className="rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"
+              className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"
             >
               Macro Treasury
             </a>
@@ -226,7 +226,7 @@ export default function App() {
               href="https://github.com/Victor-Anirah/databricks-blueprints/tree/main/sec-xbrl-semantic-layer"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"
             >
               GitHub
               <ExternalLink className="h-3.5 w-3.5" />
@@ -234,7 +234,7 @@ export default function App() {
             <a
               href="./data/dropped_revenue_filers_cy2026q1.csv"
               download="dropped_revenue_filers_cy2026q1.csv"
-              className="ml-1 inline-flex items-center gap-1.5 rounded-full border border-[#B45309]/30 bg-[#FEF3C7]/85 px-3 py-1.5 text-[12px] font-semibold text-[#92400E] shadow-sm transition hover:bg-[#B45309] hover:text-white"
+              className="ml-1 inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-[#B45309]/30 bg-[#FEF3C7] px-3 py-1.5 text-[14px] font-semibold text-[#92400E] transition hover:bg-[#B45309] hover:text-white"
               title="Download all 2,528 U.S. public filers silently dropped by naive us-gaap:Revenues"
             >
               Download 2,528 Dropped CSV
@@ -242,7 +242,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setSqlOpen(true)}
-              className="ml-1 inline-flex items-center gap-1.5 rounded-full border border-[#0E2A47]/20 bg-white/80 px-3.5 py-1.5 text-[12px] font-semibold text-[#0E2A47] shadow-sm transition hover:bg-[#0E2A47] hover:text-white"
+              className="ml-1 inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-[#0E2A47]/20 bg-white px-3.5 py-1.5 text-[14px] font-semibold text-[#0E2A47] transition hover:bg-[#0E2A47] hover:text-white"
             >
               <Database className="h-3.5 w-3.5" />
               UC Metric SQL
@@ -256,7 +256,7 @@ export default function App() {
         <section className="pt-2">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <div className="font-mono-ed text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B45309]">
+              <div className="font-label-ed text-[13px] font-semibold uppercase tracking-[0.12em] text-[#B45309]">
                 Real SEC EDGAR XBRL Data · Period {concept.framePeriod} · Databricks Free Edition
               </div>
               <h1 className="font-serif-ed text-[32px] sm:text-[44px] font-semibold leading-[1.08] tracking-tight text-[#0E2A47] mt-1.5">
@@ -279,7 +279,7 @@ export default function App() {
                     key={cid}
                     type="button"
                     onClick={() => setConceptId(cid)}
-                    className={`rounded-full px-4 py-2 text-[13px] font-semibold transition ${
+                    className={`rounded-full px-4 py-2 text-[15px] font-semibold transition ${
                       active
                         ? 'bg-[#0E2A47] text-white shadow-sm'
                         : 'text-[#44403C] hover:text-[#0E2A47]'
@@ -298,7 +298,7 @@ export default function App() {
           <div className="glass-subbar flex flex-wrap items-center justify-between gap-4 border-b border-[#0E2A47]/10 px-5 py-3.5">
             <div className="flex items-center gap-2.5">
               <Layers className="h-4 w-4 text-[#0E2A47]" />
-              <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#141413]">
+              <span className="text-[14px] font-bold uppercase tracking-[0.1em] text-[#141413]">
                 Live Semantic Layer Comparison ({concept.label})
               </span>
             </div>
@@ -306,7 +306,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleToggleSemantic}
-              className={`inline-flex items-center gap-2 border px-3.5 py-1.5 text-[12px] font-semibold transition ${
+              className={`inline-flex items-center gap-2 border px-3.5 py-1.5 text-[14px] font-semibold transition ${
                 semanticOn
                   ? 'border-[#0F4C3A] bg-[#ECFDF5] text-[#0F4C3A]'
                   : 'border-[#9A3412] bg-[#FEF2F2] text-[#9A3412]'
@@ -334,7 +334,7 @@ export default function App() {
             <div className="flex flex-wrap items-baseline justify-between gap-6">
               <div>
                 <div
-                  className={`font-mono-ed text-[11px] font-semibold uppercase tracking-[0.12em] ${
+                  className={`font-label-ed text-[13px] font-semibold uppercase tracking-[0.12em] ${
                     queryMode === 'governed' ? 'text-[#93C5FD]' : 'text-[#9A3412]'
                   }`}
                 >
@@ -343,11 +343,11 @@ export default function App() {
                   {queryMode === 'union' && 'Unreconciled Multi-Tag Answer (WHERE tag IN (...) WITHOUT DEDUP)'}
                 </div>
                 <div className="mt-1 flex flex-wrap items-baseline gap-4">
-                  <span className="font-mono-ed text-[42px] sm:text-[52px] font-bold leading-none tracking-tight">
+                  <span className="font-serif-ed text-[42px] sm:text-[52px] font-bold leading-none tracking-tight">
                     {fmtUsd(activeTotalUsd)}
                   </span>
                   <span
-                    className={`font-mono-ed text-[16px] font-medium ${
+                    className={`font-label-ed text-[16px] font-medium ${
                       queryMode === 'governed' ? 'text-[#CBD5E1]' : 'text-[#57534E]'
                     }`}
                   >
@@ -356,7 +356,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="max-w-md text-[13.5px] leading-snug">
+              <div className="max-w-md text-[15px] leading-snug">
                 {queryMode === 'governed' && (
                   <p className="text-[#E2E8F0]">
                     Every filer is counted exactly once using deterministic tag priority in{' '}
@@ -365,17 +365,17 @@ export default function App() {
                 )}
                 {queryMode === 'naive' && (
                   <p className="text-[#7F1D1D] font-medium">
-                    Silently misses <span className="font-mono-ed font-bold">{s.missedFilerCount.toLocaleString()}</span>{' '}
+                    Silently misses <span className="font-bold">{s.missedFilerCount.toLocaleString()}</span>{' '}
                     filers ({s.missedFilerPct}%) and{' '}
-                    <span className="font-mono-ed font-bold">{fmtUsdExactBn(s.missedUsd)}</span> ({s.missedUsdPct}% of the market).
+                    <span className="font-bold">{fmtUsdExactBn(s.missedUsd)}</span> ({s.missedUsdPct}% of the market).
                   </p>
                 )}
                 {queryMode === 'union' && (
                   <p className="text-[#7F1D1D] font-medium">
                     Naive <span className="font-mono-ed">WHERE tag IN (...)</span> sums across nested and competing tags, double-counting{' '}
-                    <span className="font-mono-ed font-bold">{s.multiTagFilers.toLocaleString()}</span>{' '}
+                    <span className="font-bold">{s.multiTagFilers.toLocaleString()}</span>{' '}
                     multi-tag filers ({s.multiTagPct}%) by{' '}
-                    <span className="font-mono-ed font-bold">+{fmtUsdExactBn(s.overcountUsd)}</span> (+{s.overcountUsdPct}%).
+                    <span className="font-bold">+{fmtUsdExactBn(s.overcountUsd)}</span> (+{s.overcountUsdPct}%).
                   </p>
                 )}
               </div>
@@ -392,18 +392,18 @@ export default function App() {
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#9A3412]">
+                <span className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#9A3412]">
                   1. Naive Single Tag (Under-Count)
                 </span>
                 <AlertTriangle className="h-4 w-4 text-[#B91C1C]" />
               </div>
-              <div className="font-mono-ed text-[28px] font-bold text-[#141413] mt-2">
+              <div className="font-serif-ed text-[28px] font-bold text-[#141413] mt-2">
                 {fmtUsdExactBn(s.naiveTotalUsd)}
               </div>
-              <div className="font-mono-ed text-[12px] text-[#9A3412] font-semibold mt-1">
+              <div className="font-label-ed text-[14px] text-[#9A3412] font-semibold mt-1">
                 -{fmtUsdExactBn(s.missedUsd)} missed (-{s.missedUsdPct}%)
               </div>
-              <p className="text-[12px] text-[#57534E] mt-2 leading-snug">
+              <p className="text-[14px] text-[#57534E] mt-2 leading-snug">
                 Queries <span className="font-mono-ed">{shortTag(concept.naiveTag)}</span> alone. Drops{' '}
                 {s.missedFilerCount.toLocaleString()} of {s.totalUniqueFilers.toLocaleString()} filers ({s.missedFilerPct}%).
               </p>
@@ -417,18 +417,18 @@ export default function App() {
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#0F4C3A]">
+                <span className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#0F4C3A]">
                   2. Governed Metric View (Exact)
                 </span>
                 <CheckCircle2 className="h-4 w-4 text-[#0F4C3A]" />
               </div>
-              <div className="font-mono-ed text-[28px] font-bold text-[#141413] mt-2">
+              <div className="font-serif-ed text-[28px] font-bold text-[#141413] mt-2">
                 {fmtUsdExactBn(s.reconciledTotalUsd)}
               </div>
-              <div className="font-mono-ed text-[12px] text-[#0F4C3A] font-semibold mt-1">
+              <div className="font-label-ed text-[14px] text-[#0F4C3A] font-semibold mt-1">
                 {s.totalUniqueFilers.toLocaleString()} unique filers · {s.distinctActiveTags} active tags
               </div>
-              <p className="text-[12px] text-[#57534E] mt-2 leading-snug">
+              <p className="text-[14px] text-[#57534E] mt-2 leading-snug">
                 Deduplicates on newest <span className="font-mono-ed">_source_file</span> and resolves one governed primary tag per filer.
               </p>
             </button>
@@ -441,18 +441,18 @@ export default function App() {
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#9A3412]">
+                <span className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#9A3412]">
                   3. Unreconciled Multi-Tag (Over-Count)
                 </span>
                 <AlertTriangle className="h-4 w-4 text-[#B91C1C]" />
               </div>
-              <div className="font-mono-ed text-[28px] font-bold text-[#141413] mt-2">
+              <div className="font-serif-ed text-[28px] font-bold text-[#141413] mt-2">
                 {fmtUsdExactBn(s.unreconciledUnionUsd)}
               </div>
-              <div className="font-mono-ed text-[12px] text-[#9A3412] font-semibold mt-1">
+              <div className="font-label-ed text-[14px] text-[#9A3412] font-semibold mt-1">
                 +{fmtUsdExactBn(s.overcountUsd)} nested/overlap (+{s.overcountUsdPct}%)
               </div>
-              <p className="text-[12px] text-[#57534E] mt-2 leading-snug">
+              <p className="text-[14px] text-[#57534E] mt-2 leading-snug">
                 Naive <span className="font-mono-ed">WHERE tag IN (...)</span> sum double-counts nested tags across{' '}
                 {s.multiTagFilers.toLocaleString()} filers ({s.multiTagPct}%). Some tags (like restricted cash supersets) are nested by design.
               </p>
@@ -467,11 +467,11 @@ export default function App() {
               <h3 className="font-serif-ed text-[22px] font-semibold text-[#141413]">
                 How {s.totalUniqueFilers.toLocaleString()} filers split across {s.distinctActiveTags} active US-GAAP tags
               </h3>
-              <p className="text-[12.5px] text-[#57534E]">
+              <p className="text-[14px] text-[#57534E]">
                 Sorted by reconciled primary filer count. Raw count includes filers that reported multiple competing tags in {concept.framePeriod}.
               </p>
             </div>
-            <span className="font-mono-ed text-[11px] text-[#6B655B]">
+            <span className="font-label-ed text-[13px] text-[#6B655B]">
               Source: SEC EDGAR Frames API ({concept.framePeriod})
             </span>
           </div>
@@ -486,16 +486,16 @@ export default function App() {
               >
                 <div className="lg:col-span-5 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-mono-ed text-[12.5px] font-semibold text-[#141413] break-all">
+                    <span className="font-mono-ed text-[14px] font-semibold text-[#141413] break-all">
                       {t.tag}
                     </span>
                     {t.isNaiveTag && (
-                      <span className="font-mono-ed text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/40">
+                      <span className="font-label-ed text-[12.5px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/40">
                         Naive Benchmark
                       </span>
                     )}
                   </div>
-                  <div className="text-[11.5px] text-[#78716C] truncate mt-0.5">{t.label}</div>
+                  <div className="text-[13px] text-[#78716C] truncate mt-0.5">{t.label}</div>
                 </div>
 
                 <div className="lg:col-span-3">
@@ -511,25 +511,25 @@ export default function App() {
                 </div>
 
                 <div className="lg:col-span-2 text-right font-mono-ed">
-                  <div className="text-[13.5px] font-semibold text-[#141413]">
+                  <div className="text-[15px] font-semibold text-[#141413]">
                     {t.reconciledFilerCount.toLocaleString()} filers
                   </div>
-                  <div className="text-[11px] text-[#78716C]">
+                  <div className="text-[13px] text-[#78716C]">
                     {t.filerSharePct.toFixed(1)}% ({t.rawFilerCount.toLocaleString()} raw)
                   </div>
                 </div>
 
                 <div className="lg:col-span-2 text-right font-mono-ed">
-                  <div className="text-[13.5px] font-semibold text-[#141413]">
+                  <div className="text-[15px] font-semibold text-[#141413]">
                     {fmtUsdExactBn(t.reconciledTotalUsd)}
                   </div>
-                  <div className="text-[11px] text-[#78716C]">{t.dollarSharePct.toFixed(1)}% of total</div>
+                  <div className="text-[13px] text-[#78716C]">{t.dollarSharePct.toFixed(1)}% of total</div>
                 </div>
               </div>
             ))}
           </div>
           {conceptId === 'capex' && (
-            <div className="border-t border-[#E5E0D5] bg-[#FAF8F4] px-5 py-2.5 text-[11.5px] text-[#57534E]">
+            <div className="border-t border-[#E5E0D5] bg-[#FAF8F4] px-5 py-2.5 text-[13px] text-[#57534E]">
               Accounting note: <span className="font-mono-ed">CapitalExpendituresIncurredButNotYetPaid</span> is
               deliberately excluded because it is a non-cash supplemental accrual, not a cash investing outflow.
             </div>
@@ -544,7 +544,7 @@ export default function App() {
                 <h3 className="font-serif-ed text-[21px] font-semibold text-[#141413]">
                   Inspect Real Public Filers
                 </h3>
-                <div className="flex border border-[#C8C0B2] bg-white p-0.5 text-[11.5px] font-semibold">
+                <div className="flex border border-[#C8C0B2] bg-white p-0.5 text-[13px] font-semibold">
                   {[
                     { id: 'missed', label: 'Missed by Naive' },
                     { id: 'multi', label: 'Multi-Tag (2+)' },
@@ -573,7 +573,7 @@ export default function App() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search entity name, CIK, or US-GAAP tag..."
-                  className="w-full border border-[#C8C0B2] bg-white py-2 pl-9 pr-3 text-[13px] text-[#141413] outline-none focus:border-[#0E2A47]"
+                  className="w-full border border-[#C8C0B2] bg-white py-2 pl-9 pr-3 text-[15px] text-[#141413] outline-none focus:border-[#0E2A47]"
                 />
               </div>
             </div>
@@ -591,9 +591,9 @@ export default function App() {
                     }`}
                   >
                     <div className="min-w-0">
-                      <div className="text-[13.5px] font-semibold truncate">{f.entity}</div>
+                      <div className="text-[15px] font-semibold truncate">{f.entity}</div>
                       <div
-                        className={`font-mono-ed text-[11px] truncate mt-0.5 ${
+                        className={`font-label-ed text-[13px] truncate mt-0.5 ${
                           active ? 'text-[#CBD5E1]' : 'text-[#78716C]'
                         }`}
                       >
@@ -607,7 +607,7 @@ export default function App() {
                       <div className="flex items-center justify-end gap-1.5 mt-0.5">
                         {!f.inNaive && (
                           <span
-                            className={`font-mono-ed text-[10px] font-bold uppercase px-1.5 py-0.5 ${
+                            className={`font-label-ed text-[12.5px] font-bold uppercase px-1.5 py-0.5 ${
                               active ? 'bg-[#9A3412] text-white' : 'bg-[#FEF2F2] text-[#9A3412]'
                             }`}
                           >
@@ -616,7 +616,7 @@ export default function App() {
                         )}
                         {f.tagCount > 1 && (
                           <span
-                            className={`font-mono-ed text-[10px] font-bold uppercase px-1.5 py-0.5 ${
+                            className={`font-label-ed text-[12.5px] font-bold uppercase px-1.5 py-0.5 ${
                               active ? 'bg-white/20 text-white' : 'bg-[#EFF6FF] text-[#1E40AF]'
                             }`}
                           >
@@ -629,7 +629,7 @@ export default function App() {
                 );
               })}
               {filteredFilers.length === 0 && (
-                <div className="p-8 text-center text-[13px] text-[#78716C]">
+                <div className="p-8 text-center text-[15px] text-[#78716C]">
                   No filers match that filter.
                 </div>
               )}
@@ -639,7 +639,7 @@ export default function App() {
           {/* Selected Filer Detail Card */}
           <div className="lg:col-span-5 glass-card rounded-2xl overflow-hidden">
             <div className="border-b border-[#E5E0D5] glass-subbar px-5 py-3.5">
-              <div className="font-mono-ed text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6B655B]">
+              <div className="font-label-ed text-[13px] font-semibold uppercase tracking-[0.1em] text-[#6B655B]">
                 Filer Tag Audit ({concept.framePeriod})
               </div>
             </div>
@@ -649,7 +649,7 @@ export default function App() {
                   <h4 className="font-serif-ed text-[24px] font-semibold leading-tight text-[#141413]">
                     {selectedFiler.entity}
                   </h4>
-                  <div className="font-mono-ed text-[12px] text-[#78716C] mt-1">
+                  <div className="font-label-ed text-[14px] text-[#78716C] mt-1">
                     CIK {selectedFiler.cik}
                     {selectedFiler.loc && selectedFiler.loc !== '-' ? ` · ${selectedFiler.loc}` : ''}
                   </div>
@@ -657,11 +657,11 @@ export default function App() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="border border-[#E5E0D5] bg-[#FAF8F4] p-3">
-                    <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#78716C]">
+                    <div className="text-[12.5px] font-bold uppercase tracking-wider text-[#78716C]">
                       Naive Single Tag
                     </div>
                     <div
-                      className={`font-mono-ed text-[20px] font-bold mt-1 ${
+                      className={`font-serif-ed text-[20px] font-bold mt-1 ${
                         selectedFiler.inNaive ? 'text-[#141413]' : 'text-[#B91C1C]'
                       }`}
                     >
@@ -669,17 +669,17 @@ export default function App() {
                     </div>
                   </div>
                   <div className="border border-[#0F4C3A]/30 bg-[#ECFDF5]/60 p-3">
-                    <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#0F4C3A]">
+                    <div className="text-[12.5px] font-bold uppercase tracking-wider text-[#0F4C3A]">
                       Governed Metric View
                     </div>
-                    <div className="font-mono-ed text-[20px] font-bold text-[#0F4C3A] mt-1">
+                    <div className="font-serif-ed text-[20px] font-bold text-[#0F4C3A] mt-1">
                       {fmtUsd(selectedFiler.reconciledUsd)}
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#6B655B] mb-2">
+                  <div className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#6B655B] mb-2">
                     Actual US-GAAP Tags Filed ({selectedFiler.tagCount})
                   </div>
                   <div className="space-y-2">
@@ -693,14 +693,14 @@ export default function App() {
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono-ed text-[11px] font-bold uppercase tracking-wider text-[#0E2A47]">
+                          <span className="font-label-ed text-[13px] font-bold uppercase tracking-wider text-[#0E2A47]">
                             {idx === 0 ? 'Selected Primary Rule' : 'Secondary Overlap Tag'}
                           </span>
-                          <span className="font-mono-ed text-[13px] font-bold text-[#141413]">
+                          <span className="font-mono-ed text-[15px] font-bold text-[#141413]">
                             {fmtUsd(t.usd)}
                           </span>
                         </div>
-                        <div className="font-mono-ed text-[11.5px] text-[#44403C] break-all mt-1">
+                        <div className="font-mono-ed text-[13px] text-[#44403C] break-all mt-1">
                           us-gaap:{t.tag}
                         </div>
                       </div>
@@ -708,7 +708,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <p className="text-[12px] text-[#57534E] leading-relaxed border-t border-[#ECE7DD] pt-3">
+                <p className="text-[14px] text-[#57534E] leading-relaxed border-t border-[#ECE7DD] pt-3">
                   {selectedFiler.inNaive
                     ? selectedFiler.tagCount > 1
                       ? 'This filer reported both the naive tag and an additional US-GAAP tag. An unreconciled multi-tag SUM would double-count this company.'
@@ -722,12 +722,12 @@ export default function App() {
       </main>
 
       <footer className="border-t border-[#D8D1C4] glass-subbar mt-12">
-        <div className="mx-auto max-w-6xl px-5 py-5 flex flex-wrap items-center justify-between gap-3 text-[12px] text-[#57534E]">
+        <div className="mx-auto max-w-6xl px-5 py-5 flex flex-wrap items-center justify-between gap-3 text-[14px] text-[#57534E]">
           <div>
-            Data: {bundle.source} · Window: <span className="font-mono-ed">{bundle.period}</span> ·{' '}
+            Data: {bundle.source} · Window: <span className="font-label-ed">{bundle.period}</span> ·{' '}
             {bundle.manifestFileCount} raw XBRL frame files reconciled in Databricks Free Edition.
           </div>
-          <div className="font-mono-ed">Victor Anirah · github.com/Victor-Anirah/databricks-blueprints</div>
+          <div className="font-label-ed">Victor Anirah · github.com/Victor-Anirah/databricks-blueprints</div>
         </div>
       </footer>
 
@@ -748,7 +748,7 @@ export default function App() {
                   <h3 className="font-serif-ed text-[20px] font-semibold text-[#141413]">
                     Unity Catalog Metric View
                   </h3>
-                  <div className="font-mono-ed text-[11.5px] text-[#6B655B]">
+                  <div className="font-label-ed text-[13px] text-[#6B655B]">
                     workspace.sec_xbrl.mv_sec_financial_metrics
                   </div>
                 </div>
@@ -765,19 +765,19 @@ export default function App() {
 
             <div className="p-6 flex-1 overflow-y-auto space-y-4">
               <div className="flex items-center justify-between">
-                <span className="font-mono-ed text-[12px] text-[#57534E]">
+                <span className="font-label-ed text-[14px] text-[#57534E]">
                   databricks/02_uc_metric_view.sql
                 </span>
                 <button
                   type="button"
                   onClick={handleCopySql}
-                  className="inline-flex items-center gap-1.5 border border-[#C8C0B2] px-3 py-1 text-[12px] font-semibold text-[#141413] hover:border-[#141413]"
+                  className="inline-flex items-center gap-1.5 border border-[#C8C0B2] px-3 py-1 text-[14px] font-semibold text-[#141413] hover:border-[#141413]"
                 >
                   {copied ? <Check className="h-3.5 w-3.5 text-[#0F4C3A]" /> : <Copy className="h-3.5 w-3.5" />}
                   {copied ? 'Copied' : 'Copy SQL'}
                 </button>
               </div>
-              <pre className="bg-[#141413] text-[#F6F2EA] p-5 text-[12px] leading-relaxed font-mono-ed overflow-x-auto">
+              <pre className="bg-[#141413] text-[#F6F2EA] p-5 text-[14px] leading-relaxed font-mono-ed overflow-x-auto">
                 {UC_SQL}
               </pre>
             </div>
