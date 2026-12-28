@@ -28,9 +28,13 @@
     html, body {
       margin: 0; padding: 0; min-height: 100%;
       background: var(--bg);
-      color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.58;
+      color: var(--ink); font-family: var(--body); line-height: 1.58;
       -webkit-font-smoothing: antialiased;
     }
+    /* rem base stays 16px so this page's spacing matches the SEC app;
+       17px is the reading size and belongs on body. */
+    html { font-size: 16px; }
+    body { font-size: 17px; }
     a { color: var(--navy); text-decoration: none; }
     a:hover { text-decoration: underline; }
 

@@ -113,7 +113,7 @@ page, change all four, and re-run the audit scripts below.
 |---|---|
 | page background | `#FAF8F4` |
 | container | `max-width: 1120px`, `padding: 0 20px` |
-| rem base | `16px` (the SEC app is Tailwind: a 17px root made every gap there 6% wider) |
+| rem base | `16px` on `html`, with `17px` on `body` as the reading size. All four. A 17px root silently scales rem-based spacing and type: it made the SEC app 6% wider than the rest, and 03 had three rem font sizes riding on it. |
 | body | Tinos 17px / 1.58 |
 | h1 | Gelasio `clamp(30px, 3.5vw, 40px)` / 700, line-height 1.16, max-width 900px |
 | eyebrow | Arimo 13px / 700, uppercase, tracking 0.1em, `#B45309` |
