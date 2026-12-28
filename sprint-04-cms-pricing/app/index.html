@@ -50,12 +50,12 @@
       max-width: 1120px; margin: 0 auto; padding: 12px 20px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand { font-family: var(--label); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
+    .brand { font-family: var(--label); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
     .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--label); font-size: 14.5px; font-weight: 400; }
     .nav-links a { color: var(--ink-muted); padding: 6px 12px; border-radius: 999px; transition: background 0.18s ease, color 0.18s ease; }
     .nav-links a:hover { background: rgba(14, 42, 71, 0.08); color: var(--navy); text-decoration: none; }
     .nav-links a.active { background: var(--navy); color: #FAF8F4; font-weight: 600; }
-    .nav-links a.pill-sql { border: 1px solid var(--border); background: rgba(255,255,255,0.85); color: var(--navy); font-family: var(--code); font-size: 13px; }
+    .nav-links a.pill-sql { border: 1px solid var(--border); background: #FFFFFF; color: var(--navy); font-family: var(--code); font-size: 13px; }
 
     .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 72px; }
     .eyebrow { font-family: var(--label); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
@@ -64,7 +64,7 @@
 
     .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .pill {
-      appearance: none; border: 1px solid var(--border); background: rgba(255,255,255,0.75);
+      appearance: none; border: 1px solid var(--border); background: #FFFFFF;
       color: var(--navy); font-family: var(--label); font-size: 13.5px;
       font-weight: 500; padding: 7px 13px; border-radius: 999px; cursor: pointer;
       transition: all 0.18s ease; display: inline-flex; align-items: center; gap: 6px;
@@ -75,23 +75,21 @@
     .pill.active::before { background: #F5B942; }
 
     .drawer {
-      background: rgba(255,255,255,0.82); backdrop-filter: blur(18px);
-      border: 1px solid rgba(255,255,255,0.85); border-left: 4px solid var(--navy);
-      border-radius: 14px; padding: 16px 20px; margin-bottom: 28px;
-      box-shadow: 0 10px 30px -14px rgba(14, 42, 71, 0.14);
+      background: #FFFFFF;
+      border: 1px solid var(--border); border-left: 4px solid var(--navy);
+      border-radius: 4px; padding: 16px 20px; margin-bottom: 28px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
     }
     .drawer-title { font-family: var(--label); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); margin-bottom: 4px; }
     .drawer-body { font-size: 15.5px; line-height: 1.55; color: var(--ink); max-width: 68ch; }
-    .drawer-cta { background: var(--navy); color: #FAF8F4; padding: 9px 16px; border-radius: 8px; font-family: var(--label); font-size: 14px; font-weight: 700; white-space: nowrap; }
+    .drawer-cta { background: var(--navy); color: #FAF8F4; padding: 9px 16px; border-radius: 4px; font-family: var(--label); font-size: 14px; font-weight: 700; white-space: nowrap; }
     .drawer-cta:hover { text-decoration: none; opacity: 0.92; }
 
     .glass-card {
-      background: var(--card); backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 18px; padding: 24px; margin-bottom: 24px;
-      box-shadow: 0 12px 34px -14px rgba(14, 42, 71, 0.12);
+      background: var(--card);
+     
+      border: 1px solid var(--border);
+      border-radius: 4px; padding: 24px; margin-bottom: 24px;
     }
     .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
     .card-title { font-family: var(--head); font-size: 26px; font-weight: 700; color: var(--navy); margin: 0; }
@@ -105,15 +103,15 @@
     .toggle-btn.naive { border-color: var(--amber); background: var(--amber-bg); color: var(--amber); }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 16px 18px; }
     .kpi.highlight { border: 2px solid var(--teal); background: rgba(204, 251, 241, 0.28); }
     .kpi.warn { border: 2px solid var(--amber); background: rgba(254, 243, 199, 0.35); }
     .kpi-label { display: block; min-height: 2.5em; font-family: var(--label); font-size: 13px; font-weight: 700; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
-    .kpi-val { font-family: var(--head); font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--navy); margin: 6px 0 4px; }
+    .kpi-val { font-family: var(--head); font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--navy); margin: 6px 0 4px; }
     .kpi-note { font-size: 14px; line-height: 1.45; color: var(--ink-muted); }
 
     .parity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
-    .parity-box { background: rgba(14, 42, 71, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .parity-box { background: rgba(14, 42, 71, 0.04); border: 1px solid var(--border); border-radius: 4px; padding: 14px 16px; }
     .parity-head { font-family: var(--label); font-size: 13px; font-weight: 700; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
     .parity-num { font-family: var(--code); font-size: 18px; font-weight: 500; color: var(--navy); }
     .parity-code { font-family: var(--code); font-size: 13px; color: var(--ink-muted); margin-top: 6px; overflow-wrap: anywhere; }
@@ -126,7 +124,7 @@
     .bar-fill.amber { background: var(--amber); }
 
     .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .search-in { flex: 1 1 220px; padding: 10px 13px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font-family: var(--label); font-size: 15px; }
+    .search-in { flex: 1 1 220px; padding: 10px 13px; border: 1px solid var(--border); border-radius: 4px; background: #fff; font-family: var(--label); font-size: 15px; }
 
     table { width: 100%; border-collapse: collapse; font-size: 15px; }
     th { font-family: var(--label); font-size: 13px; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); text-align: left; padding: 10px 8px; border-bottom: 2px solid var(--border); }
@@ -156,13 +154,28 @@
     @media (max-width: 640px) {
       table, thead, tbody, tr, td { display: block; width: 100%; }
       thead { display: none; }
-      tr { background: rgba(255,255,255,0.86); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+      tr { background: #FFFFFF; border: 1px solid var(--border); border-radius: 4px; padding: 12px; margin-bottom: 10px; }
       td { border: none; padding: 4px 0; text-align: left !important; }
       td::before { content: attr(data-label); display: block; font-family: var(--label); font-size: 12.5px; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); }
     }
     footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); font-family: var(--label); font-size: 14px; color: var(--ink-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
   
-    code { font-family: var(--code); font-size: 0.88em; overflow-wrap: anywhere; word-break: break-word; }
+    code { font-family: var(--code); font-size: max(12.5px, 0.88em); overflow-wrap: anywhere; word-break: break-word; }
+
+    /* One nav row at every width. At 14.5px the links plus the brand overflow
+       1120px, and flex-wrap put the nav on a second row, making this header
+       90px against 60px on the other pages. Scroll instead of wrap. */
+    .topbar-inner { flex-wrap: nowrap; }
+    .brand { flex: 0 0 auto; }
+    .nav-links {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      min-width: 0;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { white-space: nowrap; flex: 0 0 auto; }
   </style>
     <meta property="og:image:alt" content="The CMS Medicare Provider Pricing explorer showing the naive $495.15 average charge beside the service-weighted $170.89 governed figure." />
     <meta name="twitter:card" content="summary_large_image" />

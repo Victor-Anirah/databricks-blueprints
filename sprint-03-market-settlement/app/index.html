@@ -49,9 +49,8 @@
     a:hover { text-decoration: underline; }
 
     .topbar {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.72);
-      background: rgba(255, 255, 255, 0.66);
-      box-shadow: 0 4px 24px -10px rgba(14, 42, 71, 0.12);
+      border-bottom: 1px solid var(--border);
+      background: #FFFFFF;
       position: sticky;
       top: 0;
       z-index: 30;
@@ -69,18 +68,19 @@
     .brand {
       font-family: var(--label);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--navy);
     }
     .nav-links {
+      font-family: var(--label);
+      font-size: 14.5px;
+      font-weight: 400;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
-      font-weight: 500;
     }
     .nav-links a {
       color: var(--ink-muted);
@@ -97,7 +97,6 @@
       background: var(--navy);
       color: #FAF8F4;
       font-weight: 600;
-      box-shadow: 0 4px 12px -4px rgba(14, 42, 71, 0.4);
     }
 
     .container {
@@ -109,8 +108,8 @@
     .kicker {
       font-family: var(--label);
       font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--amber);
       margin-bottom: 10px;
@@ -129,8 +128,8 @@
     .subtitle {
       font-size: 17.5px;
       line-height: 1.6;
-      color: var(--ink-muted);
-      max-width: 760px;
+      color: var(--ink);
+      max-width: 68ch;
       margin: 0 0 22px;
     }
 
@@ -147,26 +146,23 @@
       padding: 7px 13px;
       border-radius: 999px;
       border: 1px solid rgba(14, 42, 71, 0.16);
-      background: rgba(255, 255, 255, 0.72);
+      background: #FFFFFF;
       color: var(--navy);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 4px 12px -6px rgba(14, 42, 71, 0.18);
       transition: all 0.2s cubic-bezier(.2,.7,.3,1);
     }
     .pill:hover {
-      background: rgba(255, 255, 255, 0.94);
+      background: #FFFFFF;
       border-color: rgba(14, 42, 71, 0.36);
       transform: translateY(-1px);
-      box-shadow: 0 8px 18px -8px rgba(14, 42, 71, 0.26);
     }
     .pill.active {
       background: var(--navy);
       color: #FAF8F4;
       border-color: var(--navy);
-      box-shadow: 0 8px 20px -6px rgba(14, 42, 71, 0.45);
     }
     .pill-dot {
       width: 6px;
@@ -178,13 +174,12 @@
     .pill.active .pill-dot { background: #5EEAD4; }
 
     .arch-drawer {
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
       border-left: 4px solid var(--navy);
-      border-radius: 12px;
+      border-radius: 4px;
       padding: 16px 20px;
       margin-bottom: 24px;
-      box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 14px 32px -14px rgba(14, 42, 71, 0.2);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -217,51 +212,39 @@
       font-size: 13px;
       font-weight: 600;
       padding: 7px 13px;
-      border-radius: 8px;
+      border-radius: 4px;
       background: var(--navy);
       color: #FAF8F4 !important;
       text-decoration: none !important;
       white-space: nowrap;
-      box-shadow: 0 6px 16px -6px rgba(14, 42, 71, 0.45);
       transition: transform 0.15s ease;
     }
     .arch-link-btn:hover { transform: translateY(-1px); }
 
 
     /* ----------------------------------------------------------------
-       Depth pass, 2026-12-21.
-       Sprint 1 carried 13 backdrop-filter rules and 26 shadows. Sprints 2
-       and 3 shipped with 1 and 0 between them, which is why they read as
-       documents while Sprint 1 reads as a product. My own brief caused it:
-       I wrote "not another 3D scene" and "match Sprint 2, not liquid glass",
-       and the result was flat cards on a flat field.
-       Elevation is not decoration. It tells a reader what sits on top of
-       what, which is the first thing the eye asks.
+       Superseded 2026-12-28. The depth pass of 2026-12-21 added shadows to
+       separate this page from Sprint 1. Sprint 1 is now a deliberately
+       different system (a control room, see STYLE.md) and Sprints 2 to 5
+       are one set of documents, so depth is carried by the border and the
+       surface tint, not by elevation. Shadows removed; the lift on hover
+       stays because it is feedback, not decoration.
        ---------------------------------------------------------------- */
     .kpi-card, .panel, .table-wrap, .hero-plot {
-      box-shadow:
-        0 1px 2px rgba(28, 25, 23, 0.04),
-        0 8px 24px -12px rgba(14, 42, 71, 0.18);
-      transition: box-shadow .35s cubic-bezier(.2,.7,.3,1), transform .35s cubic-bezier(.2,.7,.3,1);
+      transition: transform .35s cubic-bezier(.2,.7,.3,1);
     }
     .kpi-card:hover, .hero-plot:hover {
-      box-shadow:
-        0 2px 4px rgba(28, 25, 23, 0.05),
-        0 20px 44px -16px rgba(14, 42, 71, 0.26);
       transform: translateY(-2px);
     }
 
-    /* The hero. A frosted panel over a soft navy wash, so the plot sits in
-       front of the page rather than being printed on it. */
+    /* The hero plot panel. Flat surface tint, one hairline border. */
     .hero-plot {
       position: relative;
       margin: 34px 0 10px;
       padding: 26px 26px 18px;
-      border-radius: 14px;
+      border-radius: 4px;
       border: 1px solid var(--border);
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.72) 100%),
-        var(--surface);
+      background: var(--surface);
       overflow: hidden;
     }
     .hero-plot__title {
@@ -308,15 +291,15 @@
     }
 
     .kpi-card {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 4px;
       padding: 20px;
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.92) inset, 0 12px 30px -14px rgba(14, 42, 71, 0.18);
     }
     .kpi-label {
       font-family: var(--label);
       font-size: 13px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--ink-muted);
@@ -324,7 +307,7 @@
     }
     .kpi-value {
       font-family: var(--head);
-      font-size: clamp(26px, 2.4vw, 34px);
+      font-size: 28px;
       font-weight: 700;
       line-height: 1.05;
       font-variant-numeric: tabular-nums;
@@ -339,12 +322,11 @@
     }
 
     .section {
-      background: rgba(255, 255, 255, 0.74);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 4px;
       padding: 26px;
       margin-bottom: 24px;
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.92) inset, 0 14px 36px -16px rgba(14, 42, 71, 0.18);
     }
     @media (max-width: 540px) {
       .section { padding: 16px; }
@@ -383,7 +365,7 @@
       font-family: var(--label);
       font-size: 13px;
       padding: 7px 12px;
-      border-radius: 6px;
+      border-radius: 4px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink);
@@ -400,7 +382,7 @@
       font-family: var(--label);
       font-size: 13px;
       padding: 7px 10px;
-      border-radius: 6px;
+      border-radius: 4px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink);
@@ -466,13 +448,13 @@
     .bar-track {
       height: 12px;
       background: var(--surface);
-      border-radius: 3px;
+      border-radius: 4px;
       overflow: hidden;
       position: relative;
     }
     .bar-fill {
       height: 100%;
-      border-radius: 3px;
+      border-radius: 4px;
       transition: width 0.25s ease;
     }
     .bar-fill.teal { background: var(--teal); }
@@ -514,7 +496,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 15px;
     }
     th {
       font-family: var(--label);
@@ -559,7 +541,7 @@
         gap: 8px 12px;
         background: var(--bg);
         border: 1px solid var(--border);
-        border-radius: 8px;
+        border-radius: 4px;
         padding: 12px;
         margin-bottom: 10px;
       }
@@ -595,7 +577,7 @@
       gap: 16px;
     }
     .arch-grid > * { min-width: 0; }
-    code { font-family: var(--code); font-size: 0.88em; overflow-wrap: anywhere; word-break: break-word; }
+    code { font-family: var(--code); font-size: max(12.5px, 0.88em); overflow-wrap: anywhere; word-break: break-word; }
     .ticker-cell { overflow-wrap: anywhere; }
     @media (max-width: 760px) {
       .arch-grid { grid-template-columns: minmax(0, 1fr); }
@@ -607,7 +589,7 @@
       font-size: 13px;
       line-height: 1.55;
       padding: 16px;
-      border-radius: 8px;
+      border-radius: 4px;
       overflow-x: auto;
       margin: 0;
     }
@@ -621,10 +603,11 @@
     .finding-list strong { color: var(--navy); }
 
     footer {
+      font-family: var(--label);
+      font-size: 14px;
       margin-top: 40px;
       padding-top: 20px;
       border-top: 1px solid var(--border);
-      font-size: 13px;
       color: var(--ink-muted);
       display: flex;
       flex-wrap: wrap;
@@ -648,6 +631,21 @@
       .pill-row::-webkit-scrollbar { display: none; }
       .pill { white-space: nowrap; flex: 0 0 auto; }
     }
+
+    /* One nav row at every width. At 14.5px the links plus the brand overflow
+       1120px, and flex-wrap put the nav on a second row, making this header
+       90px against 60px on the other pages. Scroll instead of wrap. */
+    .topbar-inner { flex-wrap: nowrap; }
+    .brand { flex: 0 0 auto; }
+    .nav-links {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      min-width: 0;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { white-space: nowrap; flex: 0 0 auto; }
   </style>
     <meta property="og:image:alt" content="The Kalshi Market Settlement Explorer showing 63.8% zero-volume ghost contracts beside the governed 8.82% wrong-at-close rate." />
     <meta name="twitter:card" content="summary_large_image" />

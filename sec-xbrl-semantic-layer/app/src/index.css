@@ -3,15 +3,23 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    font-size: 16px;   /* rem base. Tailwind spacing is in rem, and a 17px root
+                          made every gap on this page 6% wider than sprints 3 to 5. */
+  }
+
   html,
   body {
     min-height: 100%;
     font-family: 'Tinos', 'Times New Roman', Georgia, serif;
-    font-size: 17px;
     line-height: 1.58;
     background: #FAF8F4;
     color: #1C1917;
     -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-size: 17px;   /* reading size, deliberately not the rem base */
   }
 }
 

@@ -43,12 +43,12 @@
       max-width: 1120px; margin: 0 auto; padding: 12px 20px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand { font-family: var(--label); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
+    .brand { font-family: var(--label); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
     .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--label); font-size: 14.5px; font-weight: 400; }
     .nav-links a { color: var(--ink-muted); padding: 6px 12px; border-radius: 999px; transition: background 0.18s ease, color 0.18s ease; }
     .nav-links a:hover { background: rgba(14, 42, 71, 0.08); color: var(--navy); text-decoration: none; }
     .nav-links a.active { background: var(--navy); color: #FAF8F4; font-weight: 600; }
-    .nav-links a.pill-sql { border: 1px solid var(--border); background: rgba(255,255,255,0.85); color: var(--navy); font-family: var(--code); font-size: 13px; }
+    .nav-links a.pill-sql { border: 1px solid var(--border); background: #FFFFFF; color: var(--navy); font-family: var(--code); font-size: 13px; }
 
     .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 72px; }
     .eyebrow { font-family: var(--label); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
@@ -139,7 +139,22 @@
     }
     footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); font-family: var(--label); font-size: 14px; color: var(--ink-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
   
-    code { font-family: var(--code); font-size: 0.88em; overflow-wrap: anywhere; word-break: break-word; }
+    code { font-family: var(--code); font-size: max(12.5px, 0.88em); overflow-wrap: anywhere; word-break: break-word; }
+
+    /* One nav row at every width. At 14.5px the links plus the brand overflow
+       1120px, and flex-wrap put the nav on a second row, making this header
+       90px against 60px on the other pages. Scroll instead of wrap. */
+    .topbar-inner { flex-wrap: nowrap; }
+    .brand { flex: 0 0 auto; }
+    .nav-links {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      min-width: 0;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { white-space: nowrap; flex: 0 0 auto; }
   </style>
     <meta property="og:image:alt" content="The Federal Reserve and U.S. Treasury ASOF explorer showing 483 of 500 trading days erased by an exact-date join." />
     <meta name="twitter:card" content="summary_large_image" />
@@ -321,7 +336,7 @@
 
       const gridLines = [minY, (minY+maxY)/2, maxY].map(v => `
         <line x1="${padL}" y1="${y(v).toFixed(1)}" x2="${W-padR}" y2="${y(v).toFixed(1)}" stroke="rgba(14,42,71,0.10)" stroke-dasharray="3,3" />
-        <text x="${padL-8}" y="${(y(v)+4).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" fill="#57534E">${v.toFixed(1)}%</text>
+        <text x="${padL-8}" y="${(y(v)+4).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#57534E">${v.toFixed(1)}%</text>
       `).join('');
 
       document.getElementById('chart').innerHTML = `
@@ -330,8 +345,8 @@
           ${asofOn ? `<path d="${effrPath}" fill="none" stroke="#0E2A47" stroke-width="2.4" />` : `<path d="${effrPath}" fill="none" stroke="rgba(14,42,71,0.16)" stroke-width="1.5" stroke-dasharray="4,4" />`}
           ${asofOn ? `<path d="${tnotePath}" fill="none" stroke="#0F766E" stroke-width="2.4" />` : ''}
           ${exactDots}
-          <text x="${padL}" y="${H-6}" font-family="JetBrains Mono, monospace" font-size="12" fill="#57534E">${pts[0].date}</text>
-          <text x="${W-padR}" y="${H-6}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" fill="#57534E">${pts[pts.length-1].date}</text>
+          <text x="${padL}" y="${H-6}" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#57534E">${pts[0].date}</text>
+          <text x="${W-padR}" y="${H-6}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#57534E">${pts[pts.length-1].date}</text>
         </svg>
       `;
     }

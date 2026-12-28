@@ -186,12 +186,12 @@ export default function App() {
     <div className="min-h-screen text-[#1C1917]">
       {/* Unified Frosted Glass Topbar */}
       <header className="glass-topbar sticky top-0 z-30">
-        <div className="mx-auto max-w-6xl px-5 py-3 flex flex-nowrap items-center justify-between gap-4">
-          <div className="font-label-ed shrink-0 text-[13px] sm:text-[14px] font-bold uppercase tracking-[0.08em] text-[#0E2A47]">
+        <div className="mx-auto max-w-[1120px] px-5 py-3 flex flex-nowrap items-center justify-between gap-4">
+          <div className="font-label-ed shrink-0 text-[13px] font-bold uppercase tracking-[0.08em] text-[#0E2A47]">
             Databricks Blueprints
           </div>
 
-          <nav className="nav-scroll font-label-ed flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto sm:justify-end text-[15px] font-medium">
+          <nav className="nav-scroll font-label-ed flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto sm:justify-end text-[14.5px] font-normal">
             <a
               href="../"
               className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"
@@ -251,7 +251,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 py-8 space-y-8">
+      <main className="mx-auto max-w-[1120px] px-5 py-8 space-y-8">
         {/* Thesis + Concept Tabs */}
         <section className="pt-2">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -259,10 +259,10 @@ export default function App() {
               <div className="font-label-ed text-[13px] font-semibold uppercase tracking-[0.12em] text-[#B45309]">
                 Real SEC EDGAR XBRL Data · Period {concept.framePeriod} · Databricks Free Edition
               </div>
-              <h1 className="font-serif-ed text-[32px] sm:text-[44px] font-semibold leading-[1.08] tracking-tight text-[#0E2A47] mt-1.5">
+              <h1 className="font-serif-ed text-[30px] sm:text-[40px] font-bold leading-[1.16] tracking-normal text-[#0E2A47] mt-1.5 max-w-[900px]">
                 Why the semantic layer decides what a number means.
               </h1>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-[#44403C]">
+              <p className="mt-2.5 text-[17.5px] leading-[1.6] max-w-[68ch] text-[#1C1917]">
                 Public U.S. companies do not use one tag to report the same financial metric. Query one
                 US-GAAP tag and you silently drop up to 59.7% of filers. Sum across related tags without a
                 priority rule and nested balance-sheet and cash-flow tags get double-counted.
@@ -281,7 +281,7 @@ export default function App() {
                     onClick={() => setConceptId(cid)}
                     className={`rounded-full px-4 py-2 text-[15px] font-semibold transition ${
                       active
-                        ? 'bg-[#0E2A47] text-white shadow-sm'
+                        ? 'bg-[#0E2A47] text-white'
                         : 'text-[#44403C] hover:text-[#0E2A47]'
                     }`}
                   >
@@ -298,7 +298,7 @@ export default function App() {
           <div className="glass-subbar flex flex-wrap items-center justify-between gap-4 border-b border-[#0E2A47]/10 px-5 py-3.5">
             <div className="flex items-center gap-2.5">
               <Layers className="h-4 w-4 text-[#0E2A47]" />
-              <span className="text-[14px] font-bold uppercase tracking-[0.1em] text-[#141413]">
+              <span className="font-label-ed text-[14px] font-bold uppercase tracking-[0.1em] text-[#141413]">
                 Live Semantic Layer Comparison ({concept.label})
               </span>
             </div>
@@ -392,7 +392,7 @@ export default function App() {
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#9A3412]">
+                <span className="font-label-ed text-[13px] font-bold uppercase tracking-[0.1em] text-[#9A3412]">
                   1. Naive Single Tag (Under-Count)
                 </span>
                 <AlertTriangle className="h-4 w-4 text-[#B91C1C]" />
@@ -417,7 +417,7 @@ export default function App() {
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#0F4C3A]">
+                <span className="font-label-ed text-[13px] font-bold uppercase tracking-[0.1em] text-[#0F4C3A]">
                   2. Governed Metric View (Exact)
                 </span>
                 <CheckCircle2 className="h-4 w-4 text-[#0F4C3A]" />
@@ -441,7 +441,7 @@ export default function App() {
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#9A3412]">
+                <span className="font-label-ed text-[13px] font-bold uppercase tracking-[0.1em] text-[#9A3412]">
                   3. Unreconciled Multi-Tag (Over-Count)
                 </span>
                 <AlertTriangle className="h-4 w-4 text-[#B91C1C]" />
@@ -464,7 +464,7 @@ export default function App() {
         <section className="glass-card rounded-2xl overflow-hidden">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5E0D5] glass-subbar px-5 py-3.5">
             <div>
-              <h3 className="font-serif-ed text-[22px] font-semibold text-[#141413]">
+              <h3 className="font-serif-ed text-[26px] font-bold text-[#0E2A47]">
                 How {s.totalUniqueFilers.toLocaleString()} filers split across {s.distinctActiveTags} active US-GAAP tags
               </h3>
               <p className="text-[14px] text-[#57534E]">
@@ -657,7 +657,7 @@ export default function App() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="border border-[#E5E0D5] bg-[#FAF8F4] p-3">
-                    <div className="text-[12.5px] font-bold uppercase tracking-wider text-[#78716C]">
+                    <div className="font-label-ed text-[12.5px] font-bold uppercase tracking-wider text-[#78716C]">
                       Naive Single Tag
                     </div>
                     <div
@@ -669,7 +669,7 @@ export default function App() {
                     </div>
                   </div>
                   <div className="border border-[#0F4C3A]/30 bg-[#ECFDF5]/60 p-3">
-                    <div className="text-[12.5px] font-bold uppercase tracking-wider text-[#0F4C3A]">
+                    <div className="font-label-ed text-[12.5px] font-bold uppercase tracking-wider text-[#0F4C3A]">
                       Governed Metric View
                     </div>
                     <div className="font-serif-ed text-[20px] font-bold text-[#0F4C3A] mt-1">
@@ -679,7 +679,7 @@ export default function App() {
                 </div>
 
                 <div>
-                  <div className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#6B655B] mb-2">
+                  <div className="font-label-ed text-[13px] font-bold uppercase tracking-[0.08em] text-[#6B655B] mb-2">
                     Actual US-GAAP Tags Filed ({selectedFiler.tagCount})
                   </div>
                   <div className="space-y-2">
@@ -721,8 +721,8 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="border-t border-[#D8D1C4] glass-subbar mt-12">
-        <div className="mx-auto max-w-6xl px-5 py-5 flex flex-wrap items-center justify-between gap-3 text-[14px] text-[#57534E]">
+      <footer className="font-label-ed text-[14px] border-t border-[#D8D1C4] glass-subbar mt-12">
+        <div className="font-label-ed mx-auto max-w-[1120px] px-5 py-5 flex flex-wrap items-center justify-between gap-3 text-[14px] text-[#57534E]">
           <div>
             Data: {bundle.source} · Window: <span className="font-label-ed">{bundle.period}</span> ·{' '}
             {bundle.manifestFileCount} raw XBRL frame files reconciled in Databricks Free Edition.

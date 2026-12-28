@@ -102,3 +102,54 @@ like a newspaper pretending to be a dashboard. Leave it.
 - **Inline `<code>` is sized `0.88em`.** At 1em, JetBrains Mono inside a Tinos
   paragraph reads much larger than the body and inflates the line box, which
   pulls the paragraph apart.
+
+
+## The enforced token set (sprints 02 to 05)
+
+Measured identical on all four pages at 1440 and 390 on 2026-12-28. If you change one
+page, change all four, and re-run the audit scripts below.
+
+| Token | Value |
+|---|---|
+| page background | `#FAF8F4` |
+| container | `max-width: 1120px`, `padding: 0 20px` |
+| rem base | `16px` (the SEC app is Tailwind: a 17px root made every gap there 6% wider) |
+| body | Tinos 17px / 1.58 |
+| h1 | Gelasio `clamp(30px, 3.5vw, 40px)` / 700, line-height 1.16, max-width 900px |
+| eyebrow | Arimo 13px / 700, uppercase, tracking 0.1em, `#B45309` |
+| lede | Tinos 17.5px / 1.6, max-width 68ch, `--ink` |
+| card / section title | Gelasio 26px / 700 |
+| card | `#FFFFFF`, 1px `#E3DDD1`, radius 4px, padding 24px, no shadow |
+| KPI label | Arimo 13px / 700, uppercase, tracking 0.06em |
+| KPI value | Gelasio 28px / 700, tabular-nums |
+| table head | Arimo 13px / 700, uppercase |
+| table body | Tinos 15px |
+| nav link | Arimo 14.5px / 400 |
+| brand | Arimo 13px / 700, uppercase |
+| footer | Arimo 14px / 400 |
+| inline code | `max(12.5px, 0.88em)` JetBrains Mono |
+| header | one scrollable row at every width, 60 to 61px |
+
+**Radius is 4px for every box.** 999px for pills only, 2px for hairline accents. Nothing else.
+
+**No shadows and no backdrop-filter.** One exception, kept on purpose: the SEC app's
+slide-over SQL drawer, which is a layer genuinely on top of the page. Elevation there
+carries meaning. A pressed toggle or a resting card does not get it.
+
+**12.5px is the absolute floor** for any text, including inline code inside small type
+and SVG axis labels.
+
+### Auditing it
+
+Three scripts, run from `us-grid-control-twin/app` against a local
+`python -m http.server 8731` at the repo root:
+
+- `audit-tokens.mjs` prints the token table across all four pages and stars any row that
+  differs.
+- `defects.mjs` checks all eight views for horizontal overflow, elements escaping the
+  viewport outside a scroll container, text under 12.5px, leftover shadows and blur,
+  console errors and failed requests.
+- `compose.mjs` renders the four folds side by side at both widths, which is the only
+  check that catches "these do not look like one family".
+
+Running them is not the audit. Opening the composites is.
