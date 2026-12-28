@@ -3,7 +3,10 @@
 // Needs playwright, which lives in us-grid-control-twin/app/node_modules.
 import { chromium } from 'playwright';
 import fs from 'fs';
-const OUT = process.env.OUT_DIR || './design-audit-out';
+import os from 'os';
+import path from 'path';
+fs.mkdirSync(path.join(os.tmpdir(), 'blueprints-design-audit'), { recursive: true });
+const OUT = process.env.OUT_DIR || path.join(os.tmpdir(), 'blueprints-design-audit');
 const P=[['02 SEC','http://localhost:8731/sec-xbrl-semantic-layer/app/dist/index.html'],
          ['03 Market','http://localhost:8731/sprint-03-market-settlement/app/index.html'],
          ['04 CMS','http://localhost:8731/sprint-04-cms-pricing/app/index.html'],

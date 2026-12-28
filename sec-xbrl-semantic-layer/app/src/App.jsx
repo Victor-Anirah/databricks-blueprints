@@ -191,7 +191,7 @@ export default function App() {
             Databricks Blueprints
           </div>
 
-          <nav className="nav-scroll font-label-ed flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto sm:justify-end text-[14.5px] font-normal">
+          <nav className="nav-scroll font-label-ed flex min-w-0 flex-1 flex-nowrap items-center justify-start gap-1.5 overflow-x-auto text-[14.5px] font-normal">
             <a
               href="../"
               className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[#57534E] transition hover:bg-[#0E2A47]/10 hover:text-[#0E2A47]"

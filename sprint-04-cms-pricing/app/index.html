@@ -180,6 +180,16 @@
     }
     .nav-links::-webkit-scrollbar { display: none; }
     .nav-links a { white-space: nowrap; flex: 0 0 auto; }
+
+    /* The scroll rows clipped hard at the right edge, which reads as a cut rather
+       than as "there is more". A 26px fade says scrollable without a scrollbar.
+       Applied only at widths where these rows actually overflow. */
+    @media (max-width: 780px) {
+      .nav-links, .pills, .pill-row {
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent 100%);
+      }
+    }
   </style>
     <meta property="og:image:alt" content="The CMS Medicare Provider Pricing explorer showing the naive $495.15 average charge beside the service-weighted $170.89 governed figure." />
     <meta name="twitter:card" content="summary_large_image" />
