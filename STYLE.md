@@ -77,3 +77,28 @@ actually reads in sentences is 14px or larger.
 ## Before calling it done
 
 Render it at 390px wide and look at it. Not the code, the picture.
+
+## Two systems, on purpose
+
+Sprints 02 to 05 are editorial reports and run Set B, as specced above.
+
+**Sprint 01, the U.S. Grid Control Twin, is deliberately not converted.** It is an
+operational control room, not a report: a 3D scene with HUD rails, a what-if
+panel, and live readouts. It runs Inter on a cool gray surface (`#eef2f6`, ink
+`#0c1d33`), and its 47 monospace readouts are correct for that genre, where
+monospace means a live instrument reading. It already shares Set B's code face,
+JetBrains Mono. Putting Gelasio and Tinos on a control room would make it look
+like a newspaper pretending to be a dashboard. Leave it.
+
+## Recorded deviations
+
+- **13px floor for uppercase tracked labels**, not the guide's 14px. At 14px the
+  KPI labels wrap to two and three lines inside the cards, which is worse than
+  the problem it solves. Inline badges sit at 12.5px. Anything read in sentences
+  is 14px or larger.
+- **Sprint 05 KPI values are 28px, not 34px.** Measured: 28px is the largest size
+  at which `4.14% / 4.19%` fits one line in that page's 247px column. At 30px and
+  up it wraps and drops the other three values out of line.
+- **Inline `<code>` is sized `0.88em`.** At 1em, JetBrains Mono inside a Tinos
+  paragraph reads much larger than the body and inflates the line box, which
+  pulls the paragraph apart.
